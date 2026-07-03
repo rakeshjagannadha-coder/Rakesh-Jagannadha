@@ -9,14 +9,31 @@ export default function HeroSection() {
       id="home"
       className="relative h-[80vh] min-h-[550px] md:h-auto md:min-h-screen flex flex-col justify-between px-6 py-6 md:px-12 md:py-24 bg-[#F7F5F2]"
     >
+      {/* Premium static background image for desktop and tablet, hidden on mobile */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none hidden md:block">
+        <img
+          src="/hero-bg.png"
+          alt="Rakesh's personal thinking space with an open notebook, a cup of coffee, and a book"
+          loading="eager"
+          className="absolute top-0 right-0 h-full w-[100%] object-cover object-right opacity-[0.97] brightness-[0.97] contrast-[0.99]"
+        />
+        {/* Soft warm overlay to blend the image into the notebook color palette */}
+        <div className="absolute inset-0 bg-[#F7F5F2]/15 mix-blend-multiply pointer-events-none"></div>
+
+        {/* Dynamic smooth gradients to fade the image towards the left (text area) and the margins */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F7F5F2] via-[#F7F5F2]/90 to-transparent pointer-events-none"></div>
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#F7F5F2] to-transparent pointer-events-none"></div>
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F7F5F2] to-transparent pointer-events-none"></div>
+      </div>
+
       {/* Decorative vertical lines representing standard premium notebook bookbind layout */}
-      <div className="absolute left-6 md:left-12 top-0 bottom-0 w-[1px] bg-[#171717]/5 pointer-events-none"></div>
+      <div className="absolute left-6 md:left-12 top-0 bottom-0 w-[1px] bg-[#171717]/5 pointer-events-none z-20"></div>
       
       {/* Spacer to clear the absolute standard header height */}
-      <div className="h-14 md:h-24"></div>
+      <div className="relative z-10 h-14 md:h-24"></div>
 
       {/* Primary Hero Text Layout */}
-      <div className="my-auto lg:pl-16 max-w-4xl space-y-2 md:space-y-6">
+      <div className="relative z-10 my-auto lg:pl-16 max-w-4xl space-y-2 md:space-y-6">
         <div className="overflow-hidden">
           <motion.p
             initial={{ y: 80, opacity: 0 }}
@@ -74,7 +91,7 @@ export default function HeroSection() {
       </div>
 
       {/* Footer Keywords & Scroll Indicator */}
-      <div className="lg:pl-16 grid grid-cols-1 md:grid-cols-2 items-end gap-4 md:gap-8 pt-4 md:pt-12">
+      <div className="relative z-10 lg:pl-16 grid grid-cols-1 md:grid-cols-2 items-end gap-4 md:gap-8 pt-4 md:pt-12">
         {/* Keywords */}
         <div className="flex flex-wrap gap-x-4 gap-y-1.5 md:gap-x-6 md:gap-y-2 text-xs md:text-sm tracking-wider font-sans font-medium text-[#666666]">
           {words.map((word, index) => (

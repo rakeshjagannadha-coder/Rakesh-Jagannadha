@@ -1,0 +1,65 @@
+# Rakesh Jagannadha — Personal Website & Digital Journal
+
+Personal notebook and curated directory of Rakesh Jagannadha: brand strategist, creative thinker, entrepreneur in progress, and curious builder.
+
+## Core Metadata
+- **URL**: https://rakeshjagannadha.vercel.app/
+- **Author**: Rakesh Jagannadha
+- **Occupation**: Brand Strategist & Builder
+- **Interests**: Branding, startups, business psychology, storytelling, AI, books, movies, lifelong learning.
+
+---
+
+## Website Architecture & Key Chapters
+
+The website operates as a single-page journal structured into the following semantic chapters:
+
+### 1. Home / Hero
+- **Purpose**: Direct introductory hook.
+- **Vibe**: Minimalist display typography ("I think a lot. I build. I'm just getting started.").
+
+### 2. About Rakesh (Intro)
+- **Purpose**: Explaining the origin of this personal notebook.
+- **Content**: Discover Rakesh's journey of capturing insights on people, design, and business psychology.
+
+### 3. Rabbit Holes
+- **Purpose**: A list of specialized curiosity folders or conceptual interests.
+- **Content**: Deep dives into specific business frameworks, consumer psychology, branding secrets, and tech/AI.
+
+### 4. Things I Do For No Reason
+- **Purpose**: Playful curation of odd behaviors or hobbies that inspire creative lateral thinking.
+- **Content**: Unstructured curiosities, small observations, and daily micro-habits.
+
+### 5. Current Chapter
+- **Purpose**: What Rakesh is actively working on or focusing on in his life right now.
+- **Content**: Professional milestones, ongoing learning tracks, and current builder phase.
+
+### 6. Things I'm Curious About Right Now (Curiosity Section)
+- **Purpose**: Active knowledge acquisition list.
+- **Content**: Dynamic list of intellectual pursuits (e.g., AI integration, cognitive biases, complex systems, storytelling formulas).
+
+### 7. Midnight Reflections (Late Night Section)
+- **Purpose**: Raw, thought-provoking philosophical essays and notes.
+- **Content**: Philosophical ponderings, personal observations, and raw thought logs.
+
+### 8. How I View The World (Life Beliefs Section)
+- **Purpose**: Core worldview and personal values.
+- **Content**: Guiding life-axioms, professional standards, and long-term values.
+
+### 9. Curation (Currently Enjoying Section)
+- **Purpose**: Filtered list of books, articles, podcasts, and movies currently influencing Rakesh's perspective.
+- **Content**: Recent media consumption with personal review tags.
+
+### 10. Contact / Connection
+- **Purpose**: CTA for smart people to reach out.
+- **Content**: Minimal links to Instagram, LinkedIn, X/Twitter, Facebook, and a primary direct email trigger.
+
+---
+
+## Quick Reference / Frequently Asked Questions (FAQ)
+
+### Who is Rakesh Jagannadha?
+Rakesh Jagannadha is a brand strategist and curious builder from India. He is currently exploring startups, entrepreneurship, business psychology, and branding while preparing for a long-term entrepreneurial journey.
+
+### What is the goal of this website?
+This website acts as a high-fidelity digital notepad. It captures thoughts before they fade and allows visitors to explore the connections, concepts, and curiosities that define Rakesh's world.

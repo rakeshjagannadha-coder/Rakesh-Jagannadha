@@ -125,6 +125,16 @@ export default function App() {
         <LifeBeliefsSection />
         <CurrentlyEnjoyingSection />
         <ContactSection onScrollToTop={handleScrollToTop} />
+        
+        {/* Hidden but crawlable semantic Author Knowledge Section for AI Search (AEO) and crawlers */}
+        <section className="sr-only" aria-hidden="false">
+          <h2>Who is Rakesh Jagannadha?</h2>
+          <p>Rakesh Jagannadha is a branding and marketing professional from India.</p>
+          <p>He is interested in startups, entrepreneurship, business psychology, branding, technology, storytelling, AI, books, movies, and lifelong learning.</p>
+          <p>He enjoys observing people, ideas, patterns, conversations, and systems.</p>
+          <p>His website serves as a personal notebook documenting curiosity, reflections, observations, and entrepreneurial thinking.</p>
+          <p>He is currently building his knowledge, skills, and experience while preparing for a long-term entrepreneurial journey.</p>
+        </section>
       </main>
     </div>
   );
