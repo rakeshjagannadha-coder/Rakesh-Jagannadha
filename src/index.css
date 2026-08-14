@@ -1,29 +1,76 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --color-paper: #F7F5F2;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-paper: #FAF8F5;
+  --color-paper-warm: #F4F0EA;
+  --color-paper-muted: #ECE7DF;
+  --color-surface: #FFFFFF;
   --color-carbon: #171717;
-  --color-graphite: #666666;
+  --color-graphite: #525252;
+  --color-muted: #737373;
   --color-ink: #1E40AF;
+  --color-ink-light: #3B82F6;
+  --color-accent-warm: #D97706;
 }
 
-/* Custom styles for physical paper feel */
+/* Base HTML and Canvas Styling */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+}
+
 body {
   background-color: var(--color-paper);
   color: var(--color-carbon);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
-/* Hide scrollbars but keep functionality */
+/* Custom Text Selection */
+::selection {
+  background-color: rgba(30, 64, 175, 0.12);
+  color: #171717;
+}
+
+/* Hide scrollbars while preserving native gesture scrolling */
+.scrollbar-hide::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+.scrollbar-hide,
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Refined Subtle Card Surfaces */
+.surface-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(23, 23, 23, 0.06);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 4px 16px -2px rgba(0, 0, 0, 0.03);
+}
+
+.surface-card-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.surface-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23, 23, 23, 0.12);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 12px 24px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* Touch target optimizations */
+@media (max-width: 768px) {
+  button, a {
+    min-height: 38px;
+  }
+}
+

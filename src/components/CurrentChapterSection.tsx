@@ -9,15 +9,15 @@ export default function CurrentChapterSection() {
   return (
     <section
       id="current-chapter-section"
-      className="relative min-h-[60vh] md:min-h-screen py-12 md:py-24 px-6 md:px-12 bg-[#F7F5F2]"
+      className="relative min-h-0 md:min-h-screen py-10 sm:py-14 md:py-24 px-6 md:px-12 bg-[#F7F5F2]"
     >
       {/* Editorial side frame margin */}
       <div className="absolute left-6 md:left-12 top-0 bottom-0 w-[1px] bg-[#171717]/5 pointer-events-none"></div>
 
-      <div className="max-w-4xl lg:pl-16 mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-12 mt-4 md:mt-8">
+      <div className="max-w-4xl lg:pl-16 mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-12 mt-2 md:mt-8">
         
         {/* Left Column: Big Chapter Marker */}
-        <div className="lg:col-span-5 space-y-4 md:space-y-6">
+        <div className="lg:col-span-5 space-y-3 md:space-y-6">
           <p className="text-xs font-sans tracking-[0.3em] text-[#666666] uppercase font-medium">Under Assembly</p>
           <h2 className="font-serif text-3xl md:text-6xl text-[#171717] font-normal tracking-tight">
             Current Chapter
@@ -28,14 +28,14 @@ export default function CurrentChapterSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="border-2 border-[#1E40AF]/15 bg-white p-4 md:p-6 rounded-sm shadow-sm space-y-3 max-w-xs"
+            className="border-2 border-[#1E40AF]/15 bg-white p-3.5 sm:p-4 md:p-6 rounded-sm shadow-sm space-y-2.5 md:space-y-3 max-w-xs"
           >
             <div className="flex justify-between items-center pb-2 border-b border-neutral-100">
               <span className="text-xs font-sans font-medium text-[#1E40AF]">Status Report</span>
               <Calendar className="w-4 h-4 text-[#1E40AF]" />
             </div>
             <div className="space-y-1">
-              <p className="text-xl md:text-2xl font-serif italic text-neutral-900">
+              <p className="text-lg sm:text-xl md:text-2xl font-serif italic text-neutral-900">
                 {CURRENT_CHAPTER_NOTE.targetLaunch}
               </p>
               <p className="text-xs text-[#666666] font-sans">

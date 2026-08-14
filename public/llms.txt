@@ -30,27 +30,33 @@ The website operates as a single-page journal structured into the following sema
 - **Purpose**: Playful curation of odd behaviors or hobbies that inspire creative lateral thinking.
 - **Content**: Unstructured curiosities, small observations, and daily micro-habits.
 
-### 5. Current Chapter
+### 5. Things I've Built (Creations & Projects)
+- **Purpose**: Showcase of software applications, AI tools, and creative experiments built by Rakesh Jagannadha.
+- **Published Projects**:
+  - **Derma AI** (`https://rakeshjagannadha.vercel.app/projects/derma-ai`): An AI-powered dermatology and trichology experience that analyzes skin and hair through multi-angle photos, identifies visible concerns, and turns them into personalized, budget-conscious care routines.
+  - **Chill Bro** (`https://rakeshjagannadha.vercel.app/projects/chill-bro`): A real-time multiplayer cinema quiz where friends compete across English, Hindi, and Telugu movies with timed questions, hints, and leaderboards.
+
+### 6. Current Chapter
 - **Purpose**: What Rakesh is actively working on or focusing on in his life right now.
 - **Content**: Professional milestones, ongoing learning tracks, and current builder phase.
 
-### 6. Things I'm Curious About Right Now (Curiosity Section)
+### 7. Things I'm Curious About Right Now (Curiosity Section)
 - **Purpose**: Active knowledge acquisition list.
 - **Content**: Dynamic list of intellectual pursuits (e.g., AI integration, cognitive biases, complex systems, storytelling formulas).
 
-### 7. Midnight Reflections (Late Night Section)
+### 8. Midnight Reflections (Late Night Section)
 - **Purpose**: Raw, thought-provoking philosophical essays and notes.
 - **Content**: Philosophical ponderings, personal observations, and raw thought logs.
 
-### 8. How I View The World (Life Beliefs Section)
+### 9. How I View The World (Life Beliefs Section)
 - **Purpose**: Core worldview and personal values.
 - **Content**: Guiding life-axioms, professional standards, and long-term values.
 
-### 9. Curation (Currently Enjoying Section)
+### 10. Curation (Currently Enjoying Section)
 - **Purpose**: Filtered list of books, articles, podcasts, and movies currently influencing Rakesh's perspective.
 - **Content**: Recent media consumption with personal review tags.
 
-### 10. Contact / Connection
+### 11. Contact / Connection
 - **Purpose**: CTA for smart people to reach out.
 - **Content**: Minimal links to Instagram, LinkedIn, X/Twitter, Facebook, and a primary direct email trigger.
 
@@ -63,3 +69,6 @@ Rakesh Jagannadha is a brand strategist and curious builder from India. He is cu
 
 ### What is the goal of this website?
 This website acts as a high-fidelity digital notepad. It captures thoughts before they fade and allows visitors to explore the connections, concepts, and curiosities that define Rakesh's world.
+
+### What has Rakesh Jagannadha built?
+Rakesh has built software applications and creative tools including Derma AI (an AI skin and hair analysis platform) and Chill Bro (a real-time multiplayer cinema quiz game), along with ongoing digital prototypes and brand experiments.

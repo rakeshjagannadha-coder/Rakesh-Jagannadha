@@ -24,6 +24,17 @@ export interface LifeBelief {
   meaning: string;
 }
 
+export interface Project {
+  id: string;
+  title: string;
+  slug?: string;
+  summary: string;
+  imageUrl: string;
+  githubUrl?: string;
+  published?: boolean;
+  createdAt?: number;
+}
+
 export const SHAPED_BY_DATA: ShapedBlock[] = [
   {
     id: "vizag",

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { X, ArrowRight, Sun, Moon, Sparkles } from "lucide-react";
+import { X, ArrowRight, Clock } from "lucide-react";
 
 interface NavbarProps {
   activeSection: string;
@@ -10,12 +10,12 @@ interface NavbarProps {
 export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [localTime, setLocalTime] = useState("");
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    // Update active Vizag time clock (GST/IST offset)
+    // Update active Vizag time clock (IST UTC+5:30)
     const updateTime = () => {
       const now = new Date();
-      // IST is UTC+5:30
       const options = {
         timeZone: "Asia/Kolkata",
         hour: "2-digit" as const,
@@ -31,6 +31,14 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const menuItems = [
     { name: "Home", id: "home", label: "01. Overarching Greeting" },
     { name: "Thoughts", id: "thoughts-chapter", label: "02. Late Night Clippings" },
@@ -42,27 +50,33 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
   const handleLinkClick = (id: string) => {
     setIsOpen(false);
-    // Add small delay to let menu close smoothly before jumping
     setTimeout(() => {
       onNavigate(id);
-    }, 400);
+    }, 350);
   };
 
   return (
     <>
-      <header id="header-nav" className="fixed top-0 left-0 w-full z-40 px-6 py-4 md:px-12 md:py-8 flex justify-between items-center bg-[#F7F5F2]/95 backdrop-blur-md md:bg-transparent md:backdrop-blur-none border-b border-neutral-200/50 md:border-none">
-        
-        {/* Left side remains empty as requested per Update 1 */}
+      <header
+        id="header-nav"
+        className={`fixed top-0 left-0 w-full z-40 px-6 py-4 md:px-12 md:py-6 flex justify-between items-center transition-all duration-300 ${
+          isScrolled
+            ? "bg-[#FAF8F5]/85 backdrop-blur-md border-b border-black/[0.04] py-3.5 md:py-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
+            : "bg-transparent"
+        }`}
+      >
+        {/* Left side remains empty per user specifications */}
         <div></div>
 
         <button
           id="menu-toggle-btn"
           onClick={() => setIsOpen(true)}
-          className="text-[#171717] md:text-white md:mix-blend-difference hover:opacity-85 transition-opacity duration-300 text-sm md:text-xl font-sans tracking-wide cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+          className="group relative inline-flex items-center gap-2 px-3.5 py-1.5 md:px-4 md:py-2 rounded-full border border-black/[0.08] bg-[#FAF8F5]/80 backdrop-blur-md hover:bg-white hover:border-black/20 hover:shadow-xs transition-all duration-250 cursor-pointer text-[#171717]"
+          aria-label="Open Navigation Menu"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-650 animate-pulse"></span>
-          <span className="inline md:hidden font-medium">☰ Menu</span>
-          <span className="hidden md:inline font-medium">Menu</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1E40AF] group-hover:scale-125 transition-transform duration-300"></span>
+          <span className="inline md:hidden font-sans text-xs tracking-wider uppercase font-medium">☰ Menu</span>
+          <span className="hidden md:inline font-sans text-xs tracking-widest uppercase font-medium">Menu</span>
         </button>
       </header>
 
@@ -72,80 +86,108 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 bg-[#F7F5F2] text-[#171717] flex flex-col justify-between p-8 md:p-16 overflow-y-auto"
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-50 bg-[#FAF8F5] text-[#171717] flex flex-col justify-between p-6 md:p-14 overflow-y-auto"
           >
             {/* Outline Frame representing book cover margin */}
-            <div className="absolute inset-4 md:inset-8 border border-[#171717]/5 pointer-events-none rounded-sm"></div>
+            <div className="absolute inset-3 md:inset-6 border border-black/[0.04] pointer-events-none rounded-xl"></div>
 
             {/* Inner Header */}
             <div className="relative flex justify-between items-center z-10">
-              <span className="font-serif italic text-2xl text-neutral-800">Index</span>
+              <div className="flex items-center gap-3">
+                <span className="font-serif italic text-2xl md:text-3xl text-[#171717]">Index</span>
+                <span className="text-xs font-mono tracking-widest text-[#737373] uppercase hidden sm:inline">
+                  • Directory
+                </span>
+              </div>
               <button
                 id="close-menu-btn"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-2 text-sm tracking-widest uppercase hover:opacity-70 transition-opacity p-2 cursor-pointer font-sans"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-black/[0.08] bg-white/80 hover:bg-white text-xs font-sans tracking-widest uppercase font-medium text-[#171717] hover:border-black/25 transition-all duration-200 cursor-pointer shadow-2xs"
               >
-                Close <X className="w-4 h-4 text-[#171717]" />
+                <span>Close</span>
+                <X className="w-3.5 h-3.5 text-[#171717]" />
               </button>
             </div>
 
             {/* Layout content main */}
-            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-12 my-auto items-center">
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 my-auto items-center py-6">
               {/* Left Column: Metadata / Vibe */}
-              <div className="lg:col-span-5 space-y-8 pl-2 md:pl-8 border-l border-neutral-200">
+              <div className="lg:col-span-5 space-y-6 md:space-y-8 pl-4 md:pl-8 border-l border-black/[0.08]">
                 <div className="space-y-2">
-                  <p className="text-xs tracking-widest text-[#666666] uppercase font-sans font-medium">Author</p>
-                  <p className="text-xl font-serif italic text-neutral-900">Rakesh Jagannadha</p>
-                  <p className="text-sm text-[#666666] max-w-sm">
+                  <p className="text-[11px] font-mono tracking-[0.2em] text-[#737373] uppercase font-medium">Author</p>
+                  <p className="text-2xl font-serif italic text-[#171717]">Rakesh Jagannadha</p>
+                  <p className="text-xs md:text-sm text-[#525252] leading-relaxed max-w-sm font-light">
                     A branding thinker, marketing builder, and curious person observing patterns in Vizag & Bangalore.
                   </p>
                 </div>
 
-                <div className="space-y-1">
-                  <p className="text-xs tracking-widest text-[#666666] uppercase font-sans font-medium">Local Time</p>
-                  <p className="text-xl font-mono text-neutral-800 tracking-tight">{localTime || "04:00 PM Vizag"}</p>
-                  <p className="text-xs text-[#666666]/80 font-serif italic">Indian Standard Time (GMT+5:30)</p>
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-mono tracking-[0.2em] text-[#737373] uppercase font-medium">Local Time</p>
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-3.5 h-3.5 text-[#1E40AF]" />
+                    <p className="text-lg md:text-xl font-mono text-[#171717] tracking-tight font-medium">
+                      {localTime || "04:00 PM Vizag"}
+                    </p>
+                  </div>
+                  <p className="text-xs text-[#737373] font-serif italic">Indian Standard Time (GMT+5:30)</p>
                 </div>
 
-                <div className="hidden lg:block pt-8">
-                  <p className="text-xs tracking-widest text-neutral-400 uppercase font-sans">Aesthetic Core</p>
-                  <p className="text-xs italic text-neutral-400 font-serif mt-1">
+                <div className="hidden lg:block pt-4">
+                  <p className="text-[11px] font-mono tracking-[0.2em] text-[#737373] uppercase">Aesthetic Core</p>
+                  <p className="text-xs italic text-[#525252] font-serif mt-1">
                     Kinfolk • Aesop Editorial • Personal Journal
                   </p>
                 </div>
               </div>
 
               {/* Right Column: Menu Items */}
-              <nav className="lg:col-span-7 flex flex-col space-y-4">
+              <nav className="lg:col-span-7 flex flex-col space-y-2 md:space-y-3">
                 {menuItems.map((item, index) => {
-                  const isActive = activeSection === item.id ||
+                  const isActive =
+                    activeSection === item.id ||
                     (item.id === "home" && (activeSection === "home" || activeSection === "intro"));
                   return (
                     <motion.button
                       id={`menu-item-${item.id}`}
                       key={item.id}
-                      initial={{ x: -20, opacity: 0 }}
+                      initial={{ x: -16, opacity: 0 }}
                       animate={{ x: 0, opacity: 1 }}
-                      transition={{ delay: index * 0.05, duration: 0.4 }}
+                      transition={{ delay: index * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                       onClick={() => handleLinkClick(item.id)}
-                      className="text-left py-2 group cursor-pointer w-fit"
+                      className={`text-left p-2.5 md:p-3.5 rounded-xl transition-all duration-250 group cursor-pointer w-full flex items-baseline justify-between ${
+                        isActive
+                          ? "bg-white border border-black/[0.06] shadow-2xs"
+                          : "hover:bg-white/60 hover:border hover:border-black/[0.04]"
+                      }`}
                     >
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs text-[#666666] transition-transform duration-300 tracking-wider group-hover:translate-x-1 inline-block">
+                      <div className="flex items-baseline gap-3 md:gap-5">
+                        <span className="font-mono text-xs text-[#737373] tracking-wider shrink-0">
                           {item.label.split(".")[0]}
                         </span>
-                        <h2 className={`font-serif italic text-3xl md:text-5xl transition-all duration-300 ${
-                          isActive
-                            ? "text-[#1E40AF] underline decoration-blue-200 underline-offset-4"
-                            : "text-[#171717] hover:text-[#1E40AF] hover:pl-2"
-                        }`}>
-                          {item.name}
-                        </h2>
+                        <div>
+                          <h2
+                            className={`font-serif italic text-2xl sm:text-3xl md:text-4xl transition-colors duration-200 ${
+                              isActive ? "text-[#1E40AF]" : "text-[#171717] group-hover:text-[#1E40AF]"
+                            }`}
+                          >
+                            {item.name}
+                          </h2>
+                          <p className="text-xs font-sans text-[#737373] mt-0.5 hidden sm:block">
+                            {item.label.split(".")[1]}
+                          </p>
+                        </div>
                       </div>
-                      <p className="pl-8 text-xs font-sans text-[#666666]/70 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        {item.label.split(".")[1]}
-                      </p>
+
+                      <div className="shrink-0 pl-2">
+                        <ArrowRight
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isActive
+                              ? "text-[#1E40AF] translate-x-1"
+                              : "text-neutral-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-1"
+                          }`}
+                        />
+                      </div>
                     </motion.button>
                   );
                 })}
@@ -153,9 +195,9 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
             </div>
 
             {/* Bottom Footer block inside Menu */}
-            <div className="relative text-xs text-[#666666]/60 flex flex-col md:flex-row justify-between items-center gap-4 z-10 pt-4 border-t border-neutral-200/50">
+            <div className="relative text-xs text-[#737373] flex flex-col md:flex-row justify-between items-center gap-3 z-10 pt-4 border-t border-black/[0.06]">
               <span>This is not a portfolio. This is a quiet conversation.</span>
-              <span className="font-serif italic text-sm">Est. 2026. Still learning.</span>
+              <span className="font-serif italic text-xs md:text-sm">Est. 2026. Still learning.</span>
             </div>
           </motion.div>
         )}
@@ -163,3 +205,4 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
     </>
   );
 }
+
