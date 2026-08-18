@@ -259,7 +259,7 @@ export const PROJECTS_DATA: Project[] = [
     id: "derma-ai",
     title: "Derma AI",
     summary: "An AI-powered dermatology and trichology experience that analyzes skin and hair through multi-angle photos, identifies visible concerns, and turns them into personalized, budget-conscious care routines. Designed with a clean clinical interface, DermaAI combines AI analysis, visual skin mapping, lifestyle insights, product recommendations, and daily AM/PM rituals into one private, easy-to-understand experience.",
-    imageUrl: "https://lh3.googleusercontent.com/d/1hzjEhKyGaNc5uw_UHXXynRetZdm62erk",
+    imageUrl: "https://lh3.googleusercontent.com/d/1A56lgiQBjPtMlTxsdGkhTIZcF4XBmOtk",
     githubUrl: "https://github.com/rakeshjagganadh/Derma-AI",
     createdAt: 1786711663000
   },
@@ -267,14 +267,14 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-1787032777218-zijo",
     title: "Signal",
     summary: "Signal is a personal AI-powered daily intelligence app I built to stay updated on the topics I care about without getting overwhelmed by endless news. It curates 15–20 high-signal updates across areas like technology, startups, AI, design, and global trends, presenting them through a focused, swipe-based briefing experience designed for quick daily consumption.",
-    imageUrl: "https://lh3.googleusercontent.com/d/1A56lgiQBjPtMlTxsdGkhTIZcF4XBmOtk",
+    imageUrl: "https://lh3.googleusercontent.com/d/1Dhx7EB6-BBFWNUrAkn1PxHri99lXOdse",
     createdAt: 1787032777218
   },
   {
     id: "proj-1787032921072-kil0",
     title: "Name Your Brand",
     summary: "Name Your Brand is an AI-powered branding platform that helps turn business ideas into complete brand concepts from unique names and visual identities to a creative canvas for refining and shaping the final direction.",
-    imageUrl: "https://lh3.googleusercontent.com/d/1CQ997bA60VV5JEAYf4CAv-CKwibf4Qa1",
+    imageUrl: "https://lh3.googleusercontent.com/d/1hzjEhKyGaNc5uw_UHXXynRetZdm62erk",
     githubUrl: "https://github.com/rakeshjagannadha/Name-Your-Brand",
     createdAt: 1787032921072
   },
@@ -282,7 +282,7 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-1787033082601-i2o9",
     title: "Chill Bro",
     summary: "Chill Bro is a fun, real-time multiplayer cinema quiz where friends compete across English, Hindi, and Telugu movies. Players answer timed questions, use hints, climb leaderboards, and enjoy a casual game-night experience together, with Draw & Guess also available as a beta mode.",
-    imageUrl: "https://lh3.googleusercontent.com/d/1Dhx7EB6-BBFWNUrAkn1PxHri99lXOdse",
+    imageUrl: "https://lh3.googleusercontent.com/d/1uh1oT0bgpk5XPsB6wh6f2Hs9FQUwrpi9",
     githubUrl: "https://github.com/rakeshjagganadh/Chill-Bro",
     createdAt: 1787033082601
   },
@@ -297,7 +297,7 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-1787033387128-01df",
     title: "Riddle Room",
     summary: "Riddle Room is a fun, multiplayer web game where friends come together to solve timed riddles, compete for points, and see who can think fastest. Players can create or join private rooms, use hints, track team progress, and climb the leaderboard.\n\nWith Discord integration, friends can stay connected while playing, making it more than just a quiz.",
-    imageUrl: "https://lh3.googleusercontent.com/d/1uh1oT0bgpk5XPsB6wh6f2Hs9FQUwrpi9",
+    imageUrl: "https://lh3.googleusercontent.com/d/1CQ997bA60VV5JEAYf4CAv-CKwibf4Qa1",
     githubUrl: "https://github.com/rakeshjagganadh/Riddle-Room",
     createdAt: 1787033387128
   },
