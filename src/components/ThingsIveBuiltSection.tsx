@@ -1,25 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Project } from "../data";
-import initialProjectsData from "../data/projects.json";
+import { Project, PROJECTS_DATA } from "../data";
 import { ArrowUpRight, X } from "lucide-react";
 
 export default function ThingsIveBuiltSection() {
-  // Load projects from bundled JSON (or localStorage fallback in browser)
-  const [projects] = useState<Project[]>(() => {
-    try {
-      const saved = localStorage.getItem("rakesh_personal_projects");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
-        }
-      }
-    } catch {
-      // ignore
-    }
-    return Array.isArray(initialProjectsData) ? (initialProjectsData as Project[]) : [];
-  });
+  // Use projects directly from TypeScript data
+  const [projects] = useState<Project[]>(PROJECTS_DATA);
 
   // State for expanded project detail modal (Quick Look Specimen)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
