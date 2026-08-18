@@ -18,13 +18,7 @@ export default function ThingsIveBuiltSection() {
   };
 
   const resolveImageUrl = (url: string) => {
-    if (!url) return "";
-    if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
-      return url;
-    }
-    const cleanPath = url.startsWith("/") ? url.slice(1) : url;
-    const base = import.meta.env.BASE_URL || "/";
-    return base.endsWith("/") ? `${base}${cleanPath}` : `${base}/${cleanPath}`;
+    return url || "";
   };
 
   return (
