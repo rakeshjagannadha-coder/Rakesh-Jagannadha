@@ -254,14 +254,20 @@ export const LIFE_BELIEFS: LifeBelief[] = [
   }
 ];
 
-import { PROJECT_IMAGES } from "./data/projectImages";
+import dermaAiImg from "./assets/projects/derma-ai.jpg";
+import signalImg from "./assets/projects/signal.jpg";
+import nameYourBrandImg from "./assets/projects/name-your-brand.jpg";
+import chillBroImg from "./assets/projects/chill-bro.jpg";
+import neeruImg from "./assets/projects/neeru.jpg";
+import riddleRoomImg from "./assets/projects/riddle-room.jpg";
+import indiaConnectImg from "./assets/projects/india-connect.jpg";
 
 export const PROJECTS_DATA: Project[] = [
   {
     id: "derma-ai",
     title: "Derma AI",
     summary: "An AI-powered dermatology and trichology experience that analyzes skin and hair through multi-angle photos, identifies visible concerns, and turns them into personalized, budget-conscious care routines. Designed with a clean clinical interface, DermaAI combines AI analysis, visual skin mapping, lifestyle insights, product recommendations, and daily AM/PM rituals into one private, easy-to-understand experience.",
-    imageUrl: PROJECT_IMAGES["derma-ai"],
+    imageUrl: dermaAiImg,
     githubUrl: "https://github.com/rakeshjagganadh/Derma-AI",
     createdAt: 1786711663000
   },
@@ -269,14 +275,14 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-1787032777218-zijo",
     title: "Signal",
     summary: "Signal is a personal AI-powered daily intelligence app I built to stay updated on the topics I care about without getting overwhelmed by endless news. It curates 15–20 high-signal updates across areas like technology, startups, AI, design, and global trends, presenting them through a focused, swipe-based briefing experience designed for quick daily consumption.",
-    imageUrl: PROJECT_IMAGES["signal"],
+    imageUrl: signalImg,
     createdAt: 1787032777218
   },
   {
     id: "proj-1787032921072-kil0",
     title: "Name Your Brand",
     summary: "Name Your Brand is an AI-powered branding platform that helps turn business ideas into complete brand concepts from unique names and visual identities to a creative canvas for refining and shaping the final direction.",
-    imageUrl: PROJECT_IMAGES["name-your-brand"],
+    imageUrl: nameYourBrandImg,
     githubUrl: "https://github.com/rakeshjagannadha/Name-Your-Brand",
     createdAt: 1787032921072
   },
@@ -284,7 +290,7 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-1787033082601-i2o9",
     title: "Chill Bro",
     summary: "Chill Bro is a fun, real-time multiplayer cinema quiz where friends compete across English, Hindi, and Telugu movies. Players answer timed questions, use hints, climb leaderboards, and enjoy a casual game-night experience together, with Draw & Guess also available as a beta mode.",
-    imageUrl: PROJECT_IMAGES["chill-bro"],
+    imageUrl: chillBroImg,
     githubUrl: "https://github.com/rakeshjagganadh/Chill-Bro",
     createdAt: 1787033082601
   },
@@ -292,14 +298,14 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-1787033140232-1j9p",
     title: "Neeru",
     summary: "Neeru is a simple, minimal personal hydration companion designed to help me build a consistent water-drinking habit. It sends gentle reminders to drink water, lets me quickly log each intake, and tracks daily hydration against my personal goal.\n\nThe app also keeps a complete hydration history, with weekly and monthly insights, progress tracking, and analytics to help me understand my consistency over time.",
-    imageUrl: PROJECT_IMAGES["neeru"],
+    imageUrl: neeruImg,
     createdAt: 1787033140232
   },
   {
     id: "proj-1787033387128-01df",
     title: "Riddle Room",
     summary: "Riddle Room is a fun, multiplayer web game where friends come together to solve timed riddles, compete for points, and see who can think fastest. Players can create or join private rooms, use hints, track team progress, and climb the leaderboard.\n\nWith Discord integration, friends can stay connected while playing, making it more than just a quiz.",
-    imageUrl: PROJECT_IMAGES["riddle-room"],
+    imageUrl: riddleRoomImg,
     githubUrl: "https://github.com/rakeshjagganadh/Riddle-Room",
     createdAt: 1787033387128
   },
@@ -307,7 +313,7 @@ export const PROJECTS_DATA: Project[] = [
     id: "proj-1787034513715-9vup",
     title: "India Connect",
     summary: "IndiaConnect is a unified citizen directory that brings verified Indian government portals into one simple platform, helping users quickly find the right official link and access government services without confusion.",
-    imageUrl: PROJECT_IMAGES["india-connect"],
+    imageUrl: indiaConnectImg,
     githubUrl: "https://github.com/rakeshjagganadh/India-Connect",
     createdAt: 1787034513715
   }
