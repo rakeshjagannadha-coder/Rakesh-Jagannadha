@@ -75,6 +75,7 @@ export default function ThingsIveBuiltSection() {
                             src={resolvedSrc}
                             alt={project.title}
                             loading="lazy"
+                            referrerPolicy="no-referrer"
                             onError={() => handleImageError(project.id)}
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           />
@@ -192,6 +193,7 @@ export default function ThingsIveBuiltSection() {
                 <img
                   src={resolveImageUrl(selectedProject.imageUrl)}
                   alt={selectedProject.title}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-contain bg-[#171717]"
                 />
               </div>
