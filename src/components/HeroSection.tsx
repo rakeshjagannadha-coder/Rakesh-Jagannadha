@@ -25,9 +25,6 @@ export default function HeroSection() {
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FAF8F5] to-transparent pointer-events-none"></div>
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FAF8F5] to-transparent pointer-events-none"></div>
       </div>
-
-      {/* Decorative vertical line representing standard premium notebook bookbind layout */}
-      <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-[1px] bg-black/[0.05] pointer-events-none z-20"></div>
       
       {/* Spacer to clear the absolute standard header height */}
       <div className="relative z-10 h-10 md:h-20"></div>

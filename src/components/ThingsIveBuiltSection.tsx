@@ -26,9 +26,6 @@ export default function ThingsIveBuiltSection() {
       id="things-ive-built"
       className="relative min-h-0 md:min-h-screen py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#FAF8F5]"
     >
-      {/* Editorial side frame margin */}
-      <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-[1px] bg-black/[0.05] pointer-events-none"></div>
-
       <div className="max-w-6xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-14">
         
         {/* Header Block */}

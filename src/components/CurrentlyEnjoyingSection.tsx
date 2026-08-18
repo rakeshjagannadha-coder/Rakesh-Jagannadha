@@ -42,10 +42,7 @@ export default function CurrentlyEnjoyingSection() {
   ];
 
   return (
-    <section id="enjoying-chapter" className="relative py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#F3F0EC] border-t border-b border-black/5">
-      {/* Editorial side vertical frame line */}
-      <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-[1px] bg-black/[0.05] pointer-events-none"></div>
-
+    <section id="enjoying-chapter" className="relative py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#F3F0EC]">
       <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-16">
         <div className="space-y-2 md:space-y-3">
           <p className="text-xs font-mono tracking-[0.25em] text-[#737373] uppercase font-medium">Present Focus</p>

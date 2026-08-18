@@ -8,9 +8,6 @@ export default function IntroSection() {
       id="intro"
       className="relative min-h-0 md:min-h-screen flex flex-col justify-center px-6 py-10 sm:py-14 md:px-12 md:py-28 bg-[#FAF8F5]"
     >
-      {/* Accent frame margin line */}
-      <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-[1px] bg-black/[0.05] pointer-events-none"></div>
-
       <div className="max-w-4xl lg:pl-16 mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
         
         {/* Left Column: Bold Editorial Title */}

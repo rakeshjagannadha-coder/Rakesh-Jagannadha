@@ -11,9 +11,6 @@ export default function CurrentChapterSection() {
       id="current-chapter-section"
       className="relative min-h-0 md:min-h-screen py-10 sm:py-14 md:py-24 px-6 md:px-12 bg-[#F7F5F2]"
     >
-      {/* Editorial side frame margin */}
-      <div className="absolute left-6 md:left-12 top-0 bottom-0 w-[1px] bg-[#171717]/5 pointer-events-none"></div>
-
       <div className="max-w-4xl lg:pl-16 mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-12 mt-2 md:mt-8">
         
         {/* Left Column: Big Chapter Marker */}

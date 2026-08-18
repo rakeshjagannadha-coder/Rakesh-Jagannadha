@@ -8,13 +8,6 @@ interface NotFoundProps {
 export default function NotFound({ onReturnHome }: NotFoundProps) {
   return (
     <div className="relative min-h-screen bg-[#F7F5F2] text-[#171717] selection:bg-blue-600/10 selection:text-neutral-900 overflow-hidden flex flex-col justify-center items-center px-6 md:px-12">
-      
-      {/* Decorative full notebook subtle border frame around the page */}
-      <div className="fixed inset-4 md:inset-8 border border-[#171717]/5 pointer-events-none z-30 rounded-sm"></div>
-
-      {/* Editorial side frame margin */}
-      <div className="absolute left-6 md:left-12 top-0 bottom-0 w-[1px] bg-[#171717]/5 pointer-events-none"></div>
-
       <div className="max-w-xl text-center space-y-8 relative z-10 pl-0 md:pl-12">
         {/* Subtle logo/icon */}
         <motion.div

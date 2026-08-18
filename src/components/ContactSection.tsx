@@ -19,9 +19,6 @@ export default function ContactSection({ onScrollToTop }: ContactSectionProps) {
       id="contact-chapter"
       className="relative min-h-0 md:min-h-screen py-10 sm:py-16 md:py-24 px-6 md:px-12 bg-[#FAF8F5] flex flex-col justify-between"
     >
-      {/* Editorial side frame margin */}
-      <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-[1px] bg-black/[0.05] pointer-events-none"></div>
-
       {/* Spacer to align content */}
       <div className="h-1 md:h-10"></div>
 

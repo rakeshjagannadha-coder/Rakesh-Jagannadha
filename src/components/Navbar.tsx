@@ -89,9 +89,6 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-50 bg-[#FAF8F5] text-[#171717] flex flex-col justify-between p-6 md:p-14 overflow-y-auto"
           >
-            {/* Outline Frame representing book cover margin */}
-            <div className="absolute inset-3 md:inset-6 border border-black/[0.04] pointer-events-none rounded-xl"></div>
-
             {/* Inner Header */}
             <div className="relative flex justify-between items-center z-10">
               <div className="flex items-center gap-3">

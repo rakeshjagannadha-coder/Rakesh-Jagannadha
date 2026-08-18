@@ -35,9 +35,6 @@ export default function LateNightSection() {
       id="thoughts-chapter"
       className="relative min-h-0 md:min-h-screen py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#F3F0EC] overflow-hidden flex flex-col justify-center"
     >
-      {/* Absolute side frame vertical line */}
-      <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-[1px] bg-black/[0.05] pointer-events-none"></div>
-
       {/* Decorative Night Sky Soft Overlay */}
       <div className="absolute top-12 right-12 opacity-15 pointer-events-none">
         <Moon className="w-16 h-16 text-[#1E40AF]" />
