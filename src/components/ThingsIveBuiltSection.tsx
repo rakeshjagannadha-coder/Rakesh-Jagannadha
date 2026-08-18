@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Project, PROJECTS_DATA } from "../data";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, X, Sparkles } from "lucide-react";
 
 export default function ThingsIveBuiltSection() {
   // Use projects directly from TypeScript data
@@ -9,6 +9,23 @@ export default function ThingsIveBuiltSection() {
 
   // State for expanded project detail modal (Quick Look Specimen)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  // Image load error fallback tracker
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
+
+  const handleImageError = (projectId: string) => {
+    setBrokenImages((prev) => ({ ...prev, [projectId]: true }));
+  };
+
+  const resolveImageUrl = (url: string) => {
+    if (!url) return "";
+    if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
+      return url;
+    }
+    const cleanPath = url.startsWith("/") ? url.slice(1) : url;
+    const base = import.meta.env.BASE_URL || "/";
+    return base.endsWith("/") ? `${base}${cleanPath}` : `${base}/${cleanPath}`;
+  };
 
   return (
     <section
@@ -39,80 +56,93 @@ export default function ThingsIveBuiltSection() {
         {projects.length > 0 ? (
           <div className="space-y-3">
             <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-7 pt-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
-              {projects.map((project, index) => (
-                <motion.div
-                  id={`project-card-${project.id}`}
-                  key={project.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="group flex flex-col justify-between bg-white border border-black/[0.06] hover:border-black/15 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.06)] rounded-2xl p-4 sm:p-5 transition-all duration-300 relative shrink-0 w-[82vw] max-w-[310px] md:w-auto md:shrink snap-center"
-                >
-                  <div>
-                    {/* Project Image Viewport with Click-to-Expand Quick Look */}
-                    <div
-                      onClick={() => setSelectedProject(project)}
-                      className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#F3F0EC] border border-black/[0.04] mb-3.5 cursor-pointer"
-                    >
-                      <img
-                        src={project.imageUrl}
-                        alt={project.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span className="bg-white/95 backdrop-blur-xs text-[#171717] text-[11px] font-mono uppercase px-3 py-1.5 rounded-full shadow-xs tracking-wider font-medium">
-                          View Specimen
-                        </span>
+              {projects.map((project, index) => {
+                const isBroken = brokenImages[project.id];
+                const resolvedSrc = resolveImageUrl(project.imageUrl);
+
+                return (
+                  <motion.div
+                    id={`project-card-${project.id}`}
+                    key={project.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.5, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                    className="group flex flex-col justify-between bg-white border border-black/[0.06] hover:border-black/15 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_-6px_rgba(0,0,0,0.06)] rounded-2xl p-4 sm:p-5 transition-all duration-300 relative shrink-0 w-[82vw] max-w-[310px] md:w-auto md:shrink snap-center"
+                  >
+                    <div>
+                      {/* Project Image Viewport with Click-to-Expand Quick Look */}
+                      <div
+                        onClick={() => setSelectedProject(project)}
+                        className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#F3F0EC] border border-black/[0.04] mb-3.5 cursor-pointer"
+                      >
+                        {!isBroken && resolvedSrc ? (
+                          <img
+                            src={resolvedSrc}
+                            alt={project.title}
+                            loading="lazy"
+                            onError={() => handleImageError(project.id)}
+                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-neutral-800 to-neutral-950 flex flex-col items-center justify-center p-4 text-center text-white">
+                            <Sparkles className="w-6 h-6 text-amber-300/80 mb-1.5" />
+                            <span className="font-serif text-sm tracking-wide text-neutral-200">{project.title}</span>
+                          </div>
+                        )}
+                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                          <span className="bg-white/95 backdrop-blur-xs text-[#171717] text-[11px] font-mono uppercase px-3 py-1.5 rounded-full shadow-xs tracking-wider font-medium">
+                            View Specimen
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Title and Summary */}
+                      <div className="space-y-2">
+                        <h3
+                          onClick={() => setSelectedProject(project)}
+                          className="font-serif text-xl sm:text-2xl text-[#171717] font-normal leading-snug tracking-tight group-hover:text-[#1E40AF] transition-colors cursor-pointer"
+                        >
+                          {project.title}
+                        </h3>
+
+                        <p className="font-sans text-xs sm:text-sm text-[#525252] font-light leading-relaxed line-clamp-3">
+                          {project.summary}
+                        </p>
                       </div>
                     </div>
 
-                    {/* Title and Summary */}
-                    <div className="space-y-2">
-                      <h3
-                        onClick={() => setSelectedProject(project)}
-                        className="font-serif text-xl sm:text-2xl text-[#171717] font-normal leading-snug tracking-tight group-hover:text-[#1E40AF] transition-colors cursor-pointer"
-                      >
-                        {project.title}
-                      </h3>
+                    {/* Card Footer Bar */}
+                    <div className="mt-4 pt-3 border-t border-dashed border-black/[0.06] flex items-center justify-between">
+                      {project.githubUrl ? (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono font-medium tracking-wider text-[#1E40AF] hover:text-[#171717] uppercase transition-colors"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      ) : (
+                        <button
+                          onClick={() => setSelectedProject(project)}
+                          className="text-xs font-mono font-medium tracking-wider text-[#737373] hover:text-[#1E40AF] uppercase transition-colors cursor-pointer"
+                        >
+                          Case Note
+                        </button>
+                      )}
 
-                      <p className="font-sans text-xs sm:text-sm text-[#525252] font-light leading-relaxed line-clamp-3">
-                        {project.summary}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Card Footer Bar */}
-                  <div className="mt-4 pt-3 border-t border-dashed border-black/[0.06] flex items-center justify-between">
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-mono font-medium tracking-wider text-[#1E40AF] hover:text-[#171717] uppercase transition-colors"
-                      >
-                        <span>GitHub</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
                       <button
                         onClick={() => setSelectedProject(project)}
-                        className="text-xs font-mono font-medium tracking-wider text-[#737373] hover:text-[#1E40AF] uppercase transition-colors cursor-pointer"
+                        className="text-[11px] font-sans text-[#737373] hover:text-[#1E40AF] transition-colors cursor-pointer"
                       >
-                        Case Note
+                        Details &rarr;
                       </button>
-                    )}
-
-                    <button
-                      onClick={() => setSelectedProject(project)}
-                      className="text-[11px] font-sans text-[#737373] hover:text-[#1E40AF] transition-colors cursor-pointer"
-                    >
-                      Details &rarr;
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
 
             {/* Mobile Swipe Helper Label */}
@@ -166,7 +196,7 @@ export default function ThingsIveBuiltSection() {
               {/* Expanded Image */}
               <div className="aspect-[16/10] overflow-hidden rounded-xl bg-neutral-900 border border-black/[0.06] shadow-inner">
                 <img
-                  src={selectedProject.imageUrl}
+                  src={resolveImageUrl(selectedProject.imageUrl)}
                   alt={selectedProject.title}
                   className="w-full h-full object-contain bg-[#171717]"
                 />

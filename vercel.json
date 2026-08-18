@@ -1,8 +1,7 @@
 {
-  "framework": "vite",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|projects/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
