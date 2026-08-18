@@ -4,32 +4,38 @@ import path from 'path';
 import fs from 'fs';
 import {defineConfig, Plugin} from 'vite';
 
-function generateSitemap(projects: Array<{ title: string; slug?: string; published?: boolean }>) {
-  try {
-    const sitemapPath = path.resolve(__dirname, 'public/sitemap.xml');
-    const published = Array.isArray(projects) ? projects.filter(p => p && p.published !== false) : [];
-    const today = new Date().toISOString().split('T')[0];
-    const urls = [
-      `  <url>\n    <loc>https://rakeshjagannadha.vercel.app/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
-      ...published.map(p => {
-        const rawSlug = p.slug && p.slug.trim() ? p.slug : (p.title || '');
-        const slug = rawSlug.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-        return `  <url>\n    <loc>https://rakeshjagannadha.vercel.app/projects/${slug}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`;
-      })
-    ];
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
-    fs.writeFileSync(sitemapPath, xml, 'utf-8');
-  } catch (err) {
-    console.warn('Could not auto-generate sitemap.xml:', err);
-  }
-}
-
 function projectsApiPlugin(): Plugin {
   return {
     name: 'projects-api-plugin',
     configureServer(server) {
+      // Serve static images directly from public directory
+      server.middlewares.use((req, res, next) => {
+        if (req.url && (req.url.startsWith('/projects/') || req.url.startsWith('/images/'))) {
+          const cleanUrl = req.url.split('?')[0];
+          const filePath = path.resolve(__dirname, 'public', cleanUrl.replace(/^\//, ''));
+          if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+            const ext = path.extname(filePath).toLowerCase();
+            const mimeTypes: Record<string, string> = {
+              '.jpg': 'image/jpeg',
+              '.jpeg': 'image/jpeg',
+              '.png': 'image/png',
+              '.webp': 'image/webp',
+              '.svg': 'image/svg+xml',
+              '.gif': 'image/gif',
+            };
+            res.setHeader('Content-Type', mimeTypes[ext] || 'application/octet-stream');
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+            const stream = fs.createReadStream(filePath);
+            stream.pipe(res);
+            return;
+          }
+        }
+        next();
+      });
+
       server.middlewares.use('/api/projects', (req, res) => {
         const filePath = path.resolve(__dirname, 'src/data/projects.json');
+        const projectsImagesDir = path.resolve(__dirname, 'public/projects');
         
         if (req.method === 'GET') {
           res.setHeader('Content-Type', 'application/json');
@@ -43,23 +49,54 @@ function projectsApiPlugin(): Plugin {
         }
 
         if (req.method === 'POST') {
-          let body = '';
+          const chunks: Buffer[] = [];
           req.on('data', chunk => {
-            body += chunk;
+            chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
           });
           req.on('end', () => {
             try {
+              const body = Buffer.concat(chunks).toString('utf-8');
               const parsed = JSON.parse(body);
+              
+              if (!Array.isArray(parsed)) {
+                throw new Error('Payload must be an array of projects');
+              }
+
+              if (!fs.existsSync(projectsImagesDir)) {
+                fs.mkdirSync(projectsImagesDir, { recursive: true });
+              }
+
+              // Process each project to convert base64 images into physical disk files
+              const processed = parsed.map((item: any, index: number) => {
+                if (item.imageUrl && typeof item.imageUrl === 'string' && item.imageUrl.startsWith('data:image/')) {
+                  const match = item.imageUrl.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/);
+                  if (match) {
+                    let ext = match[1].toLowerCase();
+                    if (ext === 'jpeg') ext = 'jpg';
+                    if (ext === 'svg+xml') ext = 'svg';
+                    const base64Data = match[2];
+                    const safeTitle = (item.title || `project-${index + 1}`).toLowerCase().replace(/[^a-z0-9]/g, '-').slice(0, 30);
+                    const fileName = `${safeTitle}-${Date.now().toString(36)}.${ext}`;
+                    const targetImagePath = path.join(projectsImagesDir, fileName);
+                    
+                    fs.writeFileSync(targetImagePath, Buffer.from(base64Data, 'base64'));
+                    return {
+                      ...item,
+                      imageUrl: `/projects/${fileName}`
+                    };
+                  }
+                }
+                return item;
+              });
+
               const dir = path.dirname(filePath);
               if (!fs.existsSync(dir)) {
                 fs.mkdirSync(dir, { recursive: true });
               }
-              fs.writeFileSync(filePath, JSON.stringify(parsed, null, 2), 'utf-8');
-              if (Array.isArray(parsed)) {
-                generateSitemap(parsed);
-              }
+              fs.writeFileSync(filePath, JSON.stringify(processed, null, 2), 'utf-8');
+              
               res.setHeader('Content-Type', 'application/json');
-              res.end(JSON.stringify({ success: true, count: Array.isArray(parsed) ? parsed.length : 0 }));
+              res.end(JSON.stringify({ success: true, projects: processed }));
             } catch (err) {
               res.statusCode = 500;
               res.setHeader('Content-Type', 'application/json');
