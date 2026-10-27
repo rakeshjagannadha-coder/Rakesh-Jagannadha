@@ -13,18 +13,14 @@ export default function LifeBeliefsSection() {
   return (
     <section
       id="beliefs-chapter"
-      className="relative min-h-0 md:min-h-screen py-16 sm:py-20 md:py-32 px-6 md:px-14 bg-[#FAF8F5] border-t border-black/[0.06]"
+      className="relative min-h-0 md:min-h-screen py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#FAF8F5]"
     >
-      <div className="max-w-4xl lg:pl-12 mx-auto w-full space-y-12 md:space-y-16">
+      <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-20">
         
         {/* Section Header */}
-        <div className="space-y-2 max-w-xl border-b border-black/[0.06] pb-6">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#6B7280]">
-            <span>06</span>
-            <span aria-hidden="true" className="text-black/20">·</span>
-            <span>Personal Creed &amp; Axioms</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#121212] font-normal tracking-tight">
+        <div className="space-y-2 md:space-y-3 max-w-xl">
+          <p className="text-xs font-mono tracking-[0.25em] text-[#737373] uppercase font-medium">Philosophy</p>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             How I View the World
           </h2>
           <p className="font-sans text-sm sm:text-base text-[#525252] font-light leading-relaxed">
@@ -52,8 +48,8 @@ export default function LifeBeliefsSection() {
                   </span>
                   <h3 className={`font-serif leading-tight tracking-tight ${
                     isKamKaro 
-                      ? "text-3xl md:text-4xl italic text-[#1D4ED8] font-normal" 
-                      : "text-2xl md:text-3xl text-[#121212] font-normal"
+                      ? "text-3xl md:text-4xl italic text-[#1E40AF] font-normal" 
+                      : "text-2xl md:text-3xl text-[#171717] font-normal"
                   }`}>
                     {belief.statement}
                   </h3>
@@ -86,12 +82,12 @@ export default function LifeBeliefsSection() {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className={`font-serif text-base leading-snug tracking-tight ${
-                      isKamKaro ? "italic text-[#1D4ED8] font-medium" : "text-[#121212]"
+                      isKamKaro ? "italic text-[#1E40AF] font-medium" : "text-[#171717]"
                     }`}>
                       {belief.statement}
                     </span>
                   </div>
-                  <ChevronDown className={`w-4 h-4 text-[#6B7280] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#1D4ED8]" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#737373] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#1E40AF]" : ""}`} />
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -103,7 +99,7 @@ export default function LifeBeliefsSection() {
                       transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-3 font-sans text-xs text-[#525252] leading-relaxed border-t border-black/[0.05] mt-3 font-light">
+                      <p className="pt-2.5 font-sans text-xs text-[#525252] leading-relaxed pl-1 border-t border-black/[0.05] mt-2.5 font-light">
                         {belief.meaning}
                       </p>
                     </motion.div>
@@ -115,7 +111,7 @@ export default function LifeBeliefsSection() {
         </div>
 
         {/* Closing Monograph Thought */}
-        <div className="pt-8 border-t border-black/[0.06] max-w-xl text-[#6B7280] font-serif italic text-sm md:text-base leading-relaxed">
+        <div className="pt-4 md:pt-10 border-t border-black/[0.06] max-w-xl text-[#737373] font-serif italic text-xs md:text-sm leading-relaxed">
           "Some of my absolute favorite conversations started with complete strangers on long train rides or in busy airport queues. There is something irreplaceable about immediate, unscripted connection."
         </div>
 

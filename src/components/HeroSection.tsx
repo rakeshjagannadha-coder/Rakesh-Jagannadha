@@ -34,7 +34,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.25em] text-[#6B7280]"
+          className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.25em] text-[#737373]"
         >
           <span>Visakhapatnam, India</span>
           <span aria-hidden="true" className="text-black/25">·</span>
@@ -56,7 +56,7 @@ export default function HeroSection() {
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.1, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-[#121212] font-normal leading-[0.92] tracking-tight"
+            className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-[#171717] font-normal leading-[0.92] tracking-tight"
           >
             I'm Rakesh.
           </motion.h1>
@@ -74,7 +74,7 @@ export default function HeroSection() {
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#121212] font-normal tracking-tight"
+            className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#171717] font-normal tracking-tight"
           >
             I build.
           </motion.h2>
@@ -85,7 +85,7 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.45, duration: 0.8 }}
-          className="font-mono text-xs sm:text-sm text-[#6B7280] uppercase tracking-[0.22em] pt-2"
+          className="font-mono text-xs sm:text-sm text-[#737373] uppercase tracking-[0.22em] pt-2"
         >
           I'm just getting started.
         </motion.p>
@@ -99,7 +99,7 @@ export default function HeroSection() {
           <span className="text-[#9CA3AF] font-mono text-[11px] uppercase tracking-wider mr-1">Pursuits</span>
           {keywords.map((word, index) => (
             <span key={word} className="inline-flex items-center gap-3">
-              <span className="hover:text-[#1D4ED8] transition-colors cursor-default font-medium">
+              <span className="hover:text-[#1E40AF] transition-colors cursor-default font-medium">
                 {word}
               </span>
               {index < keywords.length - 1 && (
@@ -114,14 +114,14 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.8 }}
-          className="md:col-span-4 flex items-center gap-2 justify-start md:justify-end text-[#6B7280] text-xs font-mono uppercase tracking-[0.2em]"
+          className="md:col-span-4 flex items-center gap-2 justify-start md:justify-end text-[#737373] text-xs font-mono uppercase tracking-[0.2em]"
         >
           <span>Scroll to Explore</span>
           <motion.div
             animate={{ y: [0, 4, 0] }}
             transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
           >
-            <ArrowDown className="w-3.5 h-3.5 text-[#121212]" />
+            <ArrowDown className="w-3.5 h-3.5 text-[#171717]" />
           </motion.div>
         </motion.div>
       </div>
