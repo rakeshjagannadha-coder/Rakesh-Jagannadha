@@ -106,17 +106,7 @@ export default function ThingsIveBuiltSection() {
 
                     {/* Card Footer Bar */}
                     <div className="mt-4 pt-3 border-t border-dashed border-black/[0.06] flex items-center justify-between">
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono font-medium tracking-wider text-[#1E40AF] hover:text-[#171717] uppercase transition-colors"
-                        >
-                          <span>Live Site</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      ) : project.githubUrl ? (
+                      {project.githubUrl ? (
                         <a
                           href={project.githubUrl}
                           target="_blank"
@@ -216,34 +206,20 @@ export default function ThingsIveBuiltSection() {
               </div>
 
               {/* Modal Footer */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06]">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {selectedProject.liveUrl && (
-                    <a
-                      href={selectedProject.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1E40AF] hover:bg-[#172554] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer shadow-xs"
-                    >
-                      <span>Visit Live Website</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                  )}
-                  {selectedProject.githubUrl && (
-                    <a
-                      href={selectedProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer shadow-xs"
-                    >
-                      <span>View Repository</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                  )}
-                  {!selectedProject.liveUrl && !selectedProject.githubUrl && (
-                    <span className="text-xs font-mono text-[#737373]">Private Archive</span>
-                  )}
-                </div>
+              <div className="flex items-center justify-between pt-4 border-t border-black/[0.06]">
+                {selectedProject.githubUrl ? (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer shadow-xs"
+                  >
+                    <span>View Repository</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <span className="text-xs font-mono text-[#737373]">Private Archive</span>
+                )}
 
                 <button
                   onClick={() => setSelectedProject(null)}

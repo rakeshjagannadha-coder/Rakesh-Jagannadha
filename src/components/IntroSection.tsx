@@ -72,31 +72,37 @@ export default function IntroSection() {
             I spend a lot of time observing. I usually ask far more questions than I answer.
           </motion.p>
 
-          {/* Observations editorial strip */}
-          <div className="py-4 border-t border-b border-black/[0.06] flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3 font-mono text-xs text-[#121212]">
-            <span className="text-[#6B7280] text-[10px] uppercase tracking-widest mr-1">Constants</span>
+          {/* Observations tactile grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 py-3 md:py-4 border-t border-b border-black/[0.06]">
             {observations.map((item, index) => (
-              <div key={item} className="flex items-center gap-2">
-                <span className="text-[#9CA3AF] text-[11px]">0{index + 1}</span>
-                <span className="font-serif italic text-base sm:text-lg text-[#121212]">
-                  {item.replace(".", "")}
+              <motion.div
+                id={`obs-item-${index}`}
+                key={item}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.45 + index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="p-2.5 sm:p-3 bg-white rounded-lg border border-black/[0.05] space-y-1 shadow-2xs hover:border-black/15 transition-all duration-200"
+              >
+                <span className="text-[10px] font-mono text-[#1E40AF] font-semibold tracking-wider">
+                  0{index + 1}
                 </span>
-                {index < observations.length - 1 && (
-                  <span aria-hidden="true" className="text-black/15 ml-3 sm:ml-4">/</span>
-                )}
-              </div>
+                <p className="font-serif italic text-base sm:text-lg md:text-xl text-[#171717] leading-none">
+                  {item.replace(".", "")}
+                </p>
+              </motion.div>
             ))}
           </div>
 
-          <motion.blockquote
+          <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#121212] pt-3 leading-snug"
+            transition={{ duration: 0.7, delay: 0.6 }}
+            className="font-serif italic text-lg sm:text-xl md:text-2xl text-[#171717] pt-1 md:pt-2"
           >
-            "Curiosity isn't an intellectual hobby. It is the only reliable compass for building things that matter."
-          </motion.blockquote>
+            "Maybe that's why curiosity has become such a big part of who I am."
+          </motion.p>
         </div>
 
       </div>

@@ -1,21 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   
   --color-paper: #FAF8F5;
   --color-paper-warm: #F4F0EA;
   --color-paper-muted: #ECE7DF;
   --color-surface: #FFFFFF;
-  --color-carbon: #121212;
-  --color-graphite: #404040;
-  --color-muted: #6B7280;
-  --color-ink: #1D4ED8;
+  --color-carbon: #171717;
+  --color-graphite: #525252;
+  --color-muted: #737373;
+  --color-ink: #1E40AF;
   --color-ink-light: #3B82F6;
-  --color-accent-warm: #B45309;
+  --color-accent-warm: #D97706;
 }
 
 /* Base HTML and Canvas Styling */
