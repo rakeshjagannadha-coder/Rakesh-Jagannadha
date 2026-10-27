@@ -30,6 +30,7 @@ export interface Project {
   summary: string;
   imageUrl: string;
   githubUrl?: string;
+  liveUrl?: string;
   createdAt?: number;
 }
 
@@ -255,6 +256,14 @@ export const LIFE_BELIEFS: LifeBelief[] = [
 ];
 
 export const PROJECTS_DATA: Project[] = [
+  {
+    id: "aura",
+    title: "AURA",
+    summary: "AURA is a premium web-based music player designed for immersive listening, combining local music, YouTube, and Audius in one unified experience. It features a custom audio studio with a 10-band EQ, spatial audio, reverb, real-time visualizations, curated soundscapes, and Listen Together rooms - bringing the power of a personal music studio into the browser.",
+    imageUrl: "/assets/aistudio/AURA_Studio_in_Purple_Light_0886c57b.png",
+    liveUrl: "https://auramusicstudio.vercel.app/",
+    createdAt: 1787035000000
+  },
   {
     id: "derma-ai",
     title: "Derma AI",

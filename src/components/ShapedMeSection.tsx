@@ -27,13 +27,17 @@ export default function ShapedMeSection() {
       <div className="max-w-6xl lg:pl-16 mx-auto w-full space-y-8 md:space-y-16">
         
         {/* Header Block */}
-        <div className="space-y-2.5 md:space-y-3 max-w-2xl border-l-2 border-[#1E40AF]/20 pl-5 md:pl-6">
-          <p className="text-xs font-sans tracking-[0.3em] text-[#737373] uppercase font-medium">History & Roots</p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#171717] font-normal tracking-tight">
+        <div className="space-y-2 max-w-2xl border-b border-black/[0.06] pb-6">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#6B7280]">
+            <span>04</span>
+            <span aria-hidden="true" className="text-black/20">·</span>
+            <span>Origins &amp; Influences</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#121212] font-normal tracking-tight">
             Things That Shaped Me
           </h2>
-          <p className="font-serif italic text-base md:text-xl text-[#525252]">
-            A few things quietly changed the way I see the world.
+          <p className="font-sans text-sm sm:text-base md:text-lg text-[#525252] font-light leading-relaxed">
+            Formative cities, quiet realizations, and cultural rabbit holes that altered my mental models.
           </p>
         </div>
 
@@ -104,7 +108,7 @@ export default function ShapedMeSection() {
                         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pt-3 text-xs font-serif italic text-[#525252] leading-relaxed border-l-2 border-[#1E40AF]/30 pl-3">
+                        <p className="pt-2 text-xs font-serif italic text-[#404040] leading-relaxed p-2.5 bg-[#FAF8F5] border border-black/[0.04]">
                           {block.longerNote}
                         </p>
                       </motion.div>
@@ -177,7 +181,7 @@ export default function ShapedMeSection() {
                           transition={{ duration: 0.3 }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-2 text-[11px] font-serif italic text-[#525252] leading-relaxed border-l-2 border-[#1E40AF]/30 pl-2.5">
+                          <p className="pt-2 text-[11px] font-serif italic text-[#404040] leading-relaxed p-2 bg-[#FAF8F5] border border-black/[0.04]">
                             {block.longerNote}
                           </p>
                         </motion.div>
