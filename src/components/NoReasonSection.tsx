@@ -30,18 +30,22 @@ export default function NoReasonSection() {
       <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-14">
         
         {/* Header Block */}
-        <div className="space-y-2 md:space-y-3 max-w-2xl border-l-2 border-[#1E40AF]/20 pl-5 md:pl-6">
-          <p className="text-xs font-sans tracking-[0.3em] text-[#737373] uppercase font-medium">Lighter Activities</p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#171717] font-normal tracking-tight">
+        <div className="space-y-2 max-w-2xl border-b border-black/[0.06] pb-6">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#6B7280]">
+            <span>07</span>
+            <span aria-hidden="true" className="text-black/20">·</span>
+            <span>Unscheduled Play</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#121212] font-normal tracking-tight">
             Things I Do For No Reason
           </h2>
-          <p className="font-serif italic text-sm sm:text-base md:text-xl text-[#525252]">
-            Not everything has to become work.
+          <p className="font-sans text-sm sm:text-base text-[#525252] font-light leading-relaxed">
+            Not everything has to become work. Some things exist purely for the joy of craft and observation.
           </p>
         </div>
 
-        {/* Desktop Layout: Column-Staggered List Rows (Hidden on Mobile) */}
-        <div className="hidden md:block divide-y divide-black/[0.06] border-t border-b border-black/[0.06] bg-white/60 rounded-xl overflow-hidden shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] border border-black/[0.06]">
+        {/* Desktop Layout: Column-Staggered List Rows */}
+        <div className="hidden md:block divide-y divide-black/[0.06] border-t border-b border-black/[0.06] bg-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] border border-black/[0.08]">
           {NO_REASON_ITEMS.map((item, index) => (
             <motion.div
               id={`no-reason-row-${index}`}
@@ -49,20 +53,20 @@ export default function NoReasonSection() {
               initial={{ opacity: 0, x: -8 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className="group py-5 md:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200 hover:bg-white px-6 cursor-default"
+              transition={{ duration: 0.4, delay: index * 0.03, ease: [0.16, 1, 0.3, 1] }}
+              className="group py-5 flex items-center justify-between gap-6 transition-colors duration-150 hover:bg-[#FAF8F5] px-6 cursor-default"
             >
-              <div className="flex items-center gap-5">
-                <span className="font-mono text-xs text-[#1E40AF] font-semibold tracking-wider">
-                  0{index + 1}
+              <div className="flex items-baseline gap-5">
+                <span className="font-mono text-xs text-[#9CA3AF] tracking-wider shrink-0">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-serif text-2xl md:text-3xl text-[#171717] group-hover:translate-x-1.5 group-hover:text-[#1E40AF] transition-all duration-200">
+                <span className="font-serif italic text-2xl text-[#121212] group-hover:text-[#1D4ED8] transition-colors">
                   {item}
                 </span>
               </div>
               
-              <div className="max-w-md md:text-right">
-                <p className="font-sans text-xs md:text-sm text-[#737373] group-hover:text-[#525252] font-light italic transition-colors duration-200">
+              <div className="max-w-md text-right">
+                <p className="font-sans text-xs sm:text-sm text-[#6B7280] font-light">
                   {whimsicalSubtexts[item] || "A harmless wandering of the mind."}
                 </p>
               </div>
@@ -70,25 +74,25 @@ export default function NoReasonSection() {
           ))}
         </div>
 
-        {/* Mobile Layout: Accordion (Visible on Mobile Only) */}
-        <div className="block md:hidden border border-black/[0.06] bg-white rounded-xl divide-y divide-black/[0.05] overflow-hidden shadow-2xs">
+        {/* Mobile Layout: Accordion (Clean) */}
+        <div className="block md:hidden border border-black/[0.08] bg-white divide-y divide-black/[0.05] shadow-2xs">
           {NO_REASON_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={`accordion-${item}`} className="p-3 sm:p-4">
+              <div key={`accordion-${item}`} className="p-4">
                 <button
                   onClick={() => handleToggle(index)}
-                  className="w-full flex justify-between items-center text-left py-0.5 cursor-pointer"
+                  className="w-full flex justify-between items-center text-left cursor-pointer"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-[10px] text-[#1E40AF] font-semibold">
-                      0{index + 1}
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[11px] text-[#9CA3AF]">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-serif text-base text-[#171717] font-medium">
+                    <span className="font-serif italic text-lg text-[#121212]">
                       {item}
                     </span>
                   </div>
-                  <ChevronDown className={`w-4 h-4 text-[#737373] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#1E40AF]" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#6B7280] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#1D4ED8]" : ""}`} />
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -97,10 +101,10 @@ export default function NoReasonSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-2 pl-6 pr-2 font-sans text-xs text-[#525252] leading-relaxed italic border-l-2 border-[#1E40AF]/30 mt-2">
+                      <p className="pt-3 pl-6 font-sans text-xs text-[#525252] leading-relaxed border-t border-black/[0.04] mt-3 font-light">
                         {whimsicalSubtexts[item] || "A harmless wandering of the mind."}
                       </p>
                     </motion.div>
@@ -112,8 +116,8 @@ export default function NoReasonSection() {
         </div>
 
         {/* Handcrafted sign off */}
-        <div className="flex justify-start text-xs font-serif italic text-[#737373] mt-4 pl-1">
-          *Guilt-free curiosity drives the highest learning curves.
+        <div className="text-xs font-serif italic text-[#6B7280] pt-2">
+          *Guilt-free curiosity drives the deepest learning curves.
         </div>
 
       </div>
