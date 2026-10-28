@@ -59,10 +59,10 @@ export default function CuriositySection() {
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-2.5 md:space-y-4"
               >
-                <div className="text-[11px] font-mono text-[#1D4ED8] tracking-[0.2em] uppercase">
-                  Active Inquiry {String(index + 1).padStart(2, "0")} / {String(CURIO_THOUGHTS.length).padStart(2, "0")}
+                <div className="text-[10px] md:text-xs font-mono text-[#1E40AF]/70 tracking-[0.2em] uppercase">
+                  Thought Module {index + 1} of {CURIO_THOUGHTS.length}
                 </div>
-                <h3 className="font-serif italic text-2xl sm:text-3xl md:text-5xl text-[#121212] leading-tight tracking-tight">
+                <h3 className="font-serif italic text-xl sm:text-2xl md:text-5xl text-[#171717] leading-tight tracking-tight">
                   "{currentThought}"
                 </h3>
               </motion.div>
@@ -70,17 +70,17 @@ export default function CuriositySection() {
           </div>
 
           {/* Interaction toolbar */}
-          <div className="flex flex-row items-center justify-between gap-2 pt-6 md:pt-10 border-t border-black/[0.06] mt-6 md:mt-10">
+          <div className="flex flex-row items-center justify-between gap-2 pt-4 md:pt-12 border-t border-neutral-200/50 mt-4 md:mt-12">
             
             {/* Play Pause button */}
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#6B7280] hover:text-[#121212] transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 text-[10px] md:text-xs font-sans tracking-wider uppercase text-[#666666] hover:text-[#171717] transition-colors cursor-pointer"
             >
               {isPlaying ? (
                 <>
-                  <Pause className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                  <span className="hidden sm:inline">Auto-cycling (5s)</span>
+                  <Pause className="w-3.5 h-3.5 text-[#1E40AF]" />
+                  <span className="hidden sm:inline">Auto-rotating (5s)</span>
                   <span className="inline sm:hidden">Auto</span>
                 </>
               ) : (
@@ -91,26 +91,24 @@ export default function CuriositySection() {
               )}
             </button>
 
-            {/* Pagination Controls (Clean Architectural Buttons) */}
-            <div className="flex items-center gap-3">
+            {/* Pagination Controls */}
+            <div className="flex items-center gap-2 sm:gap-4">
               <button
                 onClick={handlePrev}
-                className="w-8 h-8 sm:w-9 sm:h-9 border border-black/10 flex items-center justify-center hover:bg-[#121212] hover:text-white transition-colors cursor-pointer text-[#121212]"
-                aria-label="Previous inquiry"
+                className="w-8 h-8 sm:w-10 sm:h-10 border border-neutral-300 rounded-full flex items-center justify-center hover:bg-[#1E40AF] hover:text-[#F7F5F2] hover:border-[#1E40AF] transition-all duration-300 cursor-pointer text-[#171717]"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
               
-              <span className="font-mono text-xs text-[#6B7280] tracking-widest select-none tabular-nums">
-                {String(index + 1).padStart(2, "0")} / {String(CURIO_THOUGHTS.length).padStart(2, "0")}
+              <span className="font-mono text-xs text-[#666666] tracking-widest select-none">
+                {index + 1} / {CURIO_THOUGHTS.length}
               </span>
 
               <button
                 onClick={handleNext}
-                className="w-8 h-8 sm:w-9 sm:h-9 border border-black/10 flex items-center justify-center hover:bg-[#121212] hover:text-white transition-colors cursor-pointer text-[#121212]"
-                aria-label="Next inquiry"
+                className="w-8 h-8 sm:w-10 sm:h-10 border border-neutral-300 rounded-full flex items-center justify-center hover:bg-[#1E40AF] hover:text-[#F7F5F2] hover:border-[#1E40AF] transition-all duration-300 cursor-pointer text-[#171717]"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             </div>
 
