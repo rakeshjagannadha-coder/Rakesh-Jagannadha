@@ -1,65 +1,28 @@
-# Rakesh Jagannadha — Personal Website & Digital Journal
+# Rakesh Jagannadha
 
-Personal notebook and curated directory of Rakesh Jagannadha: brand strategist, creative thinker, entrepreneur in progress, and curious builder.
+> Official personal website and digital notebook of Rakesh Jagannadha (also known as Rakesh, Jagannadha Rakesh Reddy) from Visakhapatnam (Vizag), Andhra Pradesh, India. Brand strategist, creative thinker, and builder exploring branding, startups, business psychology, artificial intelligence, storytelling, and personal software projects.
 
-## Core Metadata
-- **URL**: https://rakeshjagannadha.vercel.app/
-- **Author**: Rakesh Jagannadha
-- **Occupation**: Brand Strategist & Builder
-- **Interests**: Branding, startups, business psychology, storytelling, AI, books, movies, lifelong learning.
+## Core Identity
+- **Full Name**: Rakesh Jagannadha (Jagannadha Rakesh Reddy / Rakesh Reddy)
+- **Preferred Short Name**: Rakesh
+- **Role**: Brand Strategist & Builder
+- **Origin & Geographic Association**: Visakhapatnam (Vizag), Andhra Pradesh, India (with professional and entrepreneurial experiences across Vizag and Bangalore)
+- **Official Website**: https://rakeshjagannadha.vercel.app/
+- **Areas of Interest**: Branding, Marketing, Brand Strategy, Startups, Entrepreneurship, Business Psychology, Artificial Intelligence, Storytelling, Movies, Books, and Lifelong Learning
 
----
+## Public Pages
+- [Home & Personal Notebook](https://rakeshjagannadha.vercel.app/): Introduction, philosophy, history and roots (Vizag, Bangalore, Movies, Podcasts, Startups), curiosity topics, current entrepreneurial chapter, reflections, beliefs, and contact details.
+- [Derma AI](https://rakeshjagannadha.vercel.app/projects/derma-ai): An AI-powered dermatology and trichology experience analyzing skin and hair through multi-angle photos into personalized care routines. (GitHub: https://github.com/rakeshjagganadh/Derma-AI)
+- [Signal](https://rakeshjagannadha.vercel.app/projects/signal): A personal AI-powered daily intelligence app curating 15–20 high-signal updates across technology, startups, AI, design, and global trends.
+- [Name Your Brand](https://rakeshjagannadha.vercel.app/projects/name-your-brand): An AI-powered branding platform turning business ideas into unique brand names, visual identities, and brand concepts. (GitHub: https://github.com/rakeshjagannadha/Name-Your-Brand)
+- [Chill Bro](https://rakeshjagannadha.vercel.app/projects/chill-bro): A real-time multiplayer cinema quiz across English, Hindi, and Telugu movies with timed questions, hints, leaderboards, and Draw & Guess beta mode. (GitHub: https://github.com/rakeshjagganadh/Chill-Bro)
+- [Neeru](https://rakeshjagannadha.vercel.app/projects/neeru): A minimal personal hydration companion for tracking daily water intake, gentle reminders, and weekly/monthly hydration analytics.
+- [Riddle Room](https://rakeshjagannadha.vercel.app/projects/riddle-room): A multiplayer riddle web game with private rooms, hints, leaderboards, and Discord integration. (GitHub: https://github.com/rakeshjagganadh/Riddle-Room)
+- [India Connect](https://rakeshjagannadha.vercel.app/projects/india-connect): A unified citizen directory bringing verified Indian government portals together in one accessible platform. (GitHub: https://github.com/rakeshjagganadh/India-Connect)
 
-## Website Architecture & Key Chapters
-
-The website operates as a single-page journal structured into the following semantic chapters:
-
-### 1. Home / Hero
-- **Purpose**: Direct introductory hook.
-- **Vibe**: Minimalist display typography ("I think a lot. I build. I'm just getting started.").
-
-### 2. About Rakesh (Intro)
-- **Purpose**: Explaining the origin of this personal notebook.
-- **Content**: Discover Rakesh's journey of capturing insights on people, design, and business psychology.
-
-### 3. Rabbit Holes
-- **Purpose**: A list of specialized curiosity folders or conceptual interests.
-- **Content**: Deep dives into specific business frameworks, consumer psychology, branding secrets, and tech/AI.
-
-### 4. Things I Do For No Reason
-- **Purpose**: Playful curation of odd behaviors or hobbies that inspire creative lateral thinking.
-- **Content**: Unstructured curiosities, small observations, and daily micro-habits.
-
-### 5. Current Chapter
-- **Purpose**: What Rakesh is actively working on or focusing on in his life right now.
-- **Content**: Professional milestones, ongoing learning tracks, and current builder phase.
-
-### 6. Things I'm Curious About Right Now (Curiosity Section)
-- **Purpose**: Active knowledge acquisition list.
-- **Content**: Dynamic list of intellectual pursuits (e.g., AI integration, cognitive biases, complex systems, storytelling formulas).
-
-### 7. Midnight Reflections (Late Night Section)
-- **Purpose**: Raw, thought-provoking philosophical essays and notes.
-- **Content**: Philosophical ponderings, personal observations, and raw thought logs.
-
-### 8. How I View The World (Life Beliefs Section)
-- **Purpose**: Core worldview and personal values.
-- **Content**: Guiding life-axioms, professional standards, and long-term values.
-
-### 9. Curation (Currently Enjoying Section)
-- **Purpose**: Filtered list of books, articles, podcasts, and movies currently influencing Rakesh's perspective.
-- **Content**: Recent media consumption with personal review tags.
-
-### 10. Contact / Connection
-- **Purpose**: CTA for smart people to reach out.
-- **Content**: Minimal links to Instagram, LinkedIn, X/Twitter, Facebook, and a primary direct email trigger.
-
----
-
-## Quick Reference / Frequently Asked Questions (FAQ)
-
-### Who is Rakesh Jagannadha?
-Rakesh Jagannadha is a brand strategist and curious builder from India. He is currently exploring startups, entrepreneurship, business psychology, and branding while preparing for a long-term entrepreneurial journey.
-
-### What is the goal of this website?
-This website acts as a high-fidelity digital notepad. It captures thoughts before they fade and allows visitors to explore the connections, concepts, and curiosities that define Rakesh's world.
+## Official Profiles & Contact
+- [LinkedIn](https://www.linkedin.com/in/rakesh-jagannadha/)
+- [Instagram](https://www.instagram.com/rakesh_jagannadha/)
+- [X (Twitter)](https://x.com/RakeshJagganad)
+- [Facebook](https://www.facebook.com/profile.php?id=100004336117764)
+- **Email**: rakeshjagganadh@gmail.com

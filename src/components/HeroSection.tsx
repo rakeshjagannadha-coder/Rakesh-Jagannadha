@@ -15,6 +15,8 @@ export default function HeroSection() {
           src="/hero-bg.png"
           alt="Rakesh's personal thinking space with an open notebook, a cup of coffee, and a book"
           loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute top-0 right-0 h-full w-[100%] object-cover object-right opacity-[0.96] brightness-[0.98] contrast-[0.99]"
         />
         {/* Soft warm overlay to blend the image into the notebook color palette */}

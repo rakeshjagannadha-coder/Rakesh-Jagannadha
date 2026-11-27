@@ -12,28 +12,81 @@ import LateNightSection from "./components/LateNightSection";
 import LifeBeliefsSection from "./components/LifeBeliefsSection";
 import CurrentlyEnjoyingSection from "./components/CurrentlyEnjoyingSection";
 import ContactSection from "./components/ContactSection";
+import ProjectDetailPage from "./components/ProjectDetailPage";
 import NotFound from "./components/NotFound";
+import { PUBLISHED_PROJECTS_DATA } from "./data";
+import { applySeoForHome, applySeoForNotFound, applySeoForProject } from "./utils/seo";
+import { initAnalytics, trackPageView } from "./utils/analytics";
+
+function normalizePathname(rawPath: string): string {
+  if (!rawPath || rawPath === "/") return "/";
+  return rawPath.length > 1 && rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
-  const [path, setPath] = useState(window.location.pathname);
+  const [path, setPath] = useState(() => normalizePathname(window.location.pathname));
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
-      setPath(window.location.pathname);
+      setPath(normalizePathname(window.location.pathname));
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  const projectSlugMatch = path.match(/^\/projects\/([^/]+)$/);
+  const matchedProject = projectSlugMatch
+    ? PUBLISHED_PROJECTS_DATA.find((p) => p.slug === projectSlugMatch[1])
+    : undefined;
+
+  const isHome = path === "/" || path === "";
+  const is404 = !isHome && !matchedProject;
+
+  useEffect(() => {
+    if (matchedProject) {
+      applySeoForProject(matchedProject);
+      trackPageView(`/projects/${matchedProject.slug}`);
+    } else if (isHome) {
+      applySeoForHome();
+      trackPageView("/");
+    } else {
+      applySeoForNotFound();
+      trackPageView(path);
+    }
+  }, [isHome, matchedProject, path]);
+
   const handleReturnHome = () => {
     window.history.pushState({}, "", "/");
     setPath("/");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const is404 = path !== "/" && path !== "" && !path.startsWith("/#") && !path.startsWith("/?");
+  const handleNavigateProject = (slug: string) => {
+    const nextPath = `/projects/${slug}`;
+    window.history.pushState({}, "", nextPath);
+    setPath(nextPath);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  };
 
   useEffect(() => {
+    if (!isHome) return;
+
+    // Handle initial hash navigation (e.g. returning to /#things-ive-built)
+    if (window.location.hash) {
+      const targetId = window.location.hash.slice(1);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      }
+    }
+
     // Elegant Scrollspy to track which section is currently centered in viewport
     const sections = [
       "home",
@@ -72,7 +125,7 @@ export default function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   const handleNavigate = (sectionId: string) => {
     // Map navbar category click to exact section anchor point
@@ -99,6 +152,16 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  if (matchedProject) {
+    return (
+      <ProjectDetailPage
+        project={matchedProject}
+        onBackHome={handleReturnHome}
+        onNavigateProject={handleNavigateProject}
+      />
+    );
+  }
+
   if (is404) {
     return <NotFound onReturnHome={handleReturnHome} />;
   }
@@ -116,7 +179,7 @@ export default function App() {
         <ShapedMeSection />
         <RabbitHolesSection />
         <NoReasonSection />
-        <ThingsIveBuiltSection />
+        <ThingsIveBuiltSection onNavigateProject={handleNavigateProject} />
         <CurrentChapterSection />
         <CuriositySection />
         <LateNightSection />

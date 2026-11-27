@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Mail, Instagram, Linkedin, Twitter, Facebook, Heart, ArrowUp } from "lucide-react";
+import { trackEvent } from "../utils/analytics";
 
 interface ContactSectionProps {
   onScrollToTop: () => void;
@@ -52,6 +53,7 @@ export default function ContactSection({ onScrollToTop }: ContactSectionProps) {
         >
           <a
             href="mailto:rakeshjagganadh@gmail.com"
+            onClick={() => trackEvent("contact_click", { channel: "email_cta" })}
             className="inline-flex items-center gap-2.5 py-3 px-5 sm:py-3.5 sm:px-7 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] hover:text-white transition-all duration-250 rounded-full font-sans text-xs md:text-sm tracking-wider sm:tracking-widest uppercase cursor-pointer shadow-xs hover:shadow-sm"
           >
             <span>Coffee, ideas, or random thoughts?</span>
@@ -65,9 +67,9 @@ export default function ContactSection({ onScrollToTop }: ContactSectionProps) {
         <div className="space-y-3.5 w-full md:w-auto">
           {/* Elegant handwriting brand signature */}
           <div className="space-y-1">
-            <h1 className="font-serif italic text-3xl md:text-5xl lg:text-6xl text-[#171717] font-normal leading-none tracking-tight select-none">
+            <p className="font-serif italic text-3xl md:text-5xl lg:text-6xl text-[#171717] font-normal leading-none tracking-tight select-none">
               Rakesh Jagannadha
-            </h1>
+            </p>
             <p className="font-serif italic text-xs md:text-sm text-[#737373] pl-1">
               Lots of love.
             </p>
@@ -84,6 +86,12 @@ export default function ContactSection({ onScrollToTop }: ContactSectionProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("contact_click", {
+                      channel: link.name.toLowerCase(),
+                      url: link.url,
+                    })
+                  }
                   className="text-[#737373] hover:text-[#1E40AF] flex items-center gap-1.5 transition-colors duration-200 border-b border-transparent hover:border-[#1E40AF]/40 pb-0.5"
                 >
                   <Icon className="w-3.5 h-3.5" />

@@ -163,13 +163,13 @@ export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
                           {item.label.split(".")[0]}
                         </span>
                         <div>
-                          <h2
-                            className={`font-serif italic text-2xl sm:text-3xl md:text-4xl transition-colors duration-200 ${
+                          <span
+                            className={`block font-serif italic text-2xl sm:text-3xl md:text-4xl transition-colors duration-200 ${
                               isActive ? "text-[#1E40AF]" : "text-[#171717] group-hover:text-[#1E40AF]"
                             }`}
                           >
                             {item.name}
-                          </h2>
+                          </span>
                           <p className="text-xs font-sans text-[#737373] mt-0.5 hidden sm:block">
                             {item.label.split(".")[1]}
                           </p>

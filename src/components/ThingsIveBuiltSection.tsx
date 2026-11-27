@@ -1,11 +1,16 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Project, PROJECTS_DATA } from "../data";
+import { Project, PUBLISHED_PROJECTS_DATA } from "../data";
 import { ArrowUpRight, X, Sparkles } from "lucide-react";
+import { trackEvent } from "../utils/analytics";
 
-export default function ThingsIveBuiltSection() {
-  // Use projects directly from TypeScript data
-  const [projects] = useState<Project[]>(PROJECTS_DATA);
+interface ThingsIveBuiltSectionProps {
+  onNavigateProject?: (slug: string) => void;
+}
+
+export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBuiltSectionProps) {
+  // Use published projects directly from TypeScript data
+  const [projects] = useState<Project[]>(PUBLISHED_PROJECTS_DATA);
 
   // State for expanded project detail modal (Quick Look Specimen)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -19,6 +24,24 @@ export default function ThingsIveBuiltSection() {
 
   const resolveImageUrl = (url: string) => {
     return url || "";
+  };
+
+  const openQuickLook = (project: Project) => {
+    setSelectedProject(project);
+    trackEvent("project_detail_view", {
+      project_title: project.title,
+      project_slug: project.slug,
+      view_mode: "quick_look_modal",
+    });
+  };
+
+  const handleProjectPageNav = (e: MouseEvent<HTMLAnchorElement>, project: Project) => {
+    if (!onNavigateProject || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    setSelectedProject(null);
+    onNavigateProject(project.slug);
   };
 
   return (
@@ -64,14 +87,17 @@ export default function ThingsIveBuiltSection() {
                     <div>
                       {/* Project Image Viewport with Click-to-Expand Quick Look */}
                       <div
-                        onClick={() => setSelectedProject(project)}
+                        onClick={() => openQuickLook(project)}
                         className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#F3F0EC] border border-black/[0.04] mb-3.5 cursor-pointer"
                       >
                         {!isBroken && resolvedSrc ? (
                           <img
                             src={resolvedSrc}
-                            alt={project.title}
+                            alt={project.altText || `${project.title} built by Rakesh Jagannadha`}
+                            width={1280}
+                            height={800}
                             loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             onError={() => handleImageError(project.id)}
                             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -92,7 +118,7 @@ export default function ThingsIveBuiltSection() {
                       {/* Title and Summary */}
                       <div className="space-y-2">
                         <h3
-                          onClick={() => setSelectedProject(project)}
+                          onClick={() => openQuickLook(project)}
                           className="font-serif text-xl sm:text-2xl text-[#171717] font-normal leading-snug tracking-tight group-hover:text-[#1E40AF] transition-colors cursor-pointer"
                         >
                           {project.title}
@@ -111,6 +137,13 @@ export default function ThingsIveBuiltSection() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent("github_outbound_click", {
+                              project_title: project.title,
+                              project_slug: project.slug,
+                              url: project.githubUrl || "",
+                            })
+                          }
                           className="inline-flex items-center gap-1.5 text-xs font-mono font-medium tracking-wider text-[#1E40AF] hover:text-[#171717] uppercase transition-colors"
                         >
                           <span>GitHub</span>
@@ -118,19 +151,20 @@ export default function ThingsIveBuiltSection() {
                         </a>
                       ) : (
                         <button
-                          onClick={() => setSelectedProject(project)}
+                          onClick={() => openQuickLook(project)}
                           className="text-xs font-mono font-medium tracking-wider text-[#737373] hover:text-[#1E40AF] uppercase transition-colors cursor-pointer"
                         >
                           Case Note
                         </button>
                       )}
 
-                      <button
-                        onClick={() => setSelectedProject(project)}
+                      <a
+                        href={`/projects/${project.slug}`}
+                        onClick={(e) => handleProjectPageNav(e, project)}
                         className="text-[11px] font-sans text-[#737373] hover:text-[#1E40AF] transition-colors cursor-pointer"
                       >
                         Details &rarr;
-                      </button>
+                      </a>
                     </div>
                   </motion.div>
                 );
@@ -189,7 +223,10 @@ export default function ThingsIveBuiltSection() {
               <div className="aspect-[16/10] overflow-hidden rounded-xl bg-neutral-900 border border-black/[0.06] shadow-inner">
                 <img
                   src={resolveImageUrl(selectedProject.imageUrl)}
-                  alt={selectedProject.title}
+                  alt={selectedProject.altText || `${selectedProject.title} built by Rakesh Jagannadha`}
+                  width={1280}
+                  height={800}
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain bg-[#171717]"
                 />
@@ -206,12 +243,19 @@ export default function ThingsIveBuiltSection() {
               </div>
 
               {/* Modal Footer */}
-              <div className="flex items-center justify-between pt-4 border-t border-black/[0.06]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06]">
                 {selectedProject.githubUrl ? (
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("github_outbound_click", {
+                        project_title: selectedProject.title,
+                        project_slug: selectedProject.slug,
+                        url: selectedProject.githubUrl || "",
+                      })
+                    }
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer shadow-xs"
                   >
                     <span>View Repository</span>
@@ -221,12 +265,21 @@ export default function ThingsIveBuiltSection() {
                   <span className="text-xs font-mono text-[#737373]">Private Archive</span>
                 )}
 
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  className="px-4 py-2 text-xs font-mono uppercase tracking-wider text-[#737373] hover:text-[#171717] cursor-pointer"
-                >
-                  Close Specimen
-                </button>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={`/projects/${selectedProject.slug}`}
+                    onClick={(e) => handleProjectPageNav(e, selectedProject)}
+                    className="px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#1E40AF] hover:underline"
+                  >
+                    Specimen Link
+                  </a>
+                  <button
+                    onClick={() => setSelectedProject(null)}
+                    className="px-4 py-2 text-xs font-mono uppercase tracking-wider text-[#737373] hover:text-[#171717] cursor-pointer"
+                  >
+                    Close Specimen
+                  </button>
+                </div>
               </div>
             </motion.div>
           </div>

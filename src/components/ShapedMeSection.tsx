@@ -15,6 +15,14 @@ export default function ShapedMeSection() {
     workspace: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800", // Workspace & startups
   };
 
+  const altMap: Record<string, string> = {
+    coast: "Ocean coastline representing Visakhapatnam (Vizag), India",
+    city: "Urban greenery and city skyline representing Bangalore, India",
+    cinematic: "Cinema theater seats representing story-driven films",
+    studio: "Recording microphone in a quiet studio representing podcasts",
+    workspace: "Modern studio workspace representing startups and building",
+  };
+
   const handleToggle = (id: string) => {
     setExpandedId(expandedId === id ? null : id);
   };
@@ -66,7 +74,11 @@ export default function ShapedMeSection() {
                   <div className="relative w-full h-44 overflow-hidden rounded-lg bg-neutral-100 border border-black/[0.04]">
                     <img
                       src={imageMap[block.imageSeed]}
-                      alt={block.title}
+                      alt={altMap[block.imageSeed] || block.title}
+                      width={800}
+                      height={500}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       referrerPolicy="no-referrer"
                     />
@@ -141,7 +153,11 @@ export default function ShapedMeSection() {
                     <div className="relative w-full h-32 overflow-hidden rounded-lg bg-neutral-100 border border-black/[0.04]">
                       <img
                         src={imageMap[block.imageSeed]}
-                        alt={block.title}
+                        alt={altMap[block.imageSeed] || block.title}
+                        width={800}
+                        height={500}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
                       />

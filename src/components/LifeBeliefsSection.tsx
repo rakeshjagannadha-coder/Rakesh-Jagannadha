@@ -18,44 +18,44 @@ export default function LifeBeliefsSection() {
       <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-20">
         
         {/* Section Header */}
-        <div className="space-y-2 md:space-y-3 max-w-xl border-l-2 border-[#1E40AF]/20 pl-5 md:pl-6">
-          <p className="text-xs font-sans tracking-[0.3em] text-[#737373] uppercase font-medium">Personal Creed</p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-6xl text-[#171717] font-normal tracking-tight">
+        <div className="space-y-2 md:space-y-3 max-w-xl">
+          <p className="text-xs font-mono tracking-[0.25em] text-[#737373] uppercase font-medium">Philosophy</p>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             How I View the World
           </h2>
-          <p className="font-serif italic text-sm sm:text-base md:text-xl text-[#525252]">
-            A loose compilation of parameter files that guide my day-to-day thinking.
+          <p className="font-sans text-sm sm:text-base text-[#525252] font-light leading-relaxed">
+            Operating principles and philosophical anchors that govern my decisions and creative energy.
           </p>
         </div>
 
-        {/* Editorial Philosophy Wall of Words (Desktop - Always Expanded) */}
-        <div className="hidden md:block space-y-16 md:space-y-22 max-w-3xl">
+        {/* Editorial Philosophy Monograph (Desktop) */}
+        <div className="hidden md:block space-y-12 max-w-3xl">
           {LIFE_BELIEFS.map((belief, index) => {
             const isKamKaro = belief.statement.toLowerCase().includes("kam karo");
             return (
               <motion.div
                 id={`philosophy-thought-${index}`}
                 key={belief.statement}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-3.5 relative pl-6 md:pl-8 border-l-2 border-black/[0.08]"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-3 pb-8 border-b border-black/[0.06] last:border-b-0"
               >
-                {/* Visual anchor for Kam Karo */}
-                {isKamKaro && (
-                  <div className="absolute left-[-2px] top-0 h-full w-[2px] bg-[#1E40AF]"></div>
-                )}
-
-                <h3 className={`font-serif leading-tight tracking-tight ${
-                  isKamKaro 
-                    ? "text-3xl md:text-5xl italic text-[#1E40AF] font-normal" 
-                    : "text-2xl md:text-4xl text-[#171717] font-normal"
-                }`}>
-                  {belief.statement}
-                </h3>
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs text-[#9CA3AF] tracking-wider shrink-0">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className={`font-serif leading-tight tracking-tight ${
+                    isKamKaro 
+                      ? "text-3xl md:text-4xl italic text-[#1E40AF] font-normal" 
+                      : "text-2xl md:text-3xl text-[#171717] font-normal"
+                  }`}>
+                    {belief.statement}
+                  </h3>
+                </div>
                 
-                <p className="font-sans text-sm md:text-base leading-relaxed text-[#525252] font-light max-w-2xl">
+                <p className="font-sans text-sm md:text-base leading-relaxed text-[#525252] font-light pl-9 max-w-2xl">
                   {belief.meaning}
                 </p>
               </motion.div>
@@ -63,27 +63,30 @@ export default function LifeBeliefsSection() {
           })}
         </div>
 
-        {/* Responsive Mobile Layout: Click-to-Expand Accordion Thought Cards (Mobile Only) */}
-        <div className="block md:hidden space-y-2.5">
+        {/* Responsive Mobile Layout: Clean Monograph List */}
+        <div className="block md:hidden space-y-3">
           {LIFE_BELIEFS.map((belief, index) => {
             const isOpen = openIndex === index;
             const isKamKaro = belief.statement.toLowerCase().includes("kam karo");
             return (
               <div
                 key={`mobile-belief-${index}`}
-                className={`border bg-white rounded-xl p-3.5 sm:p-4 transition-all duration-200 shadow-2xs ${
-                  isOpen ? "border-[#1E40AF]/30 shadow-xs" : "border-black/[0.06]"
-                }`}
+                className="border border-black/[0.06] bg-white p-4 shadow-2xs transition-all duration-200"
               >
                 <button
                   onClick={() => handleToggle(index)}
-                  className="w-full flex justify-between items-center text-left gap-3.5 cursor-pointer"
+                  className="w-full flex justify-between items-center text-left gap-3 cursor-pointer"
                 >
-                  <span className={`font-serif text-base leading-snug tracking-tight ${
-                    isKamKaro ? "italic text-[#1E40AF] font-medium" : "text-[#171717]"
-                  }`}>
-                    {belief.statement}
-                  </span>
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-[11px] text-[#9CA3AF]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className={`font-serif text-base leading-snug tracking-tight ${
+                      isKamKaro ? "italic text-[#1E40AF] font-medium" : "text-[#171717]"
+                    }`}>
+                      {belief.statement}
+                    </span>
+                  </div>
                   <ChevronDown className={`w-4 h-4 text-[#737373] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#1E40AF]" : ""}`} />
                 </button>
 
@@ -93,7 +96,7 @@ export default function LifeBeliefsSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
                       <p className="pt-2.5 font-sans text-xs text-[#525252] leading-relaxed pl-1 border-t border-black/[0.05] mt-2.5 font-light">
@@ -107,9 +110,9 @@ export default function LifeBeliefsSection() {
           })}
         </div>
 
-        {/* Subtle Rakesh Moment embedded */}
+        {/* Closing Monograph Thought */}
         <div className="pt-4 md:pt-10 border-t border-black/[0.06] max-w-xl text-[#737373] font-serif italic text-xs md:text-sm leading-relaxed">
-          "Some of my absolute favorite conversations started with complete strangers on long train rides or in busy airport queues. There is something unique about raw, immediate connection."
+          "Some of my absolute favorite conversations started with complete strangers on long train rides or in busy airport queues. There is something irreplaceable about immediate, unscripted connection."
         </div>
 
       </div>
