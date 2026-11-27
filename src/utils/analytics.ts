@@ -5,14 +5,40 @@ declare global {
   }
 }
 
+const DEFAULT_GA_MEASUREMENT_ID = "G-HLQGYLB682";
+let isConfigured = false;
+
+function getMeasurementId(): string {
+  const envId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+  if (typeof envId === "string" && envId.trim()) {
+    return envId.trim();
+  }
+  return DEFAULT_GA_MEASUREMENT_ID;
+}
+
 function isDoNotTrackEnabled(): boolean {
   if (typeof navigator === "undefined") return false;
   return navigator.doNotTrack === "1" || (window as unknown as { doNotTrack?: string }).doNotTrack === "1";
 }
 
 export function initAnalytics() {
-  if (typeof window === "undefined" || isDoNotTrackEnabled()) return;
+  if (isConfigured || typeof window === "undefined" || isDoNotTrackEnabled()) return;
+
   window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== "function") {
+    window.gtag = function gtag(...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
+
+  // Configure GA4 measurement ID via the single Google tag loaded in index.html (no duplicate script injection)
+  window.gtag("config", getMeasurementId(), {
+    send_page_view: false,
+    anonymize_ip: true,
+    allow_google_signals: false,
+  });
+
+  isConfigured = true;
 }
 
 export function trackPageView(pagePath: string, pageTitle?: string) {
