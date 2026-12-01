@@ -36,7 +36,7 @@ function buildHomepagePrerenderHtml(site, publishedProjects) {
       return `
         <article>
           <h3><a href="${url}">${escapeHtml(p.title)}</a></h3>
-          <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.altText || p.title)}" width="1280" height="800" loading="lazy" />
+          <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.altText || p.title)}" width="1200" height="750" loading="lazy" />
           <p>${escapeHtml(p.summary)}</p>
           ${liveHtml}
           ${githubHtml}
@@ -61,14 +61,14 @@ function buildHomepagePrerenderHtml(site, publishedProjects) {
         <h2>About Rakesh Jagannadha</h2>
         <p>Rakesh Jagannadha (${escapeHtml(site.person.additionalName)}) is a brand strategist and curious builder from ${escapeHtml(site.person.homeLocation.name)} (${escapeHtml(site.person.homeLocation.alternateName)}), with experiences across Vizag and Bangalore.</p>
       </section>
-      <section id="current-chapter">
+      <section id="shaped-me">
         <h2>Things That Shaped Me</h2>
         <ul>
           <li><strong>Vizag</strong> — The city where I grew up. The place that keeps pulling me back.</li>
           <li><strong>Bangalore</strong> — The city that changed the way I think, learn, and communicate.</li>
           <li><strong>Movies</strong> — Stories, emotions, and lessons hidden inside cinema.</li>
           <li><strong>Podcasts</strong> — Long-form conversations with operators and builders.</li>
-          <li><strong>Startups</strong> — Real challenges, real growth, like-minded people.</li>
+          <li><strong>Startups</strong> — Real challenges, real growth, and curious people.</li>
         </ul>
       </section>
       <section id="things-ive-built">
@@ -199,10 +199,10 @@ function buildProjectPrerenderHtml(site, project, allProjects) {
     </nav>
     <main>
       <article>
-        <p>Project Specimen • Built by <a href="/">Rakesh Jagannadha</a></p>
+        <p>Project Details · Built by <a href="/">Rakesh Jagannadha</a></p>
         <h1>${escapeHtml(project.title)}</h1>
-        <img src="${escapeHtml(project.imageUrl)}" alt="${escapeHtml(project.altText || project.title)}" width="1280" height="800" />
-        <h2>Architecture &amp; Concept</h2>
+        <img src="${escapeHtml(project.imageUrl)}" alt="${escapeHtml(project.altText || project.title)}" width="1200" height="750" />
+        <h2>About the Project</h2>
         <p>${escapeHtml(project.summary)}</p>
         ${project.liveUrl ? `<p><a href="${escapeHtml(project.liveUrl)}" rel="noopener noreferrer">Visit ${escapeHtml(project.title)} Website</a></p>` : ""}
         ${project.githubUrl ? `<p><a href="${escapeHtml(project.githubUrl)}" rel="noopener noreferrer">View Repository on GitHub</a></p>` : ""}
@@ -213,6 +213,15 @@ function buildProjectPrerenderHtml(site, project, allProjects) {
         <ul>${otherProjectsHtml}</ul>
       </section>
     </main>
+  </div>`;
+}
+
+function buildNotFoundPrerenderHtml() {
+  return `<div style="background:#FAF8F5;color:#171717;font-family:Georgia,serif;padding:64px 24px;max-width:640px;margin:0 auto;text-align:center;line-height:1.6;">
+    <p>Error 404</p>
+    <h1>Looks like this thought wandered off.</h1>
+    <p>Let's get you back to the main page.</p>
+    <p><a href="/">Return Home</a></p>
   </div>`;
 }
 
@@ -364,13 +373,30 @@ function run() {
     fs.writeFileSync(path.join(targetDir, "index.html"), pageHtml, "utf8");
   }
 
-  // 3. Sync sitemap.xml in both dist/ and public/
+  // 3. Generate static dist/404.html so Vercel serves true HTTP 404 with branded fallback
+  let notFoundHtml = baseHtml;
+  notFoundHtml = replaceMetaOrLink(
+    notFoundHtml,
+    /<title>[\s\S]*?<\/title>/,
+    `<title>Page Not Found | ${escapeHtml(site.name)}</title>`
+  );
+  notFoundHtml = replaceMetaOrLink(
+    notFoundHtml,
+    /<meta[^>]*\bname="robots"[^>]*>/,
+    `<meta name="robots" content="noindex, nofollow" />`
+  );
+  notFoundHtml = notFoundHtml.replace(/<link[^>]*\brel="canonical"[^>]*>\s*/g, "");
+  notFoundHtml = notFoundHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, "");
+  notFoundHtml = notFoundHtml.replace('<div id="root"></div>', `<div id="root">${buildNotFoundPrerenderHtml()}</div>`);
+  fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
+
+  // 4. Sync sitemap.xml in both dist/ and public/
   const sitemapContent = generateSitemapXml(site, publishedProjects);
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapContent, "utf8");
   fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemapContent, "utf8");
 
   console.log(
-    `Prerendered homepage and ${publishedProjects.length} published project pages into dist/.`
+    `Prerendered homepage, ${publishedProjects.length} project pages, and 404.html into dist/.`
   );
 }
 

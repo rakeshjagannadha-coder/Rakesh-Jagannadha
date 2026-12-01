@@ -1,42 +1,75 @@
 @import "tailwindcss";
 
-/* Base HTML and Canvas Styling */
-html {
-  scroll-behavior: smooth;
-  background-color: #FAF8F5;
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #FAF8F5;
+  --color-canvas-alt: #F7F5F2;
+  --color-surface: #F3F0EC;
+  --color-card: #FFFFFF;
+  --color-ink: #171717;
+  --color-ink-secondary: #525252;
+  --color-ink-muted: #595959;
+  --color-accent: #1E40AF;
 }
 
-body {
-  background-color: #FAF8F5;
-  color: #171717;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
-/* Custom Text Selection */
 ::selection {
-  background-color: rgba(30, 64, 175, 0.12);
+  background-color: rgba(30, 64, 175, 0.14);
   color: #171717;
 }
 
-/* Hide scrollbars while preserving native gesture scrolling */
 .scrollbar-hide::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .scrollbar-hide,
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* Touch target optimizations */
-@media (max-width: 768px) {
-  button, a {
-    min-height: 38px;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
-
-

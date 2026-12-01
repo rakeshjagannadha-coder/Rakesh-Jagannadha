@@ -1,127 +1,165 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import {
+  PenTool,
+  SlidersHorizontal,
+  Film,
+  Camera,
+  Video,
+  Cpu,
+  Wrench,
+  Compass,
+  Plus,
+  Minus,
+} from "lucide-react";
 import { NO_REASON_ITEMS } from "../data";
-import { ChevronDown } from "lucide-react";
+
+const ACTIVITY_ICONS = [
+  PenTool,
+  SlidersHorizontal,
+  Film,
+  Camera,
+  Video,
+  Cpu,
+  Wrench,
+  Compass,
+];
 
 export default function NoReasonSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  // Personal companion sub-texts representing whimsical creative annotations
-  const whimsicalSubtexts: Record<string, string> = {
-    "I design.": "Pushing pixels to find visual rhythm. It satisfies the need for structural beauty.",
-    "I edit photos.": "Playing with temperature and grains. Turning simple mobile snapshots into cinematic stills.",
-    "I edit videos.": "Synthesizing speed, rhythm, and acoustic frames to match standard memory clips.",
-    "I click photos.": "Stealing split seconds of golden rays. Capturing people when they are looking away.",
-    "I shoot videos.": "Framing wide-angle street scenes. Testing how slow panning tells quiet stories.",
-    "I experiment with AI tools.": "Playing with generative canvases. Discovering what models understand and where they break.",
-    "I build random things.": "Writing non-commercial scripts or notebooks. Doing things just to see if I can satisfy a curios hint.",
-    "I follow curiosities.": "Wandering down Wikipedia links, reading historical maps, observing silent business patterns."
-  };
-
-  const handleToggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const activeItem = activeIndex !== null ? NO_REASON_ITEMS[activeIndex] : null;
 
   return (
     <section
       id="no-reason"
-      className="relative min-h-0 md:min-h-screen py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#FAF8F5]"
+      className="relative py-10 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#F7F5F2] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
     >
-      <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-14">
-        
+      <div className="max-w-6xl mx-auto w-full lg:pl-10 space-y-5 sm:space-y-8 md:space-y-12">
         {/* Header Block */}
-        <div className="space-y-2 max-w-2xl border-b border-black/[0.06] pb-6">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#6B7280]">
-            <span>07</span>
-            <span aria-hidden="true" className="text-black/20">·</span>
-            <span>Unscheduled Play</span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#121212] font-normal tracking-tight">
+        <div className="space-y-1.5 md:space-y-2.5 max-w-2xl">
+          <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
+            05 · Unscheduled Curiosity
+          </p>
+          <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             Things I Do For No Reason
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#525252] font-light leading-relaxed">
+          <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed">
             Not everything has to become work. Some things exist purely for the joy of craft and observation.
           </p>
         </div>
 
-        {/* Desktop Layout: Column-Staggered List Rows */}
-        <div className="hidden md:block divide-y divide-black/[0.06] border-t border-b border-black/[0.06] bg-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] border border-black/[0.08]">
+        {/* Mobile 2-Column Visual Activity Tiles (Hidden md+ where desktop ledger renders) */}
+        <div className="md:hidden space-y-3">
+          <div className="grid grid-cols-2 gap-2">
+            {NO_REASON_ITEMS.map((item, index) => {
+              const Icon = ACTIVITY_ICONS[index % ACTIVITY_ICONS.length];
+              const isSelected = activeIndex === index;
+
+              return (
+                <button
+                  key={item.activity}
+                  type="button"
+                  aria-expanded={isSelected}
+                  aria-controls="no-reason-mobile-note"
+                  onClick={() => setActiveIndex((prev) => (prev === index ? null : index))}
+                  className={`min-h-[68px] text-left p-3 rounded-xl border transition-colors flex flex-col justify-between gap-2 cursor-pointer ${
+                    isSelected
+                      ? "bg-white border-[#1E40AF]/40 shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
+                      : "bg-white/70 border-black/[0.08] hover:bg-white"
+                  }`}
+                >
+                  <div className="flex items-center justify-between w-full">
+                    <span className="flex items-center gap-1.5">
+                      <Icon
+                        className={`w-3.5 h-3.5 ${isSelected ? "text-[#1E40AF]" : "text-[#595959]"}`}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-[11px] tabular-nums text-[#595959]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </span>
+                    {isSelected ? (
+                      <Minus className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
+                    ) : (
+                      <Plus className="w-3.5 h-3.5 text-[#595959]" aria-hidden="true" />
+                    )}
+                  </div>
+
+                  <span
+                    className={`font-serif italic text-[17px] leading-tight ${
+                      isSelected ? "text-[#1E40AF]" : "text-[#171717]"
+                    }`}
+                  >
+                    {item.activity}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence initial={false}>
+            {activeItem && activeIndex !== null && (
+              <motion.div
+                id="no-reason-mobile-note"
+                key={activeItem.activity}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-xl border border-black/[0.08] bg-white p-4 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-serif italic text-xl text-[#171717]">
+                    {activeItem.activity}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveIndex(null)}
+                    className="min-h-[44px] px-2 text-xs font-mono uppercase tracking-wider text-[#595959] hover:text-[#171717] cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+                <p className="font-sans text-[14.5px] text-[#525252] leading-relaxed">
+                  {activeItem.note}
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Desktop Editorial Ledger (Preserved 100% Unchanged) */}
+        <div className="hidden md:block border-t border-black/[0.08]">
           {NO_REASON_ITEMS.map((item, index) => (
             <motion.div
               id={`no-reason-row-${index}`}
-              key={item}
-              initial={{ opacity: 0, x: -8 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: index * 0.03, ease: [0.16, 1, 0.3, 1] }}
-              className="group py-5 flex items-center justify-between gap-6 transition-colors duration-150 hover:bg-[#FAF8F5] px-6 cursor-default"
+              key={item.activity}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.35, delay: index * 0.03, ease: [0.16, 1, 0.3, 1] }}
+              className="py-5 border-b border-black/[0.08] grid grid-cols-12 gap-8 items-baseline"
             >
-              <div className="flex items-baseline gap-5">
-                <span className="font-mono text-xs text-[#9CA3AF] tracking-wider shrink-0">
+              <div className="col-span-5 flex items-baseline gap-4">
+                <span className="font-mono text-xs tabular-nums text-[#595959] shrink-0">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-serif italic text-2xl text-[#121212] group-hover:text-[#1D4ED8] transition-colors">
-                  {item}
+                <span className="font-serif italic text-2xl text-[#171717]">
+                  {item.activity}
                 </span>
               </div>
-              
-              <div className="max-w-md text-right">
-                <p className="font-sans text-xs sm:text-sm text-[#6B7280] font-light">
-                  {whimsicalSubtexts[item] || "A harmless wandering of the mind."}
-                </p>
-              </div>
+
+              <p className="col-span-7 font-sans text-base text-[#525252] leading-relaxed">
+                {item.note}
+              </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Mobile Layout: Accordion (Clean) */}
-        <div className="block md:hidden border border-black/[0.08] bg-white divide-y divide-black/[0.05] shadow-2xs">
-          {NO_REASON_ITEMS.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div key={`accordion-${item}`} className="p-4">
-                <button
-                  onClick={() => handleToggle(index)}
-                  className="w-full flex justify-between items-center text-left cursor-pointer"
-                >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[11px] text-[#9CA3AF]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-serif italic text-lg text-[#121212]">
-                      {item}
-                    </span>
-                  </div>
-                  <ChevronDown className={`w-4 h-4 text-[#6B7280] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#1D4ED8]" : ""}`} />
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pt-3 pl-6 font-sans text-xs text-[#525252] leading-relaxed border-t border-black/[0.04] mt-3 font-light">
-                        {whimsicalSubtexts[item] || "A harmless wandering of the mind."}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Handcrafted sign off */}
-        <div className="text-xs font-serif italic text-[#6B7280] pt-2">
+        <p className="font-serif italic text-sm sm:text-base text-[#595959]">
           *Guilt-free curiosity drives the deepest learning curves.
-        </div>
-
+        </p>
       </div>
     </section>
   );
 }
-

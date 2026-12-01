@@ -1,28 +1,74 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type TouchEvent, type KeyboardEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { CURIO_THOUGHTS } from "../data";
-import { ChevronLeft, ChevronRight, Pause, Play, Compass } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 export default function CuriositySection() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setIsPlaying(false);
+    }
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (!isPlaying) return;
 
     const timer = setInterval(() => {
       setIndex((prevIndex) => (prevIndex + 1) % CURIO_THOUGHTS.length);
-    }, 5000);
+    }, 5500);
 
     return () => clearInterval(timer);
   }, [isPlaying]);
 
   const handleNext = () => {
+    setIsPlaying(false);
     setIndex((prevIndex) => (prevIndex + 1) % CURIO_THOUGHTS.length);
   };
 
   const handlePrev = () => {
+    setIsPlaying(false);
     setIndex((prevIndex) => (prevIndex - 1 + CURIO_THOUGHTS.length) % CURIO_THOUGHTS.length);
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const touch = e.changedTouches[0];
+    if (touch) {
+      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    }
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = e.changedTouches[0];
+    if (!start || !touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      handlePrev();
+    }
   };
 
   const currentThought = CURIO_THOUGHTS[index];
@@ -30,93 +76,100 @@ export default function CuriositySection() {
   return (
     <section
       id="curiosity-slider"
-      className="relative min-h-0 md:min-h-[80vh] flex flex-col justify-center py-10 sm:py-14 md:py-20 px-6 md:px-12 bg-[#F7F5F2]"
+      className="relative py-9 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#FAF8F5] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
     >
-      <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-12">
+      <div className="max-w-6xl mx-auto w-full lg:pl-10 space-y-4 sm:space-y-6 md:space-y-10">
         {/* Header Title */}
-        <div className="space-y-2 md:space-y-4 max-w-xl">
-          <p className="text-xs font-sans tracking-[0.3em] text-[#666666] uppercase font-medium">Daily Musings</p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
+        <div className="space-y-1.5 md:space-y-2.5 max-w-xl">
+          <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
+            08 · Daily Musings
+          </p>
+          <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             Things I'm Curious About Right Now
           </h2>
         </div>
 
-        {/* Outer Frame Carousel Container */}
-        <div className="relative border border-[#171717]/5 bg-white/20 px-4 py-5 sm:px-6 sm:py-8 md:px-16 md:py-24 rounded-lg shadow-sm overflow-hidden flex flex-col justify-between min-h-[190px] md:min-h-[300px]">
-          {/* Faint corner background accent icon */}
-          <div className="absolute top-6 right-6 md:top-8 md:right-8 text-[#1E40AF]/10">
-            <Compass className="w-8 h-8 md:w-12 md:h-12" />
-          </div>
-
-          {/* Current thought projection viewport */}
-          <div className="my-auto">
+        {/* Question Frame (Manual by Default, Touch Swipe + Arrow Keys Enabled) */}
+        <div
+          tabIndex={0}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onKeyDown={handleKeyDown}
+          aria-roledescription="carousel"
+          aria-label="Daily curiosities pager"
+          className="max-w-4xl rounded-xl border border-black/[0.08] bg-white px-5 py-6 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] flex flex-col justify-between min-h-[200px] md:min-h-[290px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF]"
+        >
+          <div className="my-auto" aria-live="polite" aria-atomic="true">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentThought}
-                initial={{ y: 20, opacity: 0 }}
+                initial={{ y: 10, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -20, opacity: 0 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-2.5 md:space-y-4"
+                exit={{ y: -10, opacity: 0 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-2.5 md:space-y-3"
               >
-                <div className="text-[11px] font-mono text-[#1D4ED8] tracking-[0.2em] uppercase">
-                  Active Inquiry {String(index + 1).padStart(2, "0")} / {String(CURIO_THOUGHTS.length).padStart(2, "0")}
-                </div>
-                <h3 className="font-serif italic text-2xl sm:text-3xl md:text-5xl text-[#121212] leading-tight tracking-tight">
+                <p className="text-xs font-mono tabular-nums text-[#1E40AF] tracking-wider uppercase">
+                  Question {String(index + 1).padStart(2, "0")} of{" "}
+                  {String(CURIO_THOUGHTS.length).padStart(2, "0")}
+                </p>
+                <h3 className="font-serif italic text-[24px] sm:text-3xl md:text-5xl text-[#171717] leading-[1.15] tracking-tight">
                   "{currentThought}"
                 </h3>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Interaction toolbar */}
-          <div className="flex flex-row items-center justify-between gap-2 pt-6 md:pt-10 border-t border-black/[0.06] mt-6 md:mt-10">
-            
-            {/* Play Pause button */}
+          {/* Controls */}
+          <div className="flex items-center justify-between gap-4 pt-3.5 md:pt-6 border-t border-black/[0.06] mt-5 md:mt-8">
             <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#6B7280] hover:text-[#121212] transition-colors cursor-pointer"
+              type="button"
+              onClick={() => {
+                if (!prefersReducedMotion) setIsPlaying((prev) => !prev);
+              }}
+              disabled={prefersReducedMotion}
+              aria-pressed={isPlaying}
+              aria-label={isPlaying ? "Pause question rotation" : "Auto-rotate questions"}
+              className="inline-flex items-center gap-2 min-h-[44px] px-2 text-xs font-mono uppercase tracking-wider text-[#595959] hover:text-[#171717] disabled:opacity-50 transition-colors cursor-pointer"
             >
               {isPlaying ? (
                 <>
-                  <Pause className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                  <span className="hidden sm:inline">Auto-cycling (5s)</span>
-                  <span className="inline sm:hidden">Auto</span>
+                  <Pause className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
+                  <span>Pause</span>
                 </>
               ) : (
                 <>
-                  <Play className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>Paused</span>
+                  <Play className="w-3.5 h-3.5 text-[#595959]" aria-hidden="true" />
+                  <span>Auto-play</span>
                 </>
               )}
             </button>
 
-            {/* Pagination Controls (Clean Architectural Buttons) */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={handlePrev}
-                className="w-8 h-8 sm:w-9 sm:h-9 border border-black/10 flex items-center justify-center hover:bg-[#121212] hover:text-white transition-colors cursor-pointer text-[#121212]"
-                aria-label="Previous inquiry"
+                className="w-11 h-11 rounded-full border border-black/[0.12] flex items-center justify-center hover:bg-[#171717] hover:text-white transition-colors cursor-pointer text-[#171717]"
+                aria-label="Previous question"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               </button>
-              
-              <span className="font-mono text-xs text-[#6B7280] tracking-widest select-none tabular-nums">
+
+              <span className="font-mono text-xs tabular-nums text-[#595959] px-2 select-none">
                 {String(index + 1).padStart(2, "0")} / {String(CURIO_THOUGHTS.length).padStart(2, "0")}
               </span>
 
               <button
+                type="button"
                 onClick={handleNext}
-                className="w-8 h-8 sm:w-9 sm:h-9 border border-black/10 flex items-center justify-center hover:bg-[#121212] hover:text-white transition-colors cursor-pointer text-[#121212]"
-                aria-label="Next inquiry"
+                className="w-11 h-11 rounded-full border border-black/[0.12] flex items-center justify-center hover:bg-[#171717] hover:text-white transition-colors cursor-pointer text-[#171717]"
+                aria-label="Next question"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
   );

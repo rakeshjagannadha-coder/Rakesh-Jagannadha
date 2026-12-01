@@ -1,122 +1,104 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
+import { Plus, Minus } from "lucide-react";
 import { LIFE_BELIEFS } from "../data";
-import { ChevronDown } from "lucide-react";
 
 export default function LifeBeliefsSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
-  const handleToggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+  const toggleBelief = (idx: number) => {
+    setExpandedIndex((prev) => (prev === idx ? null : idx));
   };
 
   return (
     <section
       id="beliefs-chapter"
-      className="relative min-h-0 md:min-h-screen py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#FAF8F5]"
+      className="relative py-9 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#FAF8F5] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
     >
-      <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-20">
-        
+      <div className="max-w-6xl mx-auto w-full lg:pl-10 space-y-5 sm:space-y-8 md:space-y-14">
         {/* Section Header */}
-        <div className="space-y-2 md:space-y-3 max-w-xl">
-          <p className="text-xs font-mono tracking-[0.25em] text-[#737373] uppercase font-medium">Philosophy</p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
+        <div className="space-y-1.5 md:space-y-2.5 max-w-xl">
+          <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
+            10 · Principles &amp; Beliefs
+          </p>
+          <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             How I View the World
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#525252] font-light leading-relaxed">
-            Operating principles and philosophical anchors that govern my decisions and creative energy.
+          <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed">
+            Personal principles that shape how I make decisions and spend my creative energy.
           </p>
         </div>
 
-        {/* Editorial Philosophy Monograph (Desktop) */}
-        <div className="hidden md:block space-y-12 max-w-3xl">
+        {/* Mobile Interactive Statement List / Desktop Permanent Monograph */}
+        <div className="max-w-3xl divide-y divide-black/[0.08] border-t border-b border-black/[0.08]">
           {LIFE_BELIEFS.map((belief, index) => {
             const isKamKaro = belief.statement.toLowerCase().includes("kam karo");
+            const isOpen = expandedIndex === index;
+            const meaningId = `belief-meaning-${index}`;
+
             return (
-              <motion.div
+              <motion.article
                 id={`philosophy-thought-${index}`}
                 key={belief.statement}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-3 pb-8 border-b border-black/[0.06] last:border-b-0"
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="py-1.5 md:py-8 md:space-y-2.5"
               >
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-xs text-[#9CA3AF] tracking-wider shrink-0">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className={`font-serif leading-tight tracking-tight ${
-                    isKamKaro 
-                      ? "text-3xl md:text-4xl italic text-[#1E40AF] font-normal" 
-                      : "text-2xl md:text-3xl text-[#171717] font-normal"
-                  }`}>
-                    {belief.statement}
-                  </h3>
-                </div>
-                
-                <p className="font-sans text-sm md:text-base leading-relaxed text-[#525252] font-light pl-9 max-w-2xl">
-                  {belief.meaning}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Responsive Mobile Layout: Clean Monograph List */}
-        <div className="block md:hidden space-y-3">
-          {LIFE_BELIEFS.map((belief, index) => {
-            const isOpen = openIndex === index;
-            const isKamKaro = belief.statement.toLowerCase().includes("kam karo");
-            return (
-              <div
-                key={`mobile-belief-${index}`}
-                className="border border-black/[0.06] bg-white p-4 shadow-2xs transition-all duration-200"
-              >
-                <button
-                  onClick={() => handleToggle(index)}
-                  className="w-full flex justify-between items-center text-left gap-3 cursor-pointer"
+                <h3
+                  className={`font-serif leading-tight tracking-tight ${
+                    isKamKaro
+                      ? "text-[26px] sm:text-4xl italic text-[#1E40AF] font-normal"
+                      : "text-[20px] sm:text-3xl text-[#171717] font-normal"
+                  }`}
                 >
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono text-[11px] text-[#9CA3AF]">
+                  {/* Mobile Interactive Disclosure Header */}
+                  <button
+                    type="button"
+                    onClick={() => toggleBelief(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={meaningId}
+                    className="md:hidden w-full min-h-[44px] py-2 flex items-baseline justify-between gap-3 text-left cursor-pointer"
+                  >
+                    <span className="flex items-baseline gap-2.5 min-w-0">
+                      <span className="font-mono text-[11px] tabular-nums text-[#595959] shrink-0">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="min-w-0">{belief.statement}</span>
+                    </span>
+                    <span className="shrink-0 text-[#595959] self-center" aria-hidden="true">
+                      {isOpen ? <Minus className="w-4 h-4 text-[#1E40AF]" /> : <Plus className="w-4 h-4" />}
+                    </span>
+                  </button>
+
+                  {/* Desktop Static Heading */}
+                  <span className="hidden md:flex items-baseline gap-4">
+                    <span className="font-mono text-xs tabular-nums text-[#595959] shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className={`font-serif text-base leading-snug tracking-tight ${
-                      isKamKaro ? "italic text-[#1E40AF] font-medium" : "text-[#171717]"
-                    }`}>
-                      {belief.statement}
-                    </span>
-                  </div>
-                  <ChevronDown className={`w-4 h-4 text-[#737373] shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#1E40AF]" : ""}`} />
-                </button>
+                    <span>{belief.statement}</span>
+                  </span>
+                </h3>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pt-2.5 font-sans text-xs text-[#525252] leading-relaxed pl-1 border-t border-black/[0.05] mt-2.5 font-light">
-                        {belief.meaning}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                <p
+                  id={meaningId}
+                  className={`${
+                    isOpen ? "block pb-2.5 pt-0.5" : "hidden md:block"
+                  } font-sans text-[14px] sm:text-base leading-[1.6] md:leading-[1.7] text-[#525252] pl-6 md:pl-8 max-w-[60ch]`}
+                >
+                  {belief.meaning}
+                </p>
+              </motion.article>
             );
           })}
         </div>
 
-        {/* Closing Monograph Thought */}
-        <div className="pt-4 md:pt-10 border-t border-black/[0.06] max-w-xl text-[#737373] font-serif italic text-xs md:text-sm leading-relaxed">
+        {/* Closing Observation */}
+        <blockquote className="max-w-2xl text-[#525252] font-serif italic text-base sm:text-xl leading-relaxed pt-0.5 md:pt-2">
           "Some of my absolute favorite conversations started with complete strangers on long train rides or in busy airport queues. There is something irreplaceable about immediate, unscripted connection."
-        </div>
-
+        </blockquote>
       </div>
     </section>
   );
 }
-

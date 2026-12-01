@@ -1,36 +1,49 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { RABBIT_HOLE_TOPICS, RabbitHoleTopic } from "../data";
+import MobileBottomSheet from "./MobileBottomSheet";
 
 export default function RabbitHolesSection() {
-  const [selectedTopic, setSelectedTopic] = useState<RabbitHoleTopic>(RABBIT_HOLE_TOPICS[1]); // Default to 'Branding'
+  const [selectedIndex, setSelectedIndex] = useState<number>(1); // 'Branding'
+  const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
+
+  const selectedTopic: RabbitHoleTopic = RABBIT_HOLE_TOPICS[selectedIndex];
+
+  const handleSelectTopic = (index: number) => {
+    setSelectedIndex(index);
+    if (window.innerWidth < 1024) {
+      setIsMobileSheetOpen(true);
+    }
+  };
 
   return (
     <section
       id="curiosities-chapter"
-      className="relative min-h-0 md:min-h-screen py-16 sm:py-20 md:py-32 px-6 md:px-14 bg-[#FAF8F5] border-t border-black/[0.06]"
+      className="relative py-10 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#FAF8F5] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
     >
-      <div className="max-w-6xl lg:pl-12 mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-14 items-start">
-        
-        {/* Left Column: Title & Dynamic Field Note */}
-        <div className="lg:col-span-5 space-y-6 md:space-y-8 lg:sticky lg:top-28">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#6B7280]">
-              <span>03</span>
-              <span aria-hidden="true" className="text-black/20">·</span>
-              <span>Inquiries &amp; Fixations</span>
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#121212] font-normal tracking-tight">
+      <div className="max-w-6xl mx-auto w-full lg:pl-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-14 items-start">
+        {/* Left Column: Header + Desktop Sticky Field Note */}
+        <div className="lg:col-span-5 space-y-4 lg:space-y-6 lg:sticky lg:top-24">
+          <div className="space-y-1.5 lg:space-y-2.5">
+            <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
+              04 · Recurring Questions
+            </p>
+            <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
               Rabbit Holes
             </h2>
-            <p className="font-sans text-sm sm:text-base text-[#525252] font-light leading-relaxed">
+            <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed max-w-md">
               Recurring themes, mental models, and ideas I find myself dissecting late into the night.
             </p>
           </div>
 
-          {/* Dynamic Memo Pad (Field Note Card) */}
-          <div className="border border-black/[0.08] bg-white p-6 sm:p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)] space-y-4">
-            <div className="flex items-center justify-between border-b border-black/[0.06] pb-3 text-xs font-mono uppercase tracking-wider text-[#6B7280]">
+          {/* Desktop Field Note Card (Hidden below lg; mobile uses clean selector -> BottomSheet) */}
+          <div
+            aria-live="polite"
+            aria-atomic="true"
+            className="hidden lg:block rounded-xl border border-black/[0.08] bg-white p-7 shadow-[0_4px_20px_-6px_rgba(0,0,0,0.04)] space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-black/[0.06] pb-3 text-xs font-mono uppercase tracking-wider text-[#595959]">
               <span>Field Note</span>
               <span>{selectedTopic.topic}</span>
             </div>
@@ -38,69 +51,109 @@ export default function RabbitHolesSection() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedTopic.topic}
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-3"
               >
-                <h3 className="font-serif italic text-2xl sm:text-3xl text-[#121212] leading-tight">
+                <h3 className="font-serif italic text-3xl text-[#171717] leading-tight">
                   {selectedTopic.topic}
                 </h3>
-                
-                <p className="font-sans text-sm sm:text-base leading-relaxed text-[#404040] font-light">
+                <p className="font-sans text-base leading-[1.7] text-[#525252]">
                   "{selectedTopic.note}"
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            <div className="pt-3 border-t border-black/[0.06] text-[11px] font-mono text-[#9CA3AF] flex justify-between">
-              <span>Personal Notebook</span>
-              <span>Select topic to read notes</span>
-            </div>
+            <p className="pt-3 border-t border-black/[0.06] text-xs font-mono text-[#595959]">
+              Select a topic on the right to read notes
+            </p>
           </div>
         </div>
 
-        {/* Right Column: Architectural Topic Ledger (Zero Pills) */}
-        <div className="lg:col-span-7">
-          <div className="border-t border-black/[0.08]">
-            {RABBIT_HOLE_TOPICS.map((item: RabbitHoleTopic, index) => {
-              const isSelected = selectedTopic.topic === item.topic;
-              return (
+        {/* Right Column: Compact 2-Column Topic Selector on Mobile/Tablet, Vertical Ledger on Desktop */}
+        <div
+          aria-label="Rabbit hole topics"
+          className="lg:col-span-7 grid grid-cols-2 lg:grid-cols-1 gap-1.5 lg:gap-0 lg:border-t lg:border-black/[0.08]"
+        >
+          {RABBIT_HOLE_TOPICS.map((item: RabbitHoleTopic, index) => {
+            const isSelected = selectedIndex === index;
+
+            return (
+              <div key={item.topic} className="lg:border-b lg:border-black/[0.08]">
                 <button
-                  key={item.topic}
-                  onClick={() => setSelectedTopic(item)}
-                  onMouseEnter={() => setSelectedTopic(item)}
-                  className={`w-full text-left py-4 px-4 sm:px-6 transition-all duration-200 border-b border-black/[0.06] flex items-center justify-between group cursor-pointer ${
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectTopic(index)}
+                  className={`w-full h-full min-h-[44px] lg:min-h-[52px] text-left px-3 py-2 lg:py-3.5 lg:px-5 rounded-lg lg:rounded-none border lg:border-0 transition-colors flex items-center justify-between gap-2 lg:gap-4 cursor-pointer group ${
                     isSelected
-                      ? "bg-white shadow-2xs border-l-2 border-l-[#1D4ED8]"
-                      : "hover:bg-white/60"
+                      ? "bg-white border-[#1E40AF]/35 shadow-[0_1px_4px_rgba(0,0,0,0.04)] lg:shadow-none"
+                      : "bg-white/60 lg:bg-transparent border-black/[0.07] hover:bg-white lg:hover:bg-white/60"
                   }`}
                 >
-                  <div className="flex items-baseline gap-4 sm:gap-6">
-                    <span className="font-mono text-xs text-[#9CA3AF] tracking-wider shrink-0">
+                  <span className="flex items-baseline gap-2 lg:gap-5 min-w-0">
+                    <span className="font-mono text-[11px] lg:text-xs tabular-nums text-[#595959] shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className={`font-serif italic text-xl sm:text-2xl transition-colors ${
-                        isSelected ? "text-[#1D4ED8]" : "text-[#121212] group-hover:text-[#1D4ED8]"
+                      className={`font-serif italic text-[16px] sm:text-lg lg:text-2xl leading-tight transition-colors ${
+                        isSelected ? "text-[#1E40AF]" : "text-[#171717] group-hover:text-[#1E40AF]"
                       }`}
                     >
                       {item.topic}
                     </span>
-                  </div>
+                  </span>
 
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#9CA3AF] group-hover:text-[#121212] transition-colors shrink-0">
-                    {isSelected ? "Active Note" : "Read &rarr;"}
+                  <span className="hidden lg:inline text-xs font-mono uppercase tracking-wider text-[#595959] shrink-0">
+                    {isSelected ? "Reading" : "Read"}
                   </span>
                 </button>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
-
       </div>
+
+      {/* Mobile & Tablet Field Note Bottom Sheet */}
+      <MobileBottomSheet
+        isOpen={isMobileSheetOpen}
+        onClose={() => setIsMobileSheetOpen(false)}
+        titleId="rabbit-hole-sheet-title"
+        kicker={`Field Note · ${String(selectedIndex + 1).padStart(2, "0")} / ${String(RABBIT_HOLE_TOPICS.length).padStart(2, "0")}`}
+        title={selectedTopic.topic}
+        footer={
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                setSelectedIndex((prev) => (prev - 1 + RABBIT_HOLE_TOPICS.length) % RABBIT_HOLE_TOPICS.length)
+              }
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs font-mono uppercase tracking-wider text-[#171717] hover:text-[#1E40AF] cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Previous</span>
+            </button>
+
+            <span className="font-mono text-xs tabular-nums text-[#595959]">
+              {String(selectedIndex + 1).padStart(2, "0")} / {String(RABBIT_HOLE_TOPICS.length).padStart(2, "0")}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setSelectedIndex((prev) => (prev + 1) % RABBIT_HOLE_TOPICS.length)}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs font-mono uppercase tracking-wider text-[#1E40AF] cursor-pointer"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        }
+      >
+        <p className="font-sans text-[16px] leading-[1.7] text-[#525252] pt-1">
+          "{selectedTopic.note}"
+        </p>
+      </MobileBottomSheet>
     </section>
   );
 }
-

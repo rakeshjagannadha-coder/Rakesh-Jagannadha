@@ -2,128 +2,121 @@ import { motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 
 export default function HeroSection() {
-  const words = ["Branding.", "Ideas.", "Movies.", "Curiosity.", "AI."];
+  const scrollToIntro = () => {
+    const el = document.getElementById("intro");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <section
       id="home"
-      className="relative min-h-[80vh] md:min-h-screen flex flex-col justify-between px-6 py-6 sm:py-8 md:px-12 md:py-20 bg-[#FAF8F5] overflow-hidden"
+      className="relative md:min-h-screen flex flex-col justify-between bg-[#FAF8F5] pt-16 pb-5 md:pt-24 md:pb-12 px-4 sm:px-8 md:px-12 overflow-hidden scroll-mt-14 md:scroll-mt-20"
     >
-      {/* Premium static background image for desktop and tablet, hidden on mobile */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none hidden md:block">
+      {/* Desktop Warm Desk Background with Left Negative-Space Fade */}
+      <div className="hidden md:block absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src="/hero-bg.png"
-          alt="Rakesh's personal thinking space with an open notebook, a cup of coffee, and a book"
+          src="/images/editorial/hero-desk.webp"
+          alt="Sunlit oak desk beside a coastal window with an open cream notebook, pen, and coffee cup"
+          width={1600}
+          height={900}
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          className="absolute top-0 right-0 h-full w-[100%] object-cover object-right opacity-[0.96] brightness-[0.98] contrast-[0.99]"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-right opacity-95"
         />
-        {/* Soft warm overlay to blend the image into the notebook color palette */}
-        <div className="absolute inset-0 bg-[#FAF8F5]/20 mix-blend-multiply pointer-events-none"></div>
-
-        {/* Dynamic smooth gradients to fade the image towards the left (text area) and the margins */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 to-transparent pointer-events-none"></div>
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FAF8F5] to-transparent pointer-events-none"></div>
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#FAF8F5] to-transparent pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-45% to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FAF8F5] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FAF8F5] to-transparent" />
       </div>
-      
-      {/* Spacer to clear the absolute standard header height */}
-      <div className="relative z-10 h-10 md:h-20"></div>
 
-      {/* Primary Hero Text Layout */}
-      <div className="relative z-10 my-auto lg:pl-16 max-w-4xl space-y-2.5 md:space-y-6">
-        <div className="overflow-hidden">
+      {/* Main Content Container */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full my-auto flex flex-col gap-5 md:gap-10">
+        {/* Core Personal Greeting */}
+        <div className="max-w-2xl lg:pl-10 space-y-1 sm:space-y-2 md:space-y-4">
+          <p className="hidden md:block font-mono text-xs tracking-widest uppercase text-[#595959] pb-1">
+            01 · Visakhapatnam, India
+          </p>
+
           <motion.p
-            initial={{ y: 60, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif italic text-3xl md:text-5xl text-[#525252] tracking-tight font-normal"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif italic text-[30px] sm:text-4xl md:text-5xl text-[#525252] leading-none"
           >
             Hey.
           </motion.p>
-        </div>
 
-        <div className="overflow-hidden">
           <motion.h1
-            initial={{ y: 90, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-5xl sm:text-6xl md:text-8xl lg:text-9xl text-[#171717] font-normal leading-[0.95] tracking-tighter"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif text-[48px] sm:text-6xl md:text-8xl lg:text-[7.25rem] text-[#171717] font-normal leading-[0.94] tracking-tight"
           >
             I'm Rakesh.
           </motion.h1>
-        </div>
 
-        <div className="overflow-hidden">
           <motion.p
-            initial={{ y: 60, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.24, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif italic text-3xl md:text-5xl text-[#525252] tracking-tight font-normal"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif italic text-[30px] sm:text-4xl md:text-5xl text-[#525252] leading-tight"
           >
             I think a lot.
           </motion.p>
-        </div>
 
-        <div className="overflow-hidden">
           <motion.h2
-            initial={{ y: 70, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.36, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-4xl sm:text-5xl md:text-7xl text-[#171717] font-normal tracking-tight leading-none"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.14, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif text-[38px] sm:text-5xl md:text-7xl text-[#171717] font-normal tracking-tight leading-none"
           >
             I build.
           </motion.h2>
+
+          <p className="font-sans text-xs sm:text-sm text-[#595959] uppercase tracking-[0.2em] font-medium pt-1.5 md:pt-3">
+            I'm just getting started.
+          </p>
         </div>
 
-        <div className="overflow-hidden pt-2 md:pt-3">
-          <motion.p
-            initial={{ y: 40, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.48, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="font-sans text-xs md:text-sm text-[#737373] uppercase tracking-[0.25em] font-medium"
-          >
-            I'm just getting started.
-          </motion.p>
+        {/* Dedicated Art-Directed Mobile Photograph (Never hidden on phones) */}
+        <div className="block md:hidden">
+          <div className="h-48 sm:h-56 w-full overflow-hidden rounded-xl border border-black/[0.08] bg-[#F3F0EC]">
+            <img
+              src="/images/editorial/hero-desk-mobile.webp"
+              alt="Sunlit oak desk beside a coastal window with an open cream notebook, pen, and coffee cup"
+              width={900}
+              height={562}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Footer Keywords & Scroll Indicator */}
-      <div className="relative z-10 lg:pl-16 grid grid-cols-1 md:grid-cols-2 items-end gap-6 md:gap-8 pt-8 md:pt-12">
-        {/* Keywords */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs md:text-sm tracking-wider font-sans font-medium text-[#525252]">
-          {words.map((word, index) => (
-            <motion.span
-              id={`hero-word-${index}`}
-              key={word}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 + index * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="px-3 py-1 rounded-full bg-white/70 border border-black/[0.06] hover:bg-white hover:border-[#1E40AF]/30 hover:text-[#1E40AF] hover:shadow-2xs transition-all duration-200 cursor-pointer backdrop-blur-xs select-none"
-            >
-              {word}
-            </motion.span>
-          ))}
-        </div>
+      {/* Bottom Editorial Strip & Real Scroll Action */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full lg:pl-10 pt-3 md:pt-10 mt-4 md:mt-0 md:border-t md:border-black/[0.08] flex items-center justify-between gap-4">
+        <p className="hidden md:block font-sans text-xs sm:text-sm text-[#525252] tracking-wide">
+          Branding <span aria-hidden="true" className="text-[#595959] mx-1.5">·</span> Ideas{" "}
+          <span aria-hidden="true" className="text-[#595959] mx-1.5">·</span> Movies{" "}
+          <span aria-hidden="true" className="text-[#595959] mx-1.5">·</span> Curiosity{" "}
+          <span aria-hidden="true" className="text-[#595959] mx-1.5">·</span> AI
+        </p>
 
-        {/* Scroll Cue (No CTA buttons) */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1, duration: 0.8 }}
-          className="flex items-center gap-2.5 justify-start md:justify-end text-[#737373] text-[11px] md:text-xs uppercase tracking-[0.25em] font-medium"
+        <button
+          type="button"
+          onClick={scrollToIntro}
+          className="inline-flex items-center gap-2 min-h-[44px] text-xs font-mono uppercase tracking-wider text-[#171717] hover:text-[#1E40AF] transition-colors cursor-pointer"
         >
-          <span>Scroll to Wander</span>
-          <motion.div
-            animate={{ y: [0, 5, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          >
-            <ArrowDown className="w-3.5 h-3.5 text-[#171717]" />
-          </motion.div>
-        </motion.div>
+          <span>Scroll to read</span>
+          <ArrowDown className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
+        </button>
       </div>
     </section>
   );
 }
-

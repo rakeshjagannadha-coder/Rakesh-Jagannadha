@@ -1,76 +1,52 @@
-import { motion } from "motion/react";
 import { BookOpen } from "lucide-react";
+import Navbar from "./Navbar";
 
 interface NotFoundProps {
   onReturnHome: () => void;
+  onNavigateSection: (sectionId: string) => void;
 }
 
-export default function NotFound({ onReturnHome }: NotFoundProps) {
+export default function NotFound({ onReturnHome, onNavigateSection }: NotFoundProps) {
   return (
-    <div className="relative min-h-screen bg-[#F7F5F2] text-[#171717] selection:bg-blue-600/10 selection:text-neutral-900 overflow-hidden flex flex-col justify-center items-center px-6 md:px-12">
-      <div className="max-w-xl text-center space-y-8 relative z-10 pl-0 md:pl-12">
-        {/* Subtle logo/icon */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex justify-center"
-        >
-          <div className="w-12 h-12 rounded-full border border-[#1E40AF]/15 flex items-center justify-center bg-white shadow-sm text-[#1E40AF]">
-            <BookOpen className="w-5 h-5" />
+    <div className="min-h-screen bg-[#FAF8F5] text-[#171717] overflow-x-clip flex flex-col">
+      <Navbar
+        activeSection=""
+        onNavigate={onNavigateSection}
+        onReturnHome={onReturnHome}
+        isHome={false}
+      />
+
+      <main className="flex-1 flex flex-col justify-center items-center px-5 sm:px-8 pt-20 pb-12">
+        <div className="max-w-lg text-center space-y-6">
+          <div className="flex justify-center">
+            <div className="w-12 h-12 rounded-full border border-black/[0.1] flex items-center justify-center bg-white text-[#1E40AF]">
+              <BookOpen className="w-5 h-5" aria-hidden="true" />
+            </div>
           </div>
-        </motion.div>
 
-        {/* Text Block */}
-        <div className="space-y-4">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs font-mono tracking-[0.3em] text-[#1E40AF] uppercase font-semibold"
-          >
-            Error 404 • Lost Entry
-          </motion.p>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-4xl md:text-6xl text-[#171717] font-normal tracking-tight leading-tight"
-          >
-            Looks like this <span className="italic">thought</span> wandered off.
-          </motion.h1>
+          <div className="space-y-3">
+            <p className="text-xs font-mono tracking-widest text-[#1E40AF] uppercase font-medium">
+              Error 404
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl text-[#171717] font-normal tracking-tight leading-tight">
+              Looks like this <span className="italic">thought</span> wandered off.
+            </h1>
+            <p className="font-serif italic text-xl text-[#525252]">
+              Let's get you back to the main page.
+            </p>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif italic text-lg md:text-xl text-[#666666]"
-          >
-            Let's get you back to the notebook.
-          </motion.p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={onReturnHome}
+              className="inline-flex items-center justify-center min-h-[44px] py-3 px-7 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] transition-colors rounded-full font-sans text-xs tracking-wider uppercase font-medium cursor-pointer"
+            >
+              Return Home
+            </button>
+          </div>
         </div>
-
-        {/* Return Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <button
-            onClick={onReturnHome}
-            className="inline-flex items-center gap-2.5 py-3 px-6 bg-[#171717] hover:bg-[#1E40AF] text-[#F7F5F2] hover:text-white transition-all duration-300 rounded-sm font-sans text-xs md:text-sm tracking-widest uppercase cursor-pointer shadow-sm border border-neutral-350"
-          >
-            <span>Return Home</span>
-          </button>
-        </motion.div>
-      </div>
-
-      {/* Decorative page layout details */}
-      <div className="absolute bottom-6 right-6 md:bottom-12 md:right-12 text-right hidden sm:block pointer-events-none">
-        <p className="font-mono text-[9px] text-[#666666]/40 uppercase tracking-widest">Index reference: Not Found</p>
-        <p className="font-mono text-[9px] text-[#666666]/40 uppercase tracking-widest">Rakesh Jagannadha © 2026</p>
-      </div>
+      </main>
     </div>
   );
 }

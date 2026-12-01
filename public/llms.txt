@@ -6,12 +6,12 @@
 - **Full Name**: Rakesh Jagannadha (Jagannadha Rakesh Reddy / Rakesh Reddy)
 - **Preferred Short Name**: Rakesh
 - **Role**: Brand Strategist & Builder
-- **Origin & Geographic Association**: Visakhapatnam (Vizag), Andhra Pradesh, India (with professional and entrepreneurial experiences across Vizag and Bangalore)
+- **Origin & Geographic Association**: Visakhapatnam (Vizag), Andhra Pradesh, India (with experiences across Vizag and Bangalore)
 - **Official Website**: https://rakeshjagannadha.vercel.app/
 - **Areas of Interest**: Branding, Marketing, Brand Strategy, Startups, Entrepreneurship, Business Psychology, Artificial Intelligence, Storytelling, Movies, Books, and Lifelong Learning
 
 ## Public Pages
-- [Home & Personal Notebook](https://rakeshjagannadha.vercel.app/): Introduction, philosophy, history and roots (Vizag, Bangalore, Movies, Podcasts, Startups), curiosity topics, current entrepreneurial chapter, reflections, beliefs, and contact details.
+- [Home & Personal Notebook](https://rakeshjagannadha.vercel.app/): Introduction, personal philosophy, things that shaped Rakesh (Vizag, Bangalore, Movies, Podcasts, Startups), rabbit holes, things built, current chapter, reflections, beliefs, and contact details.
 - [Derma AI](https://rakeshjagannadha.vercel.app/projects/derma-ai): An AI-powered dermatology and trichology experience analyzing skin and hair through multi-angle photos into personalized care routines. (GitHub: https://github.com/rakeshjagganadh/Derma-AI)
 - [Signal](https://rakeshjagannadha.vercel.app/projects/signal): A personal AI-powered daily intelligence app curating 15–20 high-signal updates across technology, startups, AI, design, and global trends.
 - [Name Your Brand](https://rakeshjagannadha.vercel.app/projects/name-your-brand): An AI-powered branding platform turning business ideas into unique brand names, visual identities, and brand concepts. (GitHub: https://github.com/rakeshjagannadha/Name-Your-Brand)

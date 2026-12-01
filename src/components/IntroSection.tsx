@@ -1,106 +1,94 @@
+import { useState } from "react";
 import { motion } from "motion/react";
+import { ChevronDown } from "lucide-react";
 
 export default function IntroSection() {
-  const observations = ["People.", "Ideas.", "Patterns.", "Conversations."];
+  const [isExpanded, setIsExpanded] = useState(false);
+  const observations = ["People", "Ideas", "Patterns", "Conversations"];
 
   return (
     <section
       id="intro"
-      className="relative min-h-0 md:min-h-screen flex flex-col justify-center px-6 py-10 sm:py-14 md:px-12 md:py-28 bg-[#FAF8F5]"
+      className="relative py-10 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#FAF8F5] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
     >
-      <div className="max-w-4xl lg:pl-16 mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-start">
-        
-        {/* Left Column: Bold Editorial Title */}
-        <div className="lg:col-span-5 space-y-2 md:space-y-4">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7 }}
-            className="text-xs font-sans tracking-[0.3em] text-[#737373] uppercase font-medium"
-          >
-            Philosophy
-          </motion.p>
+      <div className="max-w-6xl mx-auto w-full lg:pl-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-14 items-start">
+        {/* Left Column */}
+        <div className="lg:col-span-5 space-y-2 md:space-y-3">
+          <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
+            02 · Introduction
+          </p>
           <motion.h2
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif italic text-3xl sm:text-4xl md:text-5xl text-[#171717] leading-[1.1] tracking-tight"
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif italic text-[28px] sm:text-4xl md:text-5xl text-[#171717] leading-[1.08] tracking-tight"
           >
-            Not Fully Introverted.<br />
-            <span className="text-[#737373]">Not Fully Extroverted.</span>
+            Not Fully Introverted.
+            <br />
+            <span className="text-[#595959]">Not Fully Extroverted.</span>
           </motion.h2>
         </div>
 
-        {/* Right Column: Editorial Essay */}
-        <div className="lg:col-span-7 space-y-4 md:space-y-7 font-sans text-sm sm:text-base md:text-lg leading-relaxed text-[#525252] font-light">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            I'm quiet around people who don't match my wavelength.
-          </motion.p>
+        {/* Right Column Essay: Short Discovery Preview + Accessible Mobile Disclosure; Always Expanded on Desktop */}
+        <div className="lg:col-span-7 max-w-[62ch] space-y-3 md:space-y-6 font-sans text-[15px] sm:text-[17px] leading-[1.6] md:leading-[1.7] text-[#525252]">
+          <p>I'm quiet around people who don't match my wavelength.</p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-[#171717] font-normal"
-          >
+          <p className="text-[#171717] font-medium">
             But give me the right conversation and suddenly I'm the guy talking non-stop.
-          </motion.p>
+          </p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+          <div
+            id="intro-full-story"
+            className={`${isExpanded ? "block" : "hidden md:block"} space-y-3.5 md:space-y-6 pt-1 md:pt-0`}
           >
-            I love talking about startups, business, branding, money, ideas, movies, technology, and things that make people think.
-          </motion.p>
+            <p>
+              I love talking about startups, business, branding, money, ideas, movies, technology, and things that make people think.
+            </p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-          >
-            I spend a lot of time observing. I usually ask far more questions than I answer.
-          </motion.p>
+            <p>
+              I spend a lot of time observing. I usually ask far more questions than I answer.
+            </p>
 
-          {/* Observations editorial strip */}
-          <div className="py-4 border-t border-b border-black/[0.06] flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-3 font-mono text-xs text-[#121212]">
-            <span className="text-[#6B7280] text-[10px] uppercase tracking-widest mr-1">Constants</span>
-            {observations.map((item, index) => (
-              <div key={item} className="flex items-center gap-2">
-                <span className="text-[#9CA3AF] text-[11px]">0{index + 1}</span>
-                <span className="font-serif italic text-base sm:text-lg text-[#121212]">
-                  {item.replace(".", "")}
-                </span>
-                {index < observations.length - 1 && (
-                  <span aria-hidden="true" className="text-black/15 ml-3 sm:ml-4">/</span>
-                )}
-              </div>
-            ))}
+            {/* Constants Strip */}
+            <div className="py-3 md:py-4 border-t border-b border-black/[0.08] grid grid-cols-2 md:flex md:flex-wrap md:items-baseline gap-x-4 gap-y-1.5 md:gap-x-5 md:gap-y-2.5 text-sm">
+              <span className="col-span-2 md:w-auto font-mono text-xs uppercase tracking-wider text-[#595959] md:mr-1">
+                Constants
+              </span>
+              {observations.map((item, index) => (
+                <div key={item} className="inline-flex items-baseline gap-2">
+                  <span className="font-mono text-xs tabular-nums text-[#595959]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-serif italic text-base md:text-lg text-[#171717]">{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <blockquote className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#171717] pt-1 md:pt-2 leading-snug">
+              "Curiosity isn't an intellectual hobby. It is the only reliable compass for building things that matter."
+            </blockquote>
           </div>
 
-          <motion.blockquote
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#121212] pt-3 leading-snug"
-          >
-            "Curiosity isn't an intellectual hobby. It is the only reliable compass for building things that matter."
-          </motion.blockquote>
+          <div className="md:hidden pt-1">
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              aria-controls="intro-full-story"
+              onClick={() => setIsExpanded((prev) => !prev)}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full border border-black/[0.1] bg-white hover:border-[#1E40AF]/40 text-xs font-mono uppercase tracking-wider text-[#171717] transition-colors cursor-pointer"
+            >
+              <span>{isExpanded ? "Show less" : "Read more about me"}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 text-[#1E40AF] transition-transform duration-200 ${
+                  isExpanded ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
-
       </div>
     </section>
   );
 }
-

@@ -1,102 +1,72 @@
 import { motion } from "motion/react";
 import { BookOpen, Headphones, Film, Compass, Rocket, Users } from "lucide-react";
+import { CURRENTLY_ENJOYING_ITEMS } from "../data";
+
+const ICON_MAP: Record<string, typeof BookOpen> = {
+  Reading: BookOpen,
+  Listening: Headphones,
+  Watching: Film,
+  Exploring: Compass,
+  Building: Rocket,
+  Meeting: Users,
+};
 
 export default function CurrentlyEnjoyingSection() {
-  const items = [
-    {
-      label: "Reading",
-      value: "Unseen: The Untold Story of Deepinder Goyal",
-      icon: <BookOpen className="w-4 h-4 text-emerald-600" />,
-      tag: "Book"
-    },
-    {
-      label: "Listening",
-      value: "WTF Podcasts (Nikhil Kamath & builders)",
-      icon: <Headphones className="w-4 h-4 text-[#1E40AF]" />,
-      tag: "Podcast"
-    },
-    {
-      label: "Watching",
-      value: "Classic cinema & story-driven movies",
-      icon: <Film className="w-4 h-4 text-purple-600" />,
-      tag: "Cinema"
-    },
-    {
-      label: "Exploring",
-      value: "Next-generation generative AI tools",
-      icon: <Compass className="w-4 h-4 text-amber-600" />,
-      tag: "Tech"
-    },
-    {
-      label: "Building",
-      value: "My own entrepreneurship journey",
-      icon: <Rocket className="w-4 h-4 text-rose-600" />,
-      tag: "Ventures"
-    },
-    {
-      label: "Meeting",
-      value: "High-agency, extremely curious people",
-      icon: <Users className="w-4 h-4 text-indigo-600" />,
-      tag: "Humans"
-    }
-  ];
-
   return (
-    <section id="enjoying-chapter" className="relative py-10 sm:py-14 md:py-28 px-6 md:px-12 bg-[#F3F0EC]">
-      <div className="max-w-4xl lg:pl-16 mx-auto w-full space-y-6 md:space-y-16">
-        <div className="space-y-2 md:space-y-3">
-          <p className="text-xs font-mono tracking-[0.25em] text-[#737373] uppercase font-medium">Present Focus</p>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
+    <section
+      id="enjoying-chapter"
+      className="relative py-9 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#F3F0EC] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
+    >
+      <div className="max-w-6xl mx-auto w-full lg:pl-10 space-y-5 sm:space-y-8 md:space-y-12">
+        <div className="space-y-1.5 md:space-y-2.5 max-w-xl">
+          <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
+            11 · Snapshot
+          </p>
+          <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             Currently Enjoying
           </h2>
-          <p className="font-serif italic text-xs sm:text-sm md:text-base text-[#525252]">
-            A snapshot of where my time, attention, and mental energy are being spent right now.
+          <p className="font-serif italic text-base sm:text-xl text-[#525252]">
+            A quiet look at where my attention and curiosity are going lately.
           </p>
         </div>
 
-        {/* Minimal human notebook clip style grid - 2 columns on mobile, 3 on desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 md:gap-6">
-          {items.map((item, index) => (
-            <motion.div
-              id={`enjoy-note-${index}`}
-              key={item.label}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className="relative p-4 sm:p-6 bg-white border border-black/[0.06] rounded-xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_20px_-6px_rgba(0,0,0,0.06)] hover:border-black/15 transition-all duration-200 flex flex-col justify-between"
-            >
-              {/* Highlight top accent */}
-              <div className="absolute top-0 left-4 right-4 sm:left-6 sm:right-6 h-[2px] bg-black/[0.06] rounded-full"></div>
-              
-              <div>
-                <div className="flex justify-between items-center mb-2.5 sm:mb-4">
-                  <span className="font-mono text-[9px] sm:text-[10px] tracking-widest text-[#737373] uppercase bg-[#FAF8F5] border border-black/[0.04] px-2 py-0.5 rounded-full font-medium">
-                    {item.label}
-                  </span>
-                  {item.icon}
+        {/* Monochromatic Visual Collection (2-col on Mobile, 3-col on Desktop) */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 md:gap-5">
+          {CURRENTLY_ENJOYING_ITEMS.map((item, index) => {
+            const Icon = ICON_MAP[item.label] || Compass;
+            return (
+              <motion.div
+                id={`enjoy-note-${index}`}
+                key={item.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.35, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className="p-3 sm:p-5 md:p-6 bg-white border border-black/[0.08] rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-2.5 md:gap-4"
+              >
+                <div className="flex items-start sm:items-center justify-between gap-2 pb-2 md:pb-3 border-b border-black/[0.06]">
+                  <p className="font-mono text-[10.5px] sm:text-[11px] md:text-xs text-[#595959] leading-tight">
+                    <span className="uppercase tracking-wider text-[#171717] font-medium block sm:inline">
+                      {item.label}
+                    </span>
+                    <span aria-hidden="true" className="hidden sm:inline mx-2 text-[#595959]">·</span>
+                    <span>{item.type}</span>
+                  </p>
+                  <Icon className="w-4 h-4 text-[#595959] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
                 </div>
 
-                <p className="font-serif text-base sm:text-lg text-[#171717] leading-snug font-normal italic">
+                <p className="font-serif italic text-[16px] sm:text-xl md:text-[22px] text-[#171717] leading-snug">
                   {item.value}
                 </p>
-              </div>
-
-              <div className="mt-3 sm:mt-5 pt-2 sm:pt-3 border-t border-dashed border-black/[0.06] flex justify-between items-center">
-                <span className="text-[9px] font-mono text-[#737373] uppercase tracking-widest font-medium">Type: {item.tag}</span>
-                <span className="text-[10px] font-mono text-[#737373]">2026</span>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* Small personal observation (Rakesh Moment) */}
-        <p className="font-serif text-xs md:text-sm text-[#737373] leading-relaxed italic border-l-2 border-[#1E40AF]/30 pl-3 sm:pl-4">
+        <p className="max-w-2xl font-serif text-[15px] sm:text-lg text-[#525252] leading-relaxed italic pt-0.5 md:pt-2">
           "Curiosity has taken me to podcasts, books, communities, and ideas I never planned to explore, but I've realized finding the right source is half the journey."
         </p>
-
       </div>
     </section>
   );
 }
-

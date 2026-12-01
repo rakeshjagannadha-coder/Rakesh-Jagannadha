@@ -20,6 +20,13 @@ function setCanonicalLink(href: string) {
   link.setAttribute("href", href);
 }
 
+function removeCanonicalLink() {
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link) {
+    link.remove();
+  }
+}
+
 function removeDynamicJsonLd() {
   const existing = document.getElementById("dynamic-seo-jsonld");
   if (existing) {
@@ -202,5 +209,6 @@ export function applySeoForNotFound() {
     "The requested page could not be found on the personal website of Rakesh Jagannadha."
   );
   setMetaTag("name", "robots", "noindex, nofollow");
+  removeCanonicalLink();
   removeDynamicJsonLd();
 }
