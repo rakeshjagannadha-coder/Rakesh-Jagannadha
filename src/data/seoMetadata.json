@@ -149,6 +149,21 @@
       "imageUrl": "https://lh3.googleusercontent.com/d/1ZTXRlDepqT1wkVyyxU8Tkdb16uDsFySl",
       "githubUrl": "https://github.com/rakeshjagganadh/India-Connect",
       "createdAt": 1787034513715
+    },
+    {
+      "id": "aura",
+      "slug": "aura",
+      "title": "Aura",
+      "published": true,
+      "schemaType": "WebApplication",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web",
+      "summary": "A web music player and creative audio studio for discovering music, streaming radio, managing personal libraries, exploring curated soundscapes, and creating immersive listening experiences.",
+      "metaDescription": "Aura by Rakesh Jagannadha: a web music player and creative audio studio for discovering music, streaming radio, curated soundscapes, and personal libraries.",
+      "altText": "Aura personal music studio and web audio player interface built by Rakesh Jagannadha",
+      "imageUrl": "/assets/aistudio/Aura_Music_52926709.png",
+      "liveUrl": "https://auramusicstudio.vercel.app/",
+      "createdAt": 1796123835000
     }
   ]
 }

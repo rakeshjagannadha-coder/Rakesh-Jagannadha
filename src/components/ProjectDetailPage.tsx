@@ -108,26 +108,50 @@ export default function ProjectDetailPage({
 
           {/* Action Footer */}
           <footer className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-black/[0.06]">
-            {project.githubUrl ? (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent("github_outbound_click", {
-                    project_title: project.title,
-                    project_slug: project.slug,
-                    url: project.githubUrl || "",
-                  })
-                }
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors shadow-xs"
-              >
-                <span>View Repository</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            ) : (
-              <span className="text-xs font-mono text-[#737373]">Private Archive</span>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("project_live_outbound_click", {
+                      project_title: project.title,
+                      project_slug: project.slug,
+                      url: project.liveUrl || "",
+                    })
+                  }
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors shadow-xs"
+                >
+                  <span>Visit Website</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("github_outbound_click", {
+                      project_title: project.title,
+                      project_slug: project.slug,
+                      url: project.githubUrl || "",
+                    })
+                  }
+                  className={
+                    project.liveUrl
+                      ? "inline-flex items-center gap-2 px-4 py-2.5 border border-black/[0.12] hover:border-[#1E40AF] text-[#171717] hover:text-[#1E40AF] text-xs font-mono tracking-wider uppercase rounded-full transition-colors"
+                      : "inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors shadow-xs"
+                  }
+                >
+                  <span>View Repository</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              ) : !project.liveUrl ? (
+                <span className="text-xs font-mono text-[#737373]">Private Archive</span>
+              ) : null}
+            </div>
 
             <a
               href="/#things-ive-built"

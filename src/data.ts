@@ -38,6 +38,7 @@ export interface Project {
   metaDescription?: string;
   altText?: string;
   imageUrl: string;
+  liveUrl?: string;
   githubUrl?: string;
   createdAt?: number;
 }

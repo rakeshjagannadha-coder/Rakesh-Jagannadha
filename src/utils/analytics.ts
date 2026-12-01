@@ -54,7 +54,7 @@ export function trackPageView(pagePath: string, pageTitle?: string) {
 }
 
 export function trackEvent(
-  eventName: "project_detail_view" | "github_outbound_click" | "contact_click",
+  eventName: "project_detail_view" | "github_outbound_click" | "project_live_outbound_click" | "contact_click",
   params: Record<string, string>
 ) {
   if (typeof window === "undefined" || isDoNotTrackEnabled()) return;

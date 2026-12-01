@@ -17,10 +17,19 @@ function escapeHtml(value = "") {
     .replace(/'/g, "&#39;");
 }
 
+function toAbsoluteUrl(url, baseUrl) {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  return `${baseUrl}${url.startsWith("/") ? url : `/${url}`}`;
+}
+
 function buildHomepagePrerenderHtml(site, publishedProjects) {
   const projectLinksHtml = publishedProjects
     .map((p) => {
       const url = `/projects/${escapeHtml(p.slug)}`;
+      const liveHtml = p.liveUrl
+        ? `<p><a href="${escapeHtml(p.liveUrl)}" rel="noopener noreferrer">Visit ${escapeHtml(p.title)} Website</a></p>`
+        : "";
       const githubHtml = p.githubUrl
         ? `<p><a href="${escapeHtml(p.githubUrl)}" rel="noopener noreferrer">GitHub Repository</a></p>`
         : "";
@@ -29,6 +38,7 @@ function buildHomepagePrerenderHtml(site, publishedProjects) {
           <h3><a href="${url}">${escapeHtml(p.title)}</a></h3>
           <img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.altText || p.title)}" width="1280" height="800" loading="lazy" />
           <p>${escapeHtml(p.summary)}</p>
+          ${liveHtml}
           ${githubHtml}
           <p><a href="${url}">View ${escapeHtml(p.title)} Details</a></p>
         </article>`;
@@ -86,7 +96,7 @@ function buildProjectJsonLd(site, project) {
     name: project.title,
     description,
     url: projectUrl,
-    image: project.imageUrl || site.ogImage,
+    image: toAbsoluteUrl(project.imageUrl, baseUrl) || site.ogImage,
     inLanguage: site.language,
     creator: { "@id": site.person.id },
     author: { "@id": site.person.id },
@@ -97,11 +107,21 @@ function buildProjectJsonLd(site, project) {
     if (project.operatingSystem) projectEntity.operatingSystem = project.operatingSystem;
   }
 
+  const sameAsLinks = [];
+  if (project.liveUrl) {
+    sameAsLinks.push(project.liveUrl);
+    if (schemaType === "SoftwareApplication" || schemaType === "WebApplication") {
+      projectEntity.installUrl = project.liveUrl;
+    }
+  }
   if (project.githubUrl) {
-    projectEntity.sameAs = [project.githubUrl];
+    sameAsLinks.push(project.githubUrl);
     if (schemaType === "SoftwareApplication" || schemaType === "WebApplication") {
       projectEntity.codeRepository = project.githubUrl;
     }
+  }
+  if (sameAsLinks.length > 0) {
+    projectEntity.sameAs = sameAsLinks;
   }
 
   return {
@@ -184,6 +204,7 @@ function buildProjectPrerenderHtml(site, project, allProjects) {
         <img src="${escapeHtml(project.imageUrl)}" alt="${escapeHtml(project.altText || project.title)}" width="1280" height="800" />
         <h2>Architecture &amp; Concept</h2>
         <p>${escapeHtml(project.summary)}</p>
+        ${project.liveUrl ? `<p><a href="${escapeHtml(project.liveUrl)}" rel="noopener noreferrer">Visit ${escapeHtml(project.title)} Website</a></p>` : ""}
         ${project.githubUrl ? `<p><a href="${escapeHtml(project.githubUrl)}" rel="noopener noreferrer">View Repository on GitHub</a></p>` : ""}
         <p><a href="/#things-ive-built">Back to All Projects</a></p>
       </article>
@@ -209,7 +230,7 @@ function generateSitemapXml(site, publishedProjects) {
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>${escapeHtml(p.imageUrl)}</image:loc>
+      <image:loc>${escapeHtml(toAbsoluteUrl(p.imageUrl, site.url))}</image:loc>
       <image:title>${escapeHtml(p.title)} — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>`
@@ -259,7 +280,7 @@ function run() {
     const projectUrl = `${site.url}/projects/${project.slug}`;
     const title = `${project.title} — Built by Rakesh Jagannadha`;
     const description = project.metaDescription || project.summary.split("\n")[0];
-    const image = project.imageUrl || site.ogImage;
+    const image = toAbsoluteUrl(project.imageUrl, site.url) || site.ogImage;
     const imageAlt = project.altText || `${project.title} by Rakesh Jagannadha`;
     const jsonLd = JSON.stringify(buildProjectJsonLd(site, project), null, 2);
 

@@ -36,6 +36,12 @@ function setDynamicJsonLd(data: Record<string, unknown>) {
   document.head.appendChild(script);
 }
 
+function toAbsoluteImageUrl(imageUrl?: string): string {
+  if (!imageUrl) return SITE_CONFIG.ogImage;
+  if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) return imageUrl;
+  return `${SITE_CONFIG.url}${imageUrl.startsWith("/") ? imageUrl : `/${imageUrl}`}`;
+}
+
 export function buildProjectEntitySchema(project: Project) {
   const baseUrl = SITE_CONFIG.url;
   const projectUrl = `${baseUrl}/projects/${project.slug}`;
@@ -48,7 +54,7 @@ export function buildProjectEntitySchema(project: Project) {
     name: project.title,
     description,
     url: projectUrl,
-    image: project.imageUrl || SITE_CONFIG.ogImage,
+    image: toAbsoluteImageUrl(project.imageUrl),
     inLanguage: SITE_CONFIG.language,
     creator: { "@id": SITE_CONFIG.person.id },
     author: { "@id": SITE_CONFIG.person.id },
@@ -63,11 +69,21 @@ export function buildProjectEntitySchema(project: Project) {
     }
   }
 
+  const sameAsLinks: string[] = [];
+  if (project.liveUrl) {
+    sameAsLinks.push(project.liveUrl);
+    if (schemaType === "SoftwareApplication" || schemaType === "WebApplication") {
+      entity.installUrl = project.liveUrl;
+    }
+  }
   if (project.githubUrl) {
-    entity.sameAs = [project.githubUrl];
+    sameAsLinks.push(project.githubUrl);
     if (schemaType === "SoftwareApplication" || schemaType === "WebApplication") {
       entity.codeRepository = project.githubUrl;
     }
+  }
+  if (sameAsLinks.length > 0) {
+    entity.sameAs = sameAsLinks;
   }
 
   return entity;
@@ -108,7 +124,7 @@ export function applySeoForProject(project: Project) {
   const description =
     project.metaDescription ||
     `${project.title} by Rakesh Jagannadha. ${project.summary.slice(0, 120)}`;
-  const image = project.imageUrl || SITE_CONFIG.ogImage;
+  const image = toAbsoluteImageUrl(project.imageUrl);
   const imageAlt = project.altText || `${project.title} by Rakesh Jagannadha`;
 
   document.title = title;

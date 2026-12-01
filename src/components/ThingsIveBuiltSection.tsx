@@ -149,6 +149,23 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
                           <span>GitHub</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
+                      ) : project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent("project_live_outbound_click", {
+                              project_title: project.title,
+                              project_slug: project.slug,
+                              url: project.liveUrl || "",
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 text-xs font-mono font-medium tracking-wider text-[#1E40AF] hover:text-[#171717] uppercase transition-colors"
+                        >
+                          <span>Live App</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
                       ) : (
                         <button
                           onClick={() => openQuickLook(project)}
@@ -244,26 +261,50 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
 
               {/* Modal Footer */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/[0.06]">
-                {selectedProject.githubUrl ? (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackEvent("github_outbound_click", {
-                        project_title: selectedProject.title,
-                        project_slug: selectedProject.slug,
-                        url: selectedProject.githubUrl || "",
-                      })
-                    }
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer shadow-xs"
-                  >
-                    <span>View Repository</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <span className="text-xs font-mono text-[#737373]">Private Archive</span>
-                )}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("project_live_outbound_click", {
+                          project_title: selectedProject.title,
+                          project_slug: selectedProject.slug,
+                          url: selectedProject.liveUrl || "",
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer shadow-xs"
+                    >
+                      <span>Visit Website</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                  {selectedProject.githubUrl ? (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("github_outbound_click", {
+                          project_title: selectedProject.title,
+                          project_slug: selectedProject.slug,
+                          url: selectedProject.githubUrl || "",
+                        })
+                      }
+                      className={
+                        selectedProject.liveUrl
+                          ? "inline-flex items-center gap-2 px-4 py-2.5 border border-black/[0.12] hover:border-[#1E40AF] text-[#171717] hover:text-[#1E40AF] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer"
+                          : "inline-flex items-center gap-2 px-5 py-2.5 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] text-xs font-mono tracking-wider uppercase rounded-full transition-colors cursor-pointer shadow-xs"
+                      }
+                    >
+                      <span>View Repository</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  ) : !selectedProject.liveUrl ? (
+                    <span className="text-xs font-mono text-[#737373]">Private Archive</span>
+                  ) : null}
+                </div>
 
                 <div className="flex items-center gap-3">
                   <a

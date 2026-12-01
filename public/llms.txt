@@ -19,6 +19,7 @@
 - [Neeru](https://rakeshjagannadha.vercel.app/projects/neeru): A minimal personal hydration companion for tracking daily water intake, gentle reminders, and weekly/monthly hydration analytics.
 - [Riddle Room](https://rakeshjagannadha.vercel.app/projects/riddle-room): A multiplayer riddle web game with private rooms, hints, leaderboards, and Discord integration. (GitHub: https://github.com/rakeshjagganadh/Riddle-Room)
 - [India Connect](https://rakeshjagannadha.vercel.app/projects/india-connect): A unified citizen directory bringing verified Indian government portals together in one accessible platform. (GitHub: https://github.com/rakeshjagganadh/India-Connect)
+- [Aura](https://rakeshjagannadha.vercel.app/projects/aura): A web music player and creative audio studio for discovering music, streaming radio, managing personal libraries, exploring curated soundscapes, and creating immersive listening experiences. (Live App: https://auramusicstudio.vercel.app/)
 
 ## Official Profiles & Contact
 - [LinkedIn](https://www.linkedin.com/in/rakesh-jagannadha/)
