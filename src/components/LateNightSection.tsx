@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { LATE_NIGHT_THOUGHTS, MIDNIGHT_FRAGMENTS } from "../data";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
-const CYCLE_DURATION_MS = 12000;
+const CYCLE_DURATION_MS = 7000;
 
 interface StarPoint {
   top: string;
@@ -110,7 +110,7 @@ export default function LateNightSection() {
 
   const isActive = isInView && isTabVisible && !prefersReducedMotion;
 
-  // Continuous 12-second stream of reflections without counters or progress bars
+  // Continuous 7-second stream of reflections without counters or progress bars
   useEffect(() => {
     if (!isActive) return;
 
@@ -290,7 +290,7 @@ export default function LateNightSection() {
           </p>
         </div>
 
-        {/* Reflection Stage: Single Thought at a Time, Endless 12s Crossfade */}
+        {/* Reflection Stage: Single Thought at a Time, Endless 7s Crossfade */}
         <div
           ref={stageRef}
           className={`max-w-4xl rounded-2xl border border-[#DCE5F5]/[0.1] bg-[#0D1529]/85 backdrop-blur-xs px-5 py-9 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] flex items-center min-h-[205px] sm:min-h-[245px] md:min-h-[275px] transition-opacity duration-700 ${

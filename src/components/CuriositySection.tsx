@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { CURIO_THOUGHTS } from "../data";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
-const CYCLE_DURATION_MS = 9000;
+const CYCLE_DURATION_MS = 7000;
 
 export default function CuriositySection() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -55,7 +55,7 @@ export default function CuriositySection() {
 
   const isActive = isInView && isTabVisible && !prefersReducedMotion;
 
-  // Continuous unhurried 9-second stream with no counters or playback UI
+  // Continuous unhurried 7-second stream with no counters or playback UI
   useEffect(() => {
     if (!isActive) return;
 
@@ -91,7 +91,7 @@ export default function CuriositySection() {
           </h2>
         </div>
 
-        {/* Question Frame: Endless 9s Stream Without Counters or Progress UI */}
+        {/* Question Frame: Endless 7s Stream Without Counters or Progress UI */}
         <div
           ref={stageRef}
           className="max-w-4xl rounded-xl border border-black/[0.08] bg-white px-6 py-9 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] flex items-center min-h-[172px] sm:min-h-[210px] md:min-h-[240px]"

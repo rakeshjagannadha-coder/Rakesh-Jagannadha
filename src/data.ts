@@ -221,139 +221,163 @@ export const CURRENT_CHAPTER_NOTE = {
 };
 
 export const CURIO_THOUGHTS: string[] = [
-  // People and human behaviour
-  "Why do some people naturally make you feel comfortable, even when you've just met them?",
-  "How much of our personality is actually ours, and how much have we picked up from the people around us?",
-  "Why do we sometimes understand other people's problems better than our own?",
-  "What makes someone really interesting to talk to?",
-  "Why do people remember how someone made them feel more than what they actually said?",
-
-  // Business and entrepreneurship
-  "Why do some really simple ideas turn into huge businesses?",
-  "What makes people trust a new brand enough to spend their money on it?",
-  "How do people spot a good opportunity before everyone else starts talking about it?",
-  "Why do some businesses grow by solving small, everyday problems rather than inventing something completely new?",
-  "What's the real difference between someone who just has an idea and someone who actually goes out and builds it?",
-
-  // Money and decision-making
-  "Why does making more money not always make people feel secure?",
-  "How much of the way we handle money comes from how we grew up?",
-  "Is building wealth more about how much you earn or how consistently you make good decisions?",
-  "Why do people often spend more just to look successful than to actually become financially free?",
-  "What if we saw money just as a tool, instead of a scorecard for success?",
-
-  // Branding, creativity and marketing
-  "Why do we feel attached to some brands when their products are basically the same as everyone else's?",
-  "Can a good story really make an average product feel special?",
-  "What makes a design feel timeless while another feels outdated in just a few years?",
-  "Why do some ideas stick in your head long after you forget where you heard them?",
-  "Is great marketing really about convincing people, or about understanding them better?",
-
-  // Technology, AI and the future
-  "If AI gets really good at creating things, what will still make human creativity special?",
-  "Will technology eventually give us more time to live, or just more things to do?",
-  "What happens when machines can do almost everything except understand what actually matters to us?",
-  "Are we using technology to become more capable, or becoming dependent on it to think for us?",
-  "What does the future of work look like when curiosity becomes more valuable than knowing everything?",
-
-  // Creativity, culture and everyday observations
-  "Why do some photos make you feel something even when nothing big is happening in them?",
-  "Why does a random movie scene stick with us for years, even if we forget the rest of the film?",
-  "What makes a place feel memorable: the place itself or the people and moments connected to it?",
-  "Why do some of our best ideas arrive when we're doing absolutely nothing?",
-  "How many cool things are happening around us every day that we simply never stop to notice?",
+  "Why do people trust a stranger's recommendation more than a brand's own advertisement?",
+  "How do some people turn a simple idea into a business worth billions?",
+  "Why do certain conversations stay in your head for days?",
+  "What makes one brand feel special when another sells almost the same thing?",
+  "How much of our personality comes from the people we spend time with?",
+  "Why do some people take the first step while others keep waiting for the perfect time?",
+  "Can a really good design make something feel more valuable than it actually is?",
+  "How do communities change the way people think?",
+  "Why do some ideas spread like crazy while better ideas go unnoticed?",
+  "How do people know when it's the right time to take a risk?",
+  "Why do we remember how someone made us feel more than what they actually said?",
+  "What makes a small business turn into a brand people genuinely love?",
+  "How much of what we call good taste is actually influenced by what we see around us?",
+  "Why do some founders seem to spot opportunities everywhere?",
+  "Can a good story make us care about something we didn't know existed?",
+  "How do people build wealth without letting money become their entire life?",
+  "Why do some products become part of our daily routine without us even noticing?",
+  "What makes certain people so interesting to listen to?",
+  "How do great companies keep coming up with ideas after they've already succeeded?",
+  "Why do we sometimes understand strangers better than people we know?",
+  "What makes a movie scene stay with us long after the credits?",
+  "How do people build trust with thousands of customers they've never met?",
+  "Why does consistency beat talent so often?",
+  "What would happen if more people actually acted on the ideas they keep thinking about?",
 ];
 
 export const LATE_NIGHT_THOUGHTS: JournalEntry[] = [
   {
     id: "lnt-1",
-    time: "23:40",
-    thought:
-      "Sometimes I wonder if I'm actually moving towards the life I imagine, or just getting better at imagining it.",
+    time: "23:32",
+    thought: "What if we could copy a person's thoughts into another human brain?",
   },
   {
     id: "lnt-2",
-    time: "00:05",
-    thought:
-      "I don't think I want to be known by everyone. I want to build something that means something to someone.",
+    time: "23:45",
+    thought: "If we cloned ourselves, would the clone think it's the original?",
   },
   {
     id: "lnt-3",
-    time: "00:22",
-    thought:
-      "I don't have everything figured out, and honestly, that's okay. There's still a lot I want to learn and experience.",
+    time: "23:58",
+    thought: "What if déjà vu is just a memory from another version of our life?",
   },
   {
     id: "lnt-4",
-    time: "00:48",
-    thought:
-      "Sometimes I feel like we spend so much time planning for the future that we forget to actually enjoy right now.",
+    time: "00:11",
+    thought: "Was the sudden AI explosion in 2022 really as unexpected as it looked?",
   },
   {
     id: "lnt-5",
-    time: "01:12",
-    thought:
-      "It's crazy how one small idea, if you actually take it seriously, can turn into something way bigger than you first thought.",
+    time: "00:24",
+    thought: "What if we're living inside a simulation and the creators are just watching?",
   },
   {
     id: "lnt-6",
-    time: "01:30",
-    thought:
-      "I sometimes wonder how different my life would be if I had made a few different decisions.",
+    time: "00:37",
+    thought: "If I met myself from ten years in the future, would I even believe it's me?",
   },
   {
     id: "lnt-7",
-    time: "01:43",
+    time: "00:49",
     thought:
-      "Money matters, freedom matters. I just hope I don't get so caught up chasing goals that I forget to actually live.",
+      "Could we ever bring someone back using their memories, voice and personality? Would that really be them?",
   },
   {
     id: "lnt-8",
-    time: "01:58",
+    time: "01:02",
     thought:
-      "Some conversations stay with me longer than entire days. I think the right people can change the way you see things without even trying.",
+      "What if dreams are stories our brains create using things we haven't noticed while awake?",
   },
   {
     id: "lnt-9",
-    time: "02:14",
+    time: "01:14",
     thought:
-      "I don't want to spend my entire life doing things just because that's what people are expected to do.",
+      "Somewhere in the universe, could another version of Earth exist with a completely different history?",
   },
   {
     id: "lnt-10",
-    time: "02:32",
+    time: "01:26",
     thought:
-      "Maybe growing up is just realising that nobody really has it all figured out. Most people are just getting better at figuring things out as they go.",
+      "If our brain creates our reality, how do we know we're experiencing the same world as everyone else?",
   },
   {
     id: "lnt-11",
-    time: "02:51",
-    thought:
-      "It's a pretty good feeling to make something that didn't exist yesterday—a small app, a design, or even just a rough idea.",
+    time: "01:39",
+    thought: "What if every decision we don't make creates a different version of our life?",
   },
   {
     id: "lnt-12",
-    time: "03:10",
-    thought:
-      "Sometimes I wish I could pause time, not because I'm unhappy, but because there are moments I know I'll want to remember later.",
+    time: "01:51",
+    thought: "Could a machine ever have a thought that even its creators can't understand?",
   },
   {
     id: "lnt-13",
-    time: "03:28",
-    thought:
-      "I wonder if the little quirks that make us different are actually the things we should lean into more.",
+    time: "02:04",
+    thought: "If time travel becomes possible, why hasn't anyone visited us yet?",
   },
   {
     id: "lnt-14",
-    time: "03:46",
+    time: "02:16",
     thought:
-      "Maybe the best part isn't having the whole path mapped out—it's seeing how you change while trying things.",
+      "What if the universe is not expanding into anything? What exactly is it expanding into?",
   },
   {
     id: "lnt-15",
-    time: "04:08",
+    time: "02:29",
     thought:
-      "I hope I don't outgrow the part of me that started all this just out of curiosity and a bunch of random ideas.",
+      "Can two people have the exact same thought at the exact same moment without ever knowing?",
+  },
+  {
+    id: "lnt-16",
+    time: "02:41",
+    thought:
+      "If we could pause time for everyone except ourselves, how long before we'd go crazy?",
+  },
+  {
+    id: "lnt-17",
+    time: "02:53",
+    thought:
+      "What if memories aren't as accurate as we think, and we're just remembering the last version we created?",
+  },
+  {
+    id: "lnt-18",
+    time: "03:06",
+    thought: "Could we one day send a dream to someone else and let them experience it?",
+  },
+  {
+    id: "lnt-19",
+    time: "03:18",
+    thought: "If aliens are watching Earth, are we the interesting species or just background noise?",
+  },
+  {
+    id: "lnt-20",
+    time: "03:31",
+    thought: "What if the internet is slowly becoming a second version of human memory?",
+  },
+  {
+    id: "lnt-21",
+    time: "03:43",
+    thought: "If a perfect digital copy of me existed, who would get to use my identity?",
+  },
+  {
+    id: "lnt-22",
+    time: "03:55",
+    thought:
+      "Could there be colours that human eyes have never seen and our brains can't even imagine?",
+  },
+  {
+    id: "lnt-23",
+    time: "04:07",
+    thought:
+      "What if the feeling that someone is watching us is sometimes our brain noticing something before we do?",
+  },
+  {
+    id: "lnt-24",
+    time: "04:19",
+    thought:
+      "If we could know exactly how and when our lives would end, would we live differently?",
   },
 ];
 
