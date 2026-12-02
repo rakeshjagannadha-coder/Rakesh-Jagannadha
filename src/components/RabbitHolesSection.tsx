@@ -115,7 +115,7 @@ export default function RabbitHolesSection() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Field Note Bottom Sheet */}
+      {/* Mobile / Tablet Detail Bottom Sheet */}
       <MobileBottomSheet
         isOpen={isMobileSheetOpen}
         onClose={() => setIsMobileSheetOpen(false)}

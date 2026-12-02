@@ -221,66 +221,149 @@ export const CURRENT_CHAPTER_NOTE = {
 };
 
 export const CURIO_THOUGHTS: string[] = [
-  "How funding really works.",
-  "How communities change people.",
-  "How great companies are built.",
-  "How Nikhil Kamath thinks.",
-  "Why some ideas spread.",
-  "What makes people trust brands.",
-  "Why some people start and others wait.",
-  "Was the generative AI wave of 2022 planned—or did it catch everyone off guard?",
+  // People and human behaviour
+  "Why do some people naturally make you feel comfortable, even when you've just met them?",
+  "How much of our personality is actually ours, and how much have we picked up from the people around us?",
+  "Why do we sometimes understand other people's problems better than our own?",
+  "What makes someone genuinely interesting to talk to?",
+  "Why do people remember how someone made them feel more than what they actually said?",
+
+  // Business and entrepreneurship
+  "Why do some ordinary ideas turn into extraordinary businesses?",
+  "What makes people trust a new brand enough to spend their money on it?",
+  "How do you recognise an opportunity before everyone else starts talking about it?",
+  "Why do some businesses grow by solving small, everyday problems rather than inventing something completely new?",
+  "What separates someone who has a business idea from someone who actually builds something meaningful?",
+
+  // Money and decision-making
+  "Why does earning more money not always make people feel financially secure?",
+  "How much of our financial behaviour comes from the way we grew up?",
+  "Is building wealth more about how much you earn or how consistently you make good decisions?",
+  "Why do people sometimes spend more to look successful than to become financially independent?",
+  "What would our lives look like if we understood money as a tool rather than a measure of success?",
+
+  // Branding, creativity and marketing
+  "Why do we connect emotionally with some brands even when their products are almost identical to others?",
+  "Can a good story make an ordinary product feel extraordinary?",
+  "What makes a design feel timeless while another feels outdated in just a few years?",
+  "Why do some ideas stay in our minds long after we've forgotten where we first saw them?",
+  "Is great marketing really about convincing people, or about understanding them better?",
+
+  // Technology, AI and the future
+  "As AI becomes better at creating things, what will make human creativity more valuable?",
+  "Will technology eventually give us more time to live, or just more things to do?",
+  "What happens when machines can do almost everything except understand what actually matters to us?",
+  "Are we using technology to become more capable, or becoming dependent on it to think for us?",
+  "What does the future of work look like when curiosity becomes more valuable than knowing everything?",
+
+  // Creativity, culture and everyday observations
+  "Why do certain photographs make us feel something even when there's nothing particularly special happening in them?",
+  "Why can a movie scene stay with us for years, even when we barely remember the story?",
+  "What makes a place feel memorable: the place itself or the people and moments connected to it?",
+  "Why do some of our best ideas arrive when we're doing absolutely nothing?",
+  "How many interesting things are happening around us that we simply never stop to notice?",
 ];
 
 export const LATE_NIGHT_THOUGHTS: JournalEntry[] = [
   {
     id: "lnt-1",
     time: "23:40",
-    thought: "Why do people remember feelings more than facts?",
-    context:
-      "You can explain product details clearly, yet people usually remember how an experience made them feel. Logic justifies decisions after emotion has already pointed the way.",
+    thought:
+      "Sometimes I wonder if I'm actually moving towards the life I imagine, or just getting better at imagining it.",
   },
   {
     id: "lnt-2",
-    time: "00:15",
-    thought: "Can curiosity become a way of living?",
-    context:
-      "When you stop treating every question as a test to pass and start following it out of genuine interest, there is very little failure—only signal and learning.",
+    time: "00:05",
+    thought:
+      "I don't think I want to be known by everyone. I want to build something that means something to someone.",
   },
   {
     id: "lnt-3",
-    time: "01:30",
-    thought: "Why does consistency quietly beat talent?",
-    context:
-      "Talent tends to show up in bursts. Consistency is built into daily habits. Showing up steadily almost always outperforms rare flashes of brilliance.",
+    time: "00:22",
+    thought:
+      "There's a strange comfort in knowing that I don't have everything figured out yet. It means there's still so much left to discover.",
   },
   {
     id: "lnt-4",
-    time: "02:10",
-    thought: "What separates thinkers from builders?",
-    context:
-      "Willingness to look imperfect early on. Builders share rough drafts and learn in public, while over-polishing keeps ideas trapped safely inside your head.",
+    time: "00:48",
+    thought:
+      "Sometimes I think we spend so much time preparing for the future that we forget to experience the life we're living right now.",
   },
   {
     id: "lnt-5",
-    time: "02:45",
-    thought: "Why do some conversations stay with us forever?",
-    context:
-      "It is rarely about clever vocabulary. It is that rare moment of shared wavelength where both people notice the world in a surprisingly similar way.",
+    time: "01:12",
+    thought:
+      "I've always been fascinated by how one small idea, taken seriously, can eventually become something much bigger than the person who imagined it.",
   },
   {
     id: "lnt-6",
-    time: "03:15",
-    thought: "When someone is gone, why can't we truly recreate their presence?",
-    context:
-      "Even if we preserve someone's words or voice, we still miss the timing of their pauses, expressions, and quiet habits—the unspoken rhythm of a person.",
+    time: "01:30",
+    thought:
+      "I wonder how many versions of ourselves are waiting on the other side of decisions we haven't made yet.",
   },
   {
     id: "lnt-7",
-    time: "03:40",
-    thought: "Why do overthinkers often spot risks fastest in business?",
-    context:
-      "An analytical mind that naturally plays out every edge case becomes a real advantage once channeled—it catches structural bottlenecks weeks before others notice them.",
+    time: "01:43",
+    thought:
+      "Money matters. Freedom matters. But I hope I never become so focused on building a life that I forget to actually live one.",
   },
+  {
+    id: "lnt-8",
+    time: "01:58",
+    thought:
+      "Some conversations stay with me longer than entire days. I think the right people can change the way you see things without even trying.",
+  },
+  {
+    id: "lnt-9",
+    time: "02:14",
+    thought:
+      "I don't want to spend my entire life doing things just because that's what people are expected to do.",
+  },
+  {
+    id: "lnt-10",
+    time: "02:32",
+    thought:
+      "Maybe growing up is slowly realising that nobody really has everything figured out. Some people have just become comfortable figuring things out as they go.",
+  },
+  {
+    id: "lnt-11",
+    time: "02:51",
+    thought:
+      "There's something beautiful about creating something that didn't exist yesterday. A thought, a design, a product, an idea. Anything that begins with nothing but imagination.",
+  },
+  {
+    id: "lnt-12",
+    time: "03:10",
+    thought:
+      "Sometimes I wish I could pause time, not because I'm unhappy, but because there are moments I know I'll want to remember later.",
+  },
+  {
+    id: "lnt-13",
+    time: "03:28",
+    thought:
+      "I keep wondering whether the things that make us different are actually the things we should spend more time developing.",
+  },
+  {
+    id: "lnt-14",
+    time: "03:46",
+    thought:
+      "Perhaps the most interesting part of life isn't knowing where you're going. It's discovering who you become along the way.",
+  },
+  {
+    id: "lnt-15",
+    time: "04:08",
+    thought:
+      "I hope the person I become doesn't forget the person who started all this with nothing more than curiosity and a head full of ideas.",
+  },
+];
+
+export const MIDNIGHT_FRAGMENTS: string[] = [
+  "What if?",
+  "Maybe someday.",
+  "It's strange how time works.",
+  "Some things make sense later.",
+  "I wonder where that idea came from.",
+  "Not everything needs an answer.",
 ];
 
 export const LIFE_BELIEFS: LifeBelief[] = [

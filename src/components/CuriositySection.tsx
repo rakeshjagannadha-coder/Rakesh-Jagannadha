@@ -1,75 +1,70 @@
-import { useState, useEffect, useRef, type TouchEvent, type KeyboardEvent } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useState, useEffect, useRef } from "react";
 import { CURIO_THOUGHTS } from "../data";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
+const CYCLE_DURATION_MS = 9000;
+
 export default function CuriositySection() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+
   const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [isInView, setIsInView] = useState(false);
+  const [isTabVisible, setIsTabVisible] = useState(() =>
+    typeof document !== "undefined" ? document.visibilityState === "visible" : true
+  );
 
+  // Track question card visibility for pause/resume when card enters or leaves view
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setIsPlaying(false);
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
+      return;
     }
-  }, [prefersReducedMotion]);
 
+    const checkRect = () => {
+      const rect = el.getBoundingClientRect();
+      const visible = rect.top < window.innerHeight * 0.88 && rect.bottom > window.innerHeight * 0.12;
+      setIsInView(visible);
+    };
+    checkRect();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    window.addEventListener("scroll", checkRect, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", checkRect);
+    };
+  }, []);
+
+  // Pause automatic rotation when browser tab becomes inactive
   useEffect(() => {
-    if (!isPlaying) return;
+    const handleVisibility = () => {
+      setIsTabVisible(document.visibilityState === "visible");
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => document.removeEventListener("visibilitychange", handleVisibility);
+  }, []);
 
-    const timer = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % CURIO_THOUGHTS.length);
-    }, 5500);
+  const isActive = isInView && isTabVisible && !prefersReducedMotion;
 
-    return () => clearInterval(timer);
-  }, [isPlaying]);
+  // Continuous unhurried 9-second stream with no counters or playback UI
+  useEffect(() => {
+    if (!isActive) return;
 
-  const handleNext = () => {
-    setIsPlaying(false);
-    setIndex((prevIndex) => (prevIndex + 1) % CURIO_THOUGHTS.length);
-  };
+    const timer = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % CURIO_THOUGHTS.length);
+    }, CYCLE_DURATION_MS);
 
-  const handlePrev = () => {
-    setIsPlaying(false);
-    setIndex((prevIndex) => (prevIndex - 1 + CURIO_THOUGHTS.length) % CURIO_THOUGHTS.length);
-  };
-
-  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    const touch = e.changedTouches[0];
-    if (touch) {
-      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-    }
-  };
-
-  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    const touch = e.changedTouches[0];
-    if (!start || !touch) return;
-
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      if (dx < 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-    }
-  };
-
-  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      handleNext();
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      handlePrev();
-    }
-  };
+    return () => window.clearInterval(timer);
+  }, [isActive]);
 
   const currentThought = CURIO_THOUGHTS[index];
 
@@ -78,6 +73,13 @@ export default function CuriositySection() {
       id="curiosity-slider"
       className="relative py-9 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#FAF8F5] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
     >
+      {/* Scoped entrance keyframe for smooth question transitions */}
+      <style>{`
+        @keyframes curiosityFadeUp {
+          from { opacity: 0; transform: translate3d(0, 8px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+      `}</style>
       <div className="max-w-6xl mx-auto w-full lg:pl-10 space-y-4 sm:space-y-6 md:space-y-10">
         {/* Header Title */}
         <div className="space-y-1.5 md:space-y-2.5 max-w-xl">
@@ -89,84 +91,27 @@ export default function CuriositySection() {
           </h2>
         </div>
 
-        {/* Question Frame (Manual by Default, Touch Swipe + Arrow Keys Enabled) */}
+        {/* Question Frame: Endless 9s Stream Without Counters or Progress UI */}
         <div
-          tabIndex={0}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          onKeyDown={handleKeyDown}
-          aria-roledescription="carousel"
-          aria-label="Daily curiosities pager"
-          className="max-w-4xl rounded-xl border border-black/[0.08] bg-white px-5 py-6 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] flex flex-col justify-between min-h-[200px] md:min-h-[290px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E40AF]"
+          ref={stageRef}
+          className="max-w-4xl rounded-xl border border-black/[0.08] bg-white px-6 py-9 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] flex items-center min-h-[172px] sm:min-h-[210px] md:min-h-[240px]"
         >
-          <div className="my-auto" aria-live="polite" aria-atomic="true">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentThought}
-                initial={{ y: 10, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -10, opacity: 0 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-2.5 md:space-y-3"
-              >
-                <p className="text-xs font-mono tabular-nums text-[#1E40AF] tracking-wider uppercase">
-                  Question {String(index + 1).padStart(2, "0")} of{" "}
-                  {String(CURIO_THOUGHTS.length).padStart(2, "0")}
-                </p>
-                <h3 className="font-serif italic text-[24px] sm:text-3xl md:text-5xl text-[#171717] leading-[1.15] tracking-tight">
-                  "{currentThought}"
-                </h3>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center justify-between gap-4 pt-3.5 md:pt-6 border-t border-black/[0.06] mt-5 md:mt-8">
-            <button
-              type="button"
-              onClick={() => {
-                if (!prefersReducedMotion) setIsPlaying((prev) => !prev);
-              }}
-              disabled={prefersReducedMotion}
-              aria-pressed={isPlaying}
-              aria-label={isPlaying ? "Pause question rotation" : "Auto-rotate questions"}
-              className="inline-flex items-center gap-2 min-h-[44px] px-2 text-xs font-mono uppercase tracking-wider text-[#595959] hover:text-[#171717] disabled:opacity-50 transition-colors cursor-pointer"
+          <div
+            className="w-full"
+            aria-live={isInView && !prefersReducedMotion ? "polite" : "off"}
+            aria-atomic="true"
+          >
+            <div
+              key={prefersReducedMotion ? "static" : index}
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { animation: "curiosityFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both" }
+              }
             >
-              {isPlaying ? (
-                <>
-                  <Pause className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
-                  <span>Pause</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5 text-[#595959]" aria-hidden="true" />
-                  <span>Auto-play</span>
-                </>
-              )}
-            </button>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="w-11 h-11 rounded-full border border-black/[0.12] flex items-center justify-center hover:bg-[#171717] hover:text-white transition-colors cursor-pointer text-[#171717]"
-                aria-label="Previous question"
-              >
-                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-              </button>
-
-              <span className="font-mono text-xs tabular-nums text-[#595959] px-2 select-none">
-                {String(index + 1).padStart(2, "0")} / {String(CURIO_THOUGHTS.length).padStart(2, "0")}
-              </span>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                className="w-11 h-11 rounded-full border border-black/[0.12] flex items-center justify-center hover:bg-[#171717] hover:text-white transition-colors cursor-pointer text-[#171717]"
-                aria-label="Next question"
-              >
-                <ChevronRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <h3 className="font-serif italic text-[22px] sm:text-[28px] md:text-[34px] lg:text-[38px] text-[#171717] leading-[1.26] tracking-tight">
+                "{currentThought}"
+              </h3>
             </div>
           </div>
         </div>

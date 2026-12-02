@@ -60,6 +60,60 @@
   scrollbar-width: none;
 }
 
+@keyframes midnight-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, -8px, 0);
+  }
+}
+
+@keyframes midnight-float-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 7px, 0);
+  }
+}
+
+@keyframes midnight-moon-breathe {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.04) translate3d(0, -3px, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes midnight-star-twinkle {
+  0%, 100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+.animate-midnight-float {
+  animation: midnight-float 28s ease-in-out infinite;
+}
+
+.animate-midnight-float-reverse {
+  animation: midnight-float-reverse 34s ease-in-out infinite;
+}
+
+.animate-midnight-moon {
+  animation: midnight-moon-breathe 18s ease-in-out infinite;
+}
+
+.animate-midnight-twinkle {
+  animation: midnight-star-twinkle 8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
