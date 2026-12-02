@@ -26,7 +26,7 @@ export default function CurrentlyEnjoyingSection() {
             Currently Enjoying
           </h2>
           <p className="font-serif italic text-base sm:text-xl text-[#525252]">
-            A quiet look at where my attention and curiosity are going lately.
+            Some things I've been spending my time on lately.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export default function CurrentlyEnjoyingSection() {
         </div>
 
         <p className="max-w-2xl font-serif text-[15px] sm:text-lg text-[#525252] leading-relaxed italic pt-0.5 md:pt-2">
-          "Curiosity has taken me to podcasts, books, communities, and ideas I never planned to explore, but I've realized finding the right source is half the journey."
+          One thing leads to another. A podcast makes me curious about a person, a book leads me to another idea, and before I know it, I've gone down another rabbit hole.
         </p>
       </div>
     </section>

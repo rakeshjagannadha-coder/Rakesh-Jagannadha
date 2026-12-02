@@ -62,9 +62,9 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     id: "vizag",
     num: "01",
     title: "Vizag",
-    description: "The city where I grew up. The place that keeps pulling me back.",
+    description: "The city where I grew up. The place I still call home.",
     longerNote:
-      "The ocean has a way of quieting constant mental chatter. Vizag is the foundation of who I am—slow mornings, sea breeze, and the calm space that teaches you to observe before reacting.",
+      "I've always liked being around the sea. There's something about the breeze, the sound of the waves and the slower mornings that I enjoy. No matter where I go, Vizag will always feel like home.",
     imageUrl: "/images/editorial/shaped-vizag.webp",
     imageAlt: "Early morning sunlight and calm waves along the Visakhapatnam coastline",
   },
@@ -72,9 +72,9 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     id: "bangalore",
     num: "02",
     title: "Bangalore",
-    description: "The city that changed the way I think, learn, and communicate.",
+    description: "The city that pushed me out of my comfort zone and changed how I look at work and life.",
     longerNote:
-      "Bangalore trades idle comfort for active intent. It put me in rooms with founders and builders who don't wait for permission before testing an idea.",
+      "Bangalore introduced me to a different kind of people and ideas. I met people building things, trying new ideas and figuring things out as they went. Being around them changed how I think about work, business and what I want to do.",
     imageUrl: "/images/editorial/shaped-bangalore.webp",
     imageAlt: "Morning sunlight filtering through tree canopies over a quiet Bangalore street",
   },
@@ -82,9 +82,9 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     id: "movies",
     num: "03",
     title: "Movies",
-    description: "Not for box-office numbers or fan wars. For stories, emotion, and craft.",
+    description: "I enjoy movies for the stories, the emotions and all the little details.",
     longerNote:
-      "Great films are condensed human philosophy. Watching framing, pacing, and editing taught me how stories hold attention—which directly shapes how I think about brand building.",
+      "I love noticing the little things in movies. A camera angle, the background music, a scene that stays with you or even the way a story is told. Sometimes I end up thinking about those details more than the movie itself.",
     imageUrl: "/images/editorial/shaped-movies.webp",
     imageAlt: "Quiet cinema hall illuminated by a warm projector beam before a screening",
   },
@@ -92,9 +92,9 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     id: "podcasts",
     num: "04",
     title: "Podcasts",
-    description: "Some conversations teach more than classrooms ever can.",
+    description: "Some conversations leave you thinking long after they've ended.",
     longerNote:
-      "Listening closely to unscripted, long-form conversations between operators and builders offers honest mentorship that textbooks rarely capture.",
+      "I enjoy listening to people talk about their experiences, mistakes, ideas and the things they've learned along the way. Sometimes one conversation gives me more to think about than hours of scrolling.",
     imageUrl: "/images/editorial/shaped-podcasts.webp",
     imageAlt: "Intimate studio table with microphone, notebook, and warm lamp light",
   },
@@ -102,9 +102,9 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     id: "startups",
     num: "05",
     title: "Startups",
-    description: "Real challenges, real growth, and curious people.",
+    description: "I like the energy of people trying to build something from scratch.",
     longerNote:
-      "Building forces you to strip away ego, test assumptions against real users, and surround yourself with people who enjoy figuring things out together.",
+      "What interests me about startups is how people take an idea and try to make it work in the real world. There are so many things to figure out, and I enjoy learning about that process.",
     imageUrl: "/images/editorial/shaped-startups.webp",
     imageAlt: "Sunlit wooden worktable with sketches in an open notebook and morning coffee",
   },
@@ -125,7 +125,7 @@ export const RABBIT_HOLE_TOPICS: RabbitHoleTopic[] = [
   },
   {
     topic: "Money",
-    note: "I'm not obsessed with money. I'm curious about how people think about it, chase it, spend it, and sometimes lose themselves because of its sway.",
+    note: "I'm not obsessed with money. I'm curious about how people think about it, chase it, spend it, and sometimes lose themselves because of it.",
   },
   {
     topic: "Books",
@@ -172,52 +172,52 @@ export const RABBIT_HOLE_TOPICS: RabbitHoleTopic[] = [
 export const NO_REASON_ITEMS: NoReasonActivity[] = [
   {
     activity: "I design.",
-    note: "Exploring balance, typography, and rhythm just for the satisfaction of getting a layout right.",
+    note: "I open a design tool with no particular plan and start trying things until something looks right.",
   },
   {
     activity: "I edit photos.",
-    note: "Playing with warmth, light, and grain to give everyday snapshots a quieter mood.",
+    note: "I like playing around with light, colours and tones. Sometimes an ordinary photo just needs a little adjustment.",
   },
   {
     activity: "I edit videos.",
-    note: "Cutting pace, sound, and visual frames until a short sequence feels alive.",
+    note: "Trying different cuts, music and transitions until the video feels right.",
   },
   {
     activity: "I click photos.",
-    note: "Catching brief moments of morning light or people caught up in their own thoughts.",
+    note: "I enjoy taking pictures of small things I notice. Sometimes it's the light, sometimes a place or just a random moment.",
   },
   {
     activity: "I shoot videos.",
-    note: "Framing quiet streets and everyday movement to see what stories emerge without dialogue.",
+    note: "Recording little moments, places and things that catch my attention.",
   },
   {
     activity: "I experiment with AI tools.",
-    note: "Testing what new models actually understand, where they break, and how they change workflows.",
+    note: "There's always a new tool to try. I like testing what it can do and seeing where it gets things wrong.",
   },
   {
     activity: "I build random things.",
-    note: "Putting together small software experiments just to see if an idea works.",
+    note: "Sometimes an idea pops into my head and I just want to see if I can build it.",
   },
   {
     activity: "I follow curiosities.",
-    note: "Chasing unexpected links, deep-dive histories, and everyday patterns in how businesses behave.",
+    note: "I start looking something up and somehow end up reading about five completely different things.",
   },
 ];
 
 export const CURRENT_CHAPTER_NOTE = {
   paragraph1:
-    "Right now I'm learning through work, building things on the side, making mistakes, asking questions, and trying to understand how businesses actually grow.",
+    "Right now, I'm learning a lot through work, trying out new ideas, building little things on the side and figuring out what works and what doesn't.",
   paragraph2:
-    "At the same time, I'm preparing for my own entrepreneurship journey. Nothing flashy. Just learning, building, and moving forward every day.",
+    "I'm also thinking seriously about what I want to build in the future. There's still a lot I need to learn, and I'm okay with that. For now, I'm taking things one step at a time.",
   details: [
-    "Experimenting with growth models and distribution.",
-    "Learning from mistakes and quiet everyday observations.",
-    "Figuring out how ideas, craft, and business fit together.",
+    "Trying to understand how businesses find customers and grow.",
+    "Learning from people, mistakes and everyday experiences.",
+    "Exploring how design, ideas and business come together.",
   ],
-  quote: "The entrepreneurship journey starts before the company does.",
-  closing: "And mine has already begun.",
-  focusHeading: "Preparing in public, quietly.",
-  focusCaption: "Learning through real work, small side projects, and patient market observation.",
+  quote: "You don't have to have everything figured out before you start.",
+  closing: "I'm learning as I go.",
+  focusHeading: "Figuring things out as I go.",
+  focusCaption: "Learning, working on ideas and trying to understand how things work in the real world.",
 };
 
 export const CURIO_THOUGHTS: string[] = [
@@ -370,47 +370,47 @@ export const LIFE_BELIEFS: LifeBelief[] = [
   {
     statement: "I'd rather build something useful than something impressive.",
     meaning:
-      "Impressive designs win quick praise. Useful tools quietly earn a place in someone's daily routine.",
+      "Something doesn't have to look extraordinary to be valuable. If it genuinely makes someone's day easier, that's worth doing.",
   },
   {
     statement: "Good conversations can change the direction of a day.",
     meaning:
-      "One honest hour with someone on your wavelength can clear weeks of creative fog and reframe how you see a problem.",
+      "I've had conversations with people that made me look at things differently. Sometimes all it takes is talking to the right person.",
   },
   {
     statement: "Curiosity has taught me more than any classroom.",
     meaning:
-      "Classrooms hand out pre-packaged answers. Curiosity forces you to ask better questions and learn first-hand.",
+      "A lot of the things I've learned started with a random question and a little bit of searching.",
   },
   {
     statement: "The best ideas usually start small.",
     meaning:
-      "Overblown plans often stall under their own weight. Starting with a clear sketch, a simple build, or a single conversation creates real momentum.",
+      "Most ideas don't arrive as a perfect plan. Sometimes you just start with one small thought and see where it goes.",
   },
   {
     statement: "Create more than you consume.",
     meaning:
-      "In an era of endless feeds and passive scrolling, making things—even small ones—keeps your mind sharp and grounded.",
+      "I spend plenty of time watching and reading things. But I also want to keep making things of my own, even if they're small.",
   },
   {
     statement: "Be kind.",
     meaning:
-      "Everyone carries an unseen weight. Moving through life with patience and warmth costs little and leaves a lasting mark.",
+      "You never really know what someone else is going through. Being kind costs very little.",
   },
   {
     statement: "Stay curious.",
     meaning:
-      "The moment you assume you already know everything, learning stops. Keeping an open mind keeps life interesting.",
+      "I don't want to reach a point where I stop asking questions or trying to understand new things.",
   },
   {
     statement: "Keep learning.",
     meaning:
-      "Understanding compounds quietly. Small daily observations add up to clearer judgment over time.",
+      "There's always something new to learn, even from things you think you already understand.",
   },
   {
     statement: "Kam Karo.",
     meaning:
-      "Do the work. A simple reminder to stop overthinking the blueprint, wait less for perfect timing, and begin.",
+      "Less overthinking. More doing. Sometimes you just have to start.",
   },
 ];
 
@@ -427,22 +427,22 @@ export const CURRENTLY_ENJOYING_ITEMS: EnjoyingItem[] = [
   },
   {
     label: "Watching",
-    value: "Classic cinema & story-driven movies",
+    value: "Good movies and classic cinema",
     type: "Cinema",
   },
   {
     label: "Exploring",
-    value: "Next-generation generative AI tools",
+    value: "New AI tools and experiments",
     type: "Technology",
   },
   {
     label: "Building",
-    value: "My own entrepreneurship journey",
+    value: "Working toward building my own business",
     type: "Venture",
   },
   {
     label: "Meeting",
-    value: "Thoughtful, genuinely curious people",
+    value: "Interesting and curious people",
     type: "People",
   },
 ];

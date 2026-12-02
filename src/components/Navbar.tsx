@@ -265,7 +265,7 @@ export default function Navbar({
                     <p className="text-xs font-mono text-[#595959]">Author</p>
                     <p className="font-serif italic text-2xl text-[#171717]">Rakesh Jagannadha</p>
                     <p className="text-sm text-[#525252] leading-relaxed">
-                      Brand thinker, marketing builder, and curious person observing patterns across Vizag and Bangalore.
+                      Branding and marketing professional, curious about startups, people and building things, between Vizag and Bangalore.
                     </p>
                   </div>
 
@@ -325,7 +325,7 @@ export default function Navbar({
 
               {/* Quiet Drawer Footer */}
               <div className="pt-2.5 md:pt-4 border-t border-black/[0.06] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 sm:gap-2 text-xs text-[#595959]">
-                <span>This is not a portfolio. This is a quiet conversation.</span>
+                <span>A personal space for ideas, projects and random thoughts.</span>
                 <span className="font-mono">Visakhapatnam, India</span>
               </div>
             </div>

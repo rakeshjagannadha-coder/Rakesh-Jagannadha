@@ -33,7 +33,7 @@ export default function RabbitHolesSection() {
               Rabbit Holes
             </h2>
             <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed max-w-md">
-              Recurring themes, mental models, and ideas I find myself dissecting late into the night.
+              Topics, questions, and ideas I keep coming back to.
             </p>
           </div>
 

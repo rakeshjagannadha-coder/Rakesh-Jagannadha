@@ -66,7 +66,7 @@ export default function IntroSection() {
             </div>
 
             <blockquote className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#171717] pt-1 md:pt-2 leading-snug">
-              "Curiosity isn't an intellectual hobby. It is the only reliable compass for building things that matter."
+              "Most of the things I've built or cared about started with a simple question I couldn't stop thinking about."
             </blockquote>
           </div>
 

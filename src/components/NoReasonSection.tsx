@@ -44,7 +44,7 @@ export default function NoReasonSection() {
             Things I Do For No Reason
           </h2>
           <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed">
-            Not everything has to become work. Some things exist purely for the joy of craft and observation.
+            Not everything I do needs a reason. Sometimes I just enjoy making, trying or exploring something.
           </p>
         </div>
 
@@ -157,7 +157,7 @@ export default function NoReasonSection() {
         </div>
 
         <p className="font-serif italic text-sm sm:text-base text-[#595959]">
-          *Guilt-free curiosity drives the deepest learning curves.
+          Some things are just fun to do. That's reason enough.
         </p>
       </div>
     </section>

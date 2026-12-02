@@ -25,7 +25,7 @@ export default function LifeBeliefsSection() {
             How I View the World
           </h2>
           <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed">
-            Personal principles that shape how I make decisions and spend my creative energy.
+            Some things I believe in, some things I'm still figuring out. These are a few that matter to me.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export default function LifeBeliefsSection() {
 
         {/* Closing Observation */}
         <blockquote className="max-w-2xl text-[#525252] font-serif italic text-base sm:text-xl leading-relaxed pt-0.5 md:pt-2">
-          "Some of my absolute favorite conversations started with complete strangers on long train rides or in busy airport queues. There is something irreplaceable about immediate, unscripted connection."
+          "Some of my favourite conversations have happened with people I had never met before. On a train, at an airport or just somewhere unexpected. I like how a random conversation can sometimes stay with you."
         </blockquote>
       </div>
     </section>

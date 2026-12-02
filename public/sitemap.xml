@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rakeshjagannadha.vercel.app/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,72 +13,82 @@
   </url>
   <url>
     <loc>https://rakeshjagannadha.vercel.app/projects/derma-ai</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/d/1A56lgiQBjPtMlTxsdGkhTIZcF4XBmOtk</image:loc>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/derma-ai.webp</image:loc>
       <image:title>Derma AI — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://rakeshjagannadha.vercel.app/projects/signal</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/d/1Dhx7EB6-BBFWNUrAkn1PxHri99lXOdse</image:loc>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/signal.webp</image:loc>
       <image:title>Signal — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://rakeshjagannadha.vercel.app/projects/name-your-brand</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/d/1hzjEhKyGaNc5uw_UHXXynRetZdm62erk</image:loc>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/name-your-brand.webp</image:loc>
       <image:title>Name Your Brand — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://rakeshjagannadha.vercel.app/projects/chill-bro</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/d/1uh1oT0bgpk5XPsB6wh6f2Hs9FQUwrpi9</image:loc>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/chill-bro.webp</image:loc>
       <image:title>Chill Bro — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://rakeshjagannadha.vercel.app/projects/neeru</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/d/1TDao650_aruQAiKnKaPiD517RFu1F-Pc</image:loc>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/neeru.webp</image:loc>
       <image:title>Neeru — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://rakeshjagannadha.vercel.app/projects/riddle-room</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/d/1CQ997bA60VV5JEAYf4CAv-CKwibf4Qa1</image:loc>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/riddle-room.webp</image:loc>
       <image:title>Riddle Room — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://rakeshjagannadha.vercel.app/projects/india-connect</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/d/1ZTXRlDepqT1wkVyyxU8Tkdb16uDsFySl</image:loc>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/india-connect.webp</image:loc>
       <image:title>India Connect — Built by Rakesh Jagannadha</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://rakeshjagannadha.vercel.app/projects/aura</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://rakeshjagannadha.vercel.app/images/projects/aura.webp</image:loc>
+      <image:title>Aura — Built by Rakesh Jagannadha</image:title>
     </image:image>
   </url>
 </urlset>

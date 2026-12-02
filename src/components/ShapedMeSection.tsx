@@ -53,7 +53,7 @@ export default function ShapedMeSection() {
               Things That Shaped Me
             </h2>
             <p className="font-serif italic text-base sm:text-xl text-[#525252]">
-              A few places and obsessions that quietly changed how I see the world.
+              A few places and interests that shaped how I think.
             </p>
           </div>
         </div>
