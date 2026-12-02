@@ -15,7 +15,7 @@ export default function IntroSection() {
         {/* Left Column */}
         <div className="lg:col-span-5 space-y-2 md:space-y-3">
           <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-            02 · Introduction
+            02 · About Me
           </p>
           <motion.h2
             initial={{ opacity: 0, y: 14 }}
@@ -53,7 +53,7 @@ export default function IntroSection() {
             {/* Constants Strip */}
             <div className="py-3 md:py-4 border-t border-b border-black/[0.08] grid grid-cols-2 md:flex md:flex-wrap md:items-baseline gap-x-4 gap-y-1.5 md:gap-x-5 md:gap-y-2.5 text-sm">
               <span className="col-span-2 md:w-auto font-mono text-xs uppercase tracking-wider text-[#595959] md:mr-1">
-                Constants
+                Always on my mind
               </span>
               {observations.map((item, index) => (
                 <div key={item} className="inline-flex items-baseline gap-2">

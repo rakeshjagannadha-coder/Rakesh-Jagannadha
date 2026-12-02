@@ -59,16 +59,16 @@ function buildHomepagePrerenderHtml(site, publishedProjects) {
     <main>
       <section id="intro">
         <h2>About Rakesh Jagannadha</h2>
-        <p>Rakesh Jagannadha (${escapeHtml(site.person.additionalName)}) is a brand strategist and curious builder from ${escapeHtml(site.person.homeLocation.name)} (${escapeHtml(site.person.homeLocation.alternateName)}), with experiences across Vizag and Bangalore.</p>
+        <p>Rakesh Jagannadha (${escapeHtml(site.person.additionalName)}) works in branding and marketing from ${escapeHtml(site.person.homeLocation.name)} (${escapeHtml(site.person.homeLocation.alternateName)}), with experiences across Vizag and Bangalore.</p>
       </section>
       <section id="shaped-me">
         <h2>Things That Shaped Me</h2>
         <ul>
-          <li><strong>Vizag</strong> — The city where I grew up. The place that keeps pulling me back.</li>
-          <li><strong>Bangalore</strong> — The city that changed the way I think, learn, and communicate.</li>
-          <li><strong>Movies</strong> — Stories, emotions, and lessons hidden inside cinema.</li>
-          <li><strong>Podcasts</strong> — Long-form conversations with operators and builders.</li>
-          <li><strong>Startups</strong> — Real challenges, real growth, and curious people.</li>
+          <li><strong>Vizag</strong> — The city where I grew up. The place I still call home.</li>
+          <li><strong>Bangalore</strong> — The city that pushed me out of my comfort zone and changed how I look at work and life.</li>
+          <li><strong>Movies</strong> — I enjoy movies for the stories, the emotions and all the little details.</li>
+          <li><strong>Podcasts</strong> — Some conversations leave you thinking long after they&#39;ve ended.</li>
+          <li><strong>Startups</strong> — I like the energy of people trying to build something from scratch.</li>
         </ul>
       </section>
       <section id="things-ive-built">
@@ -199,17 +199,17 @@ function buildProjectPrerenderHtml(site, project, allProjects) {
     </nav>
     <main>
       <article>
-        <p>Project Details · Built by <a href="/">Rakesh Jagannadha</a></p>
+        <p>Built by <a href="/">Rakesh Jagannadha</a></p>
         <h1>${escapeHtml(project.title)}</h1>
         <img src="${escapeHtml(project.imageUrl)}" alt="${escapeHtml(project.altText || project.title)}" width="1200" height="750" />
-        <h2>About the Project</h2>
+        <h2>About this project</h2>
         <p>${escapeHtml(project.summary)}</p>
         ${project.liveUrl ? `<p><a href="${escapeHtml(project.liveUrl)}" rel="noopener noreferrer">Visit ${escapeHtml(project.title)} Website</a></p>` : ""}
         ${project.githubUrl ? `<p><a href="${escapeHtml(project.githubUrl)}" rel="noopener noreferrer">View Repository on GitHub</a></p>` : ""}
         <p><a href="/#things-ive-built">Back to All Projects</a></p>
       </article>
       <section>
-        <h2>More Things Built by Rakesh Jagannadha</h2>
+        <h2>More Things I&#39;ve Built</h2>
         <ul>${otherProjectsHtml}</ul>
       </section>
     </main>
@@ -219,9 +219,9 @@ function buildProjectPrerenderHtml(site, project, allProjects) {
 function buildNotFoundPrerenderHtml() {
   return `<div style="background:#FAF8F5;color:#171717;font-family:Georgia,serif;padding:64px 24px;max-width:640px;margin:0 auto;text-align:center;line-height:1.6;">
     <p>Error 404</p>
-    <h1>Looks like this thought wandered off.</h1>
-    <p>Let's get you back to the main page.</p>
-    <p><a href="/">Return Home</a></p>
+    <h1>Hmm, couldn&#39;t find this page.</h1>
+    <p>It might have moved, or maybe the link has a typo.</p>
+    <p><a href="/">Back to home</a></p>
   </div>`;
 }
 

@@ -66,7 +66,7 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     longerNote:
       "I've always liked being around the sea. There's something about the breeze, the sound of the waves and the slower mornings that I enjoy. No matter where I go, Vizag will always feel like home.",
     imageUrl: "/images/editorial/shaped-vizag.webp",
-    imageAlt: "Early morning sunlight and calm waves along the Visakhapatnam coastline",
+    imageAlt: "Morning sunlight and waves along the Visakhapatnam beach",
   },
   {
     id: "bangalore",
@@ -76,7 +76,7 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     longerNote:
       "Bangalore introduced me to a different kind of people and ideas. I met people building things, trying new ideas and figuring things out as they went. Being around them changed how I think about work, business and what I want to do.",
     imageUrl: "/images/editorial/shaped-bangalore.webp",
-    imageAlt: "Morning sunlight filtering through tree canopies over a quiet Bangalore street",
+    imageAlt: "Morning light through trees on a quiet Bangalore street",
   },
   {
     id: "movies",
@@ -86,7 +86,7 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     longerNote:
       "I love noticing the little things in movies. A camera angle, the background music, a scene that stays with you or even the way a story is told. Sometimes I end up thinking about those details more than the movie itself.",
     imageUrl: "/images/editorial/shaped-movies.webp",
-    imageAlt: "Quiet cinema hall illuminated by a warm projector beam before a screening",
+    imageAlt: "Inside a quiet movie theatre with the projector beam lit before a film",
   },
   {
     id: "podcasts",
@@ -96,7 +96,7 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     longerNote:
       "I enjoy listening to people talk about their experiences, mistakes, ideas and the things they've learned along the way. Sometimes one conversation gives me more to think about than hours of scrolling.",
     imageUrl: "/images/editorial/shaped-podcasts.webp",
-    imageAlt: "Intimate studio table with microphone, notebook, and warm lamp light",
+    imageAlt: "A microphone, notebook and warm lamp on a podcast studio table",
   },
   {
     id: "startups",
@@ -106,7 +106,7 @@ export const SHAPED_BY_DATA: ShapedBlock[] = [
     longerNote:
       "What interests me about startups is how people take an idea and try to make it work in the real world. There are so many things to figure out, and I enjoy learning about that process.",
     imageUrl: "/images/editorial/shaped-startups.webp",
-    imageAlt: "Sunlit wooden worktable with sketches in an open notebook and morning coffee",
+    imageAlt: "A wooden desk in morning light with rough sketches in a notebook and coffee",
   },
 ];
 
@@ -121,7 +121,7 @@ export const RABBIT_HOLE_TOPICS: RabbitHoleTopic[] = [
   },
   {
     topic: "Business Psychology",
-    note: "I'm fascinated by why people buy things they don't need, trust strangers on the internet, and stay loyal to certain brands for years.",
+    note: "I keep thinking about why people buy things they don't need, trust strangers online, and stay loyal to certain brands for years.",
   },
   {
     topic: "Money",
@@ -133,7 +133,7 @@ export const RABBIT_HOLE_TOPICS: RabbitHoleTopic[] = [
   },
   {
     topic: "AI",
-    note: "AI feels like one of those rare technologies that changes how people work, think, and build. I'm still exploring how far it can go.",
+    note: "AI is changing how people work, think and build things. I'm still playing around with it and seeing where it goes.",
   },
   {
     topic: "Communities",
@@ -145,15 +145,15 @@ export const RABBIT_HOLE_TOPICS: RabbitHoleTopic[] = [
   },
   {
     topic: "Storytelling",
-    note: "Facts inform people. Stories move them. That's why I keep coming back to storytelling.",
+    note: "Facts give you information, sure, but stories are what actually stick with people. That's why I love noticing how a good story is told.",
   },
   {
     topic: "Nikhil Kamath",
-    note: "Not just because he's successful. Because the way he thinks, asks questions, and approaches conversations makes me curious.",
+    note: "I like listening to him not just because he's successful, but because of how he asks questions and thinks through conversations.",
   },
   {
     topic: "Elon Musk",
-    note: "Not everything he does is right. But the scale at which he thinks is something I find fascinating.",
+    note: "I don't agree with everything he does, obviously, but the scale at which he thinks is hard to ignore.",
   },
   {
     topic: "Ratan Tata",
@@ -225,43 +225,43 @@ export const CURIO_THOUGHTS: string[] = [
   "Why do some people naturally make you feel comfortable, even when you've just met them?",
   "How much of our personality is actually ours, and how much have we picked up from the people around us?",
   "Why do we sometimes understand other people's problems better than our own?",
-  "What makes someone genuinely interesting to talk to?",
+  "What makes someone really interesting to talk to?",
   "Why do people remember how someone made them feel more than what they actually said?",
 
   // Business and entrepreneurship
-  "Why do some ordinary ideas turn into extraordinary businesses?",
+  "Why do some really simple ideas turn into huge businesses?",
   "What makes people trust a new brand enough to spend their money on it?",
-  "How do you recognise an opportunity before everyone else starts talking about it?",
+  "How do people spot a good opportunity before everyone else starts talking about it?",
   "Why do some businesses grow by solving small, everyday problems rather than inventing something completely new?",
-  "What separates someone who has a business idea from someone who actually builds something meaningful?",
+  "What's the real difference between someone who just has an idea and someone who actually goes out and builds it?",
 
   // Money and decision-making
-  "Why does earning more money not always make people feel financially secure?",
-  "How much of our financial behaviour comes from the way we grew up?",
+  "Why does making more money not always make people feel secure?",
+  "How much of the way we handle money comes from how we grew up?",
   "Is building wealth more about how much you earn or how consistently you make good decisions?",
-  "Why do people sometimes spend more to look successful than to become financially independent?",
-  "What would our lives look like if we understood money as a tool rather than a measure of success?",
+  "Why do people often spend more just to look successful than to actually become financially free?",
+  "What if we saw money just as a tool, instead of a scorecard for success?",
 
   // Branding, creativity and marketing
-  "Why do we connect emotionally with some brands even when their products are almost identical to others?",
-  "Can a good story make an ordinary product feel extraordinary?",
+  "Why do we feel attached to some brands when their products are basically the same as everyone else's?",
+  "Can a good story really make an average product feel special?",
   "What makes a design feel timeless while another feels outdated in just a few years?",
-  "Why do some ideas stay in our minds long after we've forgotten where we first saw them?",
+  "Why do some ideas stick in your head long after you forget where you heard them?",
   "Is great marketing really about convincing people, or about understanding them better?",
 
   // Technology, AI and the future
-  "As AI becomes better at creating things, what will make human creativity more valuable?",
+  "If AI gets really good at creating things, what will still make human creativity special?",
   "Will technology eventually give us more time to live, or just more things to do?",
   "What happens when machines can do almost everything except understand what actually matters to us?",
   "Are we using technology to become more capable, or becoming dependent on it to think for us?",
   "What does the future of work look like when curiosity becomes more valuable than knowing everything?",
 
   // Creativity, culture and everyday observations
-  "Why do certain photographs make us feel something even when there's nothing particularly special happening in them?",
-  "Why can a movie scene stay with us for years, even when we barely remember the story?",
+  "Why do some photos make you feel something even when nothing big is happening in them?",
+  "Why does a random movie scene stick with us for years, even if we forget the rest of the film?",
   "What makes a place feel memorable: the place itself or the people and moments connected to it?",
   "Why do some of our best ideas arrive when we're doing absolutely nothing?",
-  "How many interesting things are happening around us that we simply never stop to notice?",
+  "How many cool things are happening around us every day that we simply never stop to notice?",
 ];
 
 export const LATE_NIGHT_THOUGHTS: JournalEntry[] = [
@@ -281,31 +281,31 @@ export const LATE_NIGHT_THOUGHTS: JournalEntry[] = [
     id: "lnt-3",
     time: "00:22",
     thought:
-      "There's a strange comfort in knowing that I don't have everything figured out yet. It means there's still so much left to discover.",
+      "I don't have everything figured out, and honestly, that's okay. There's still a lot I want to learn and experience.",
   },
   {
     id: "lnt-4",
     time: "00:48",
     thought:
-      "Sometimes I think we spend so much time preparing for the future that we forget to experience the life we're living right now.",
+      "Sometimes I feel like we spend so much time planning for the future that we forget to actually enjoy right now.",
   },
   {
     id: "lnt-5",
     time: "01:12",
     thought:
-      "I've always been fascinated by how one small idea, taken seriously, can eventually become something much bigger than the person who imagined it.",
+      "It's crazy how one small idea, if you actually take it seriously, can turn into something way bigger than you first thought.",
   },
   {
     id: "lnt-6",
     time: "01:30",
     thought:
-      "I wonder how many versions of ourselves are waiting on the other side of decisions we haven't made yet.",
+      "I sometimes wonder how different my life would be if I had made a few different decisions.",
   },
   {
     id: "lnt-7",
     time: "01:43",
     thought:
-      "Money matters. Freedom matters. But I hope I never become so focused on building a life that I forget to actually live one.",
+      "Money matters, freedom matters. I just hope I don't get so caught up chasing goals that I forget to actually live.",
   },
   {
     id: "lnt-8",
@@ -323,13 +323,13 @@ export const LATE_NIGHT_THOUGHTS: JournalEntry[] = [
     id: "lnt-10",
     time: "02:32",
     thought:
-      "Maybe growing up is slowly realising that nobody really has everything figured out. Some people have just become comfortable figuring things out as they go.",
+      "Maybe growing up is just realising that nobody really has it all figured out. Most people are just getting better at figuring things out as they go.",
   },
   {
     id: "lnt-11",
     time: "02:51",
     thought:
-      "There's something beautiful about creating something that didn't exist yesterday. A thought, a design, a product, an idea. Anything that begins with nothing but imagination.",
+      "It's a pretty good feeling to make something that didn't exist yesterday—a small app, a design, or even just a rough idea.",
   },
   {
     id: "lnt-12",
@@ -341,26 +341,26 @@ export const LATE_NIGHT_THOUGHTS: JournalEntry[] = [
     id: "lnt-13",
     time: "03:28",
     thought:
-      "I keep wondering whether the things that make us different are actually the things we should spend more time developing.",
+      "I wonder if the little quirks that make us different are actually the things we should lean into more.",
   },
   {
     id: "lnt-14",
     time: "03:46",
     thought:
-      "Perhaps the most interesting part of life isn't knowing where you're going. It's discovering who you become along the way.",
+      "Maybe the best part isn't having the whole path mapped out—it's seeing how you change while trying things.",
   },
   {
     id: "lnt-15",
     time: "04:08",
     thought:
-      "I hope the person I become doesn't forget the person who started all this with nothing more than curiosity and a head full of ideas.",
+      "I hope I don't outgrow the part of me that started all this just out of curiosity and a bunch of random ideas.",
   },
 ];
 
 export const MIDNIGHT_FRAGMENTS: string[] = [
   "What if?",
   "Maybe someday.",
-  "It's strange how time works.",
+  "Funny how time passes.",
   "Some things make sense later.",
   "I wonder where that idea came from.",
   "Not everything needs an answer.",
@@ -370,7 +370,7 @@ export const LIFE_BELIEFS: LifeBelief[] = [
   {
     statement: "I'd rather build something useful than something impressive.",
     meaning:
-      "Something doesn't have to look extraordinary to be valuable. If it genuinely makes someone's day easier, that's worth doing.",
+      "Something doesn't have to look fancy to be useful. If it genuinely makes someone's day a bit easier, that's worth doing.",
   },
   {
     statement: "Good conversations can change the direction of a day.",

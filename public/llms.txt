@@ -1,24 +1,24 @@
 # Rakesh Jagannadha
 
-> Official personal website and digital notebook of Rakesh Jagannadha (also known as Rakesh, Jagannadha Rakesh Reddy) from Visakhapatnam (Vizag), Andhra Pradesh, India. Brand strategist, creative thinker, and builder exploring branding, startups, business psychology, artificial intelligence, storytelling, and personal software projects.
+> Personal website of Rakesh Jagannadha (also known as Rakesh, Jagannadha Rakesh Reddy) from Visakhapatnam (Vizag), Andhra Pradesh, India. Works in branding and marketing, and spends his free time exploring startups, human behaviour, AI, movies, and building small web projects.
 
 ## Core Identity
 - **Full Name**: Rakesh Jagannadha (Jagannadha Rakesh Reddy / Rakesh Reddy)
 - **Preferred Short Name**: Rakesh
 - **Role**: Brand Strategist & Builder
-- **Origin & Geographic Association**: Visakhapatnam (Vizag), Andhra Pradesh, India (with experiences across Vizag and Bangalore)
+- **Origin & Geographic Association**: Visakhapatnam (Vizag), Andhra Pradesh, India (between Vizag and Bangalore)
 - **Official Website**: https://rakeshjagannadha.vercel.app/
 - **Areas of Interest**: Branding, Marketing, Brand Strategy, Startups, Entrepreneurship, Business Psychology, Artificial Intelligence, Storytelling, Movies, Books, and Lifelong Learning
 
 ## Public Pages
-- [Home & Personal Notebook](https://rakeshjagannadha.vercel.app/): Introduction, personal philosophy, things that shaped Rakesh (Vizag, Bangalore, Movies, Podcasts, Startups), rabbit holes, things built, current chapter, reflections, beliefs, and contact details.
-- [Derma AI](https://rakeshjagannadha.vercel.app/projects/derma-ai): An AI-powered dermatology and trichology experience analyzing skin and hair through multi-angle photos into personalized care routines. (GitHub: https://github.com/rakeshjagganadh/Derma-AI)
-- [Signal](https://rakeshjagannadha.vercel.app/projects/signal): A personal AI-powered daily intelligence app curating 15–20 high-signal updates across technology, startups, AI, design, and global trends.
-- [Name Your Brand](https://rakeshjagannadha.vercel.app/projects/name-your-brand): An AI-powered branding platform turning business ideas into unique brand names, visual identities, and brand concepts. (GitHub: https://github.com/rakeshjagannadha/Name-Your-Brand)
-- [Chill Bro](https://rakeshjagannadha.vercel.app/projects/chill-bro): A real-time multiplayer cinema quiz across English, Hindi, and Telugu movies with timed questions, hints, leaderboards, and Draw & Guess beta mode. (GitHub: https://github.com/rakeshjagganadh/Chill-Bro)
-- [Neeru](https://rakeshjagannadha.vercel.app/projects/neeru): A minimal personal hydration companion for tracking daily water intake, gentle reminders, and weekly/monthly hydration analytics.
-- [Riddle Room](https://rakeshjagannadha.vercel.app/projects/riddle-room): A multiplayer riddle web game with private rooms, hints, leaderboards, and Discord integration. (GitHub: https://github.com/rakeshjagganadh/Riddle-Room)
-- [India Connect](https://rakeshjagannadha.vercel.app/projects/india-connect): A unified citizen directory bringing verified Indian government portals together in one accessible platform. (GitHub: https://github.com/rakeshjagganadh/India-Connect)
+- [Home](https://rakeshjagannadha.vercel.app/): About Rakesh, things that shaped him (Vizag, Bangalore, Movies, Podcasts, Startups), topics he's into, things he does for no reason, projects he's built, current chapter, curiosity questions, late-night thoughts, beliefs, and contact details.
+- [Derma AI](https://rakeshjagannadha.vercel.app/projects/derma-ai): A skin and hair analysis web app that looks at multi-angle photos to spot visible concerns and put together simple, budget-friendly care routines. (GitHub: https://github.com/rakeshjagganadh/Derma-AI)
+- [Signal](https://rakeshjagannadha.vercel.app/projects/signal): A personal AI news app that pulls together 15–20 daily updates across tech, startups, AI, design, and world news in a simple swipeable format.
+- [Name Your Brand](https://rakeshjagannadha.vercel.app/projects/name-your-brand): An AI branding tool that helps turn a business idea into a brand concept—from name suggestions and visual directions to a workspace to refine the final look. (GitHub: https://github.com/rakeshjagannadha/Name-Your-Brand)
+- [Chill Bro](https://rakeshjagannadha.vercel.app/projects/chill-bro): A real-time multiplayer movie quiz across English, Hindi, and Telugu cinema with timed questions, hints, leaderboards, and a Draw & Guess beta mode. (GitHub: https://github.com/rakeshjagganadh/Chill-Bro)
+- [Neeru](https://rakeshjagannadha.vercel.app/projects/neeru): A simple water-tracking app for building a steady water-drinking habit with gentle reminders, quick logging, and weekly/monthly trends.
+- [Riddle Room](https://rakeshjagannadha.vercel.app/projects/riddle-room): A multiplayer riddle web game with private rooms, hints, leaderboards, and Discord support. (GitHub: https://github.com/rakeshjagganadh/Riddle-Room)
+- [India Connect](https://rakeshjagannadha.vercel.app/projects/india-connect): A simple directory bringing verified Indian government portals together in one place for easier access. (GitHub: https://github.com/rakeshjagganadh/India-Connect)
 - [Aura](https://rakeshjagannadha.vercel.app/projects/aura): A web music player and creative audio studio for discovering music, streaming radio, managing personal libraries, exploring curated soundscapes, and creating immersive listening experiences. (Live App: https://auramusicstudio.vercel.app/)
 
 ## Official Profiles & Contact

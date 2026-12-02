@@ -108,7 +108,7 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
         {/* Header Block */}
         <div className="space-y-1.5 md:space-y-2.5 max-w-2xl">
           <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-            06 · Creations &amp; Experiments
+            06 · Projects
           </p>
           <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             Things I've Built
@@ -249,9 +249,9 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
           </div>
         ) : (
           <div className="p-10 text-center border border-black/[0.08] rounded-xl bg-white space-y-2">
-            <p className="font-serif text-xl text-[#171717]">No published projects yet.</p>
+            <p className="font-serif text-xl text-[#171717]">Nothing here yet.</p>
             <p className="font-sans text-sm text-[#595959] max-w-sm mx-auto">
-              New projects and experiments will appear here as they are published.
+              New projects will show up here once I put them up.
             </p>
           </div>
         )}
@@ -283,7 +283,7 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-0.5 sm:space-y-1">
                     <p className="text-xs font-mono tracking-wider text-[#1E40AF] uppercase font-medium">
-                      Project Details
+                      Project
                     </p>
                     <h3
                       id="quick-look-title"
@@ -331,7 +331,7 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
                 {/* Summary */}
                 <div className="space-y-2">
                   <p className="font-mono text-xs uppercase tracking-wider text-[#595959]">
-                    Overview
+                    About
                   </p>
                   <p className="font-sans text-[15px] sm:text-base text-[#525252] leading-[1.7] whitespace-pre-line">
                     {selectedProject.summary}
@@ -384,7 +384,7 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   ) : !selectedProject.liveUrl ? (
-                    <span className="text-xs font-mono text-[#595959]">Personal Experiment</span>
+                    <span className="text-xs font-mono text-[#595959]">Side Project</span>
                   ) : null}
                 </div>
 
@@ -394,7 +394,7 @@ export default function ThingsIveBuiltSection({ onNavigateProject }: ThingsIveBu
                     onClick={(e) => handleProjectPageNav(e, selectedProject)}
                     className="inline-flex items-center min-h-[44px] px-0 sm:px-3 py-2 text-xs font-mono uppercase tracking-wider text-[#1E40AF] hover:underline"
                   >
-                    View Project Details →
+                    Full details →
                   </a>
                   <button
                     type="button"

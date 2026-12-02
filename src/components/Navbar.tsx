@@ -11,17 +11,17 @@ interface NavbarProps {
 
 const MENU_ITEMS = [
   { num: "01", name: "Home", id: "home" },
-  { num: "02", name: "Introduction", id: "intro" },
+  { num: "02", name: "About Me", id: "intro" },
   { num: "03", name: "Things That Shaped Me", id: "shaped-me" },
-  { num: "04", name: "Rabbit Holes", id: "curiosities-chapter" },
-  { num: "05", name: "For No Reason", id: "no-reason" },
+  { num: "04", name: "What I'm Into", id: "curiosities-chapter" },
+  { num: "05", name: "Things I Do For No Reason", id: "no-reason" },
   { num: "06", name: "Things I've Built", id: "things-ive-built" },
   { num: "07", name: "Current Chapter", id: "current-chapter-section" },
-  { num: "08", name: "Daily Musings", id: "curiosity-slider" },
-  { num: "09", name: "Midnight Reflections", id: "thoughts-chapter" },
-  { num: "10", name: "How I View the World", id: "beliefs-chapter" },
-  { num: "11", name: "Currently Enjoying", id: "enjoying-chapter" },
-  { num: "12", name: "Connect", id: "contact-chapter" },
+  { num: "08", name: "Things I'm Curious About", id: "curiosity-slider" },
+  { num: "09", name: "Late-Night Thoughts", id: "thoughts-chapter" },
+  { num: "10", name: "What I Believe In", id: "beliefs-chapter" },
+  { num: "11", name: "What I'm Enjoying Lately", id: "enjoying-chapter" },
+  { num: "12", name: "Say Hello", id: "contact-chapter" },
 ];
 
 export default function Navbar({
@@ -176,7 +176,7 @@ export default function Navbar({
                   : "border-transparent hover:text-[#171717]"
               }`}
             >
-              Rabbit Holes
+              Topics
             </a>
             <a
               href="/#things-ive-built"
@@ -187,7 +187,7 @@ export default function Navbar({
                   : "border-transparent hover:text-[#171717]"
               }`}
             >
-              Built
+              Projects
             </a>
             <a
               href="/#contact-chapter"
@@ -198,11 +198,11 @@ export default function Navbar({
                   : "border-transparent hover:text-[#171717]"
               }`}
             >
-              Connect
+              Contact
             </a>
           </nav>
 
-          {/* Zone 3: Single primary Index trigger */}
+          {/* Zone 3: Single primary Menu trigger */}
           <div className="shrink-0">
             <button
               ref={triggerButtonRef}
@@ -211,11 +211,11 @@ export default function Navbar({
               onClick={() => setIsOpen(true)}
               aria-expanded={isOpen}
               aria-controls="site-index-drawer"
-              aria-label="Open website index"
+              aria-label="Open website menu"
               className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 md:px-4 py-2 rounded-full border border-black/[0.1] bg-white/90 hover:bg-white hover:border-[#1E40AF]/40 text-xs font-sans font-medium tracking-wider uppercase text-[#171717] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Menu className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
-              <span>Index</span>
+              <span>Menu</span>
             </button>
           </div>
         </div>
@@ -240,16 +240,16 @@ export default function Navbar({
               <div className="flex justify-between items-center pb-2.5 md:pb-4 border-b border-black/[0.08]">
                 <div className="flex items-baseline gap-3">
                   <h2 id="index-drawer-title" className="font-serif italic text-2xl sm:text-3xl text-[#171717]">
-                    Index
+                    Menu
                   </h2>
-                  <span className="text-xs font-mono text-[#595959]">12 Chapters</span>
+                  <span className="text-xs font-mono text-[#595959]">12 Sections</span>
                 </div>
                 <button
                   ref={closeButtonRef}
                   id="close-menu-btn"
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  aria-label="Close website index"
+                  aria-label="Close website menu"
                   className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full border border-black/[0.1] bg-white hover:border-[#1E40AF]/40 text-xs font-sans tracking-wider uppercase font-medium text-[#171717] transition-colors cursor-pointer"
                 >
                   <span>Close</span>
@@ -262,10 +262,10 @@ export default function Navbar({
                 {/* Compact Identity & IST Context */}
                 <div className="lg:col-span-4 space-y-2 lg:space-y-4 lg:pr-6">
                   <div className="hidden lg:block space-y-1.5">
-                    <p className="text-xs font-mono text-[#595959]">Author</p>
+                    <p className="text-xs font-mono text-[#595959]">About</p>
                     <p className="font-serif italic text-2xl text-[#171717]">Rakesh Jagannadha</p>
                     <p className="text-sm text-[#525252] leading-relaxed">
-                      Branding and marketing professional, curious about startups, people and building things, between Vizag and Bangalore.
+                      I work in branding and marketing, and I'm curious about startups, people and building small products. Between Vizag and Bangalore.
                     </p>
                   </div>
 
@@ -281,8 +281,8 @@ export default function Navbar({
                   </div>
                 </div>
 
-                {/* All 12 Chapters Reachable Cleanly Without Clipping */}
-                <nav aria-label="All website chapters" className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-1 lg:gap-2">
+                {/* All 12 Sections Reachable Cleanly Without Clipping */}
+                <nav aria-label="All website sections" className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-1 lg:gap-2">
                   {MENU_ITEMS.map((item) => {
                     const isActive = isHome && activeSection === item.id;
                     return (
@@ -325,7 +325,7 @@ export default function Navbar({
 
               {/* Quiet Drawer Footer */}
               <div className="pt-2.5 md:pt-4 border-t border-black/[0.06] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 sm:gap-2 text-xs text-[#595959]">
-                <span>A personal space for ideas, projects and random thoughts.</span>
+                <span>Ideas, projects and random thoughts.</span>
                 <span className="font-mono">Visakhapatnam, India</span>
               </div>
             </div>

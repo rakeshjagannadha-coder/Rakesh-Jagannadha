@@ -30,7 +30,7 @@ export default function ContactSection({ onScrollToTop }: ContactSectionProps) {
           className="space-y-3 md:space-y-5 max-w-3xl"
         >
           <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-            12 · The Endnote
+            12 · Say Hello
           </p>
           <h2 className="font-serif text-[28px] sm:text-5xl md:text-6xl text-[#171717] font-normal leading-[1.12] tracking-tight">
             If you're into <span className="italic text-[#1E40AF]">ideas</span>,{" "}
@@ -98,7 +98,7 @@ export default function ContactSection({ onScrollToTop }: ContactSectionProps) {
               onClick={onScrollToTop}
               className="inline-flex items-center gap-2 min-h-[44px] px-4 sm:px-5 py-2 border border-black/[0.12] bg-white rounded-full hover:bg-[#171717] hover:text-[#FAF8F5] hover:border-[#171717] transition-colors text-[#171717] font-sans text-xs uppercase tracking-wider font-medium cursor-pointer shrink-0"
             >
-              <span>Back to cover</span>
+              <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
 

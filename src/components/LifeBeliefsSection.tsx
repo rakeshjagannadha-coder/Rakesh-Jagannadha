@@ -19,13 +19,13 @@ export default function LifeBeliefsSection() {
         {/* Section Header */}
         <div className="space-y-1.5 md:space-y-2.5 max-w-xl">
           <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-            10 · Principles &amp; Beliefs
+            10 · Principles
           </p>
           <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
-            How I View the World
+            What I Believe In
           </h2>
           <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed">
-            Some things I believe in, some things I'm still figuring out. These are a few that matter to me.
+            A few things I genuinely believe in, and a few I'm still figuring out.
           </p>
         </div>
 

@@ -71,7 +71,7 @@ export default function ProjectDetailPage({
         <article className="bg-white border border-black/[0.08] rounded-xl p-4 sm:p-8 md:p-10 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)] space-y-5 sm:space-y-7 md:space-y-8">
           <header className="space-y-1.5 md:space-y-2">
             <p className="text-[11px] sm:text-xs font-mono tracking-wider text-[#1E40AF] uppercase font-medium leading-relaxed">
-              Project Details · Built by{" "}
+              Built by{" "}
               <a
                 href="/"
                 onClick={(e) => handleLinkNav(e)}
@@ -111,7 +111,7 @@ export default function ProjectDetailPage({
           {/* Narrative Story */}
           <section className="space-y-2 md:space-y-3">
             <h2 className="font-mono text-xs uppercase tracking-wider text-[#595959] font-medium">
-              About the Project
+              About this project
             </h2>
             <p className="font-sans text-[15px] sm:text-base text-[#525252] leading-[1.65] md:leading-[1.75] whitespace-pre-line max-w-[65ch]">
               {project.summary}
@@ -163,7 +163,7 @@ export default function ProjectDetailPage({
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               ) : !project.liveUrl ? (
-                <span className="text-xs font-mono text-[#595959]">Personal Experiment</span>
+                <span className="text-xs font-mono text-[#595959]">Side Project</span>
               ) : null}
             </div>
 
@@ -181,7 +181,7 @@ export default function ProjectDetailPage({
         {otherProjects.length > 0 && (
           <section aria-label="More Things I've Built" className="space-y-3 md:space-y-4 pt-1 md:pt-2">
             <h2 className="font-mono text-xs uppercase tracking-wider text-[#595959] font-medium">
-              More Things Built by Rakesh Jagannadha
+              More Things I've Built
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
               {otherProjects.map((other, idx) => {

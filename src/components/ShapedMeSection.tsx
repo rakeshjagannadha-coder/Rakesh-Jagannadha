@@ -47,13 +47,13 @@ export default function ShapedMeSection() {
         <div className="flex items-end justify-between gap-4">
           <div className="space-y-1.5 md:space-y-2.5 max-w-2xl">
             <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-              03 · History &amp; Roots
+              03 · Looking Back
             </p>
             <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
               Things That Shaped Me
             </h2>
             <p className="font-serif italic text-base sm:text-xl text-[#525252]">
-              A few places and interests that shaped how I think.
+              A few places and interests that had a big impact on me.
             </p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function ShapedMeSection() {
                 <button
                   type="button"
                   onClick={() => setSheetIndex(index)}
-                  aria-label={`Read reflection on ${block.title}`}
+                  aria-label={`Read more about ${block.title}`}
                   className="md:hidden text-left w-full flex flex-col justify-between h-full gap-3 cursor-pointer group"
                 >
                   <div className="space-y-2.5 w-full">
@@ -104,7 +104,7 @@ export default function ShapedMeSection() {
 
                     <div className="space-y-1">
                       <p className="font-mono text-[11px] tabular-nums text-[#595959]">
-                        Chapter {block.num}
+                        {block.num}
                       </p>
                       <h3 className="font-serif italic text-[22px] text-[#171717] leading-tight group-hover:text-[#1E40AF] transition-colors">
                         {block.title}
@@ -116,7 +116,7 @@ export default function ShapedMeSection() {
                   </div>
 
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#1E40AF] pt-2 border-t border-black/[0.06] w-full justify-between">
-                    <span>Read reflection</span>
+                    <span>Read more</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
                 </button>
@@ -140,7 +140,7 @@ export default function ShapedMeSection() {
                   {/* Metadata & Copy */}
                   <div className="space-y-1.5">
                     <p className="font-mono text-xs tabular-nums text-[#595959]">
-                      Chapter {block.num}
+                      {block.num}
                     </p>
                     <h3 className="font-serif italic text-2xl sm:text-[26px] text-[#171717] leading-tight">
                       {block.title}
@@ -161,7 +161,7 @@ export default function ShapedMeSection() {
                     onClick={() => handleToggle(block.id)}
                     className="flex justify-between items-center w-full min-h-[44px] text-xs font-mono uppercase tracking-wider text-[#171717] hover:text-[#1E40AF] transition-colors cursor-pointer"
                   >
-                    <span>{isExpanded ? "Hide reflection" : "Read reflection"}</span>
+                    <span>{isExpanded ? "Show less" : "Read more"}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#595959] transition-transform duration-200 ${
                         isExpanded ? "rotate-180 text-[#1E40AF]" : ""
@@ -213,7 +213,7 @@ export default function ShapedMeSection() {
               type="button"
               onClick={() => scrollToCard(activeRailIndex - 1)}
               disabled={activeRailIndex === 0}
-              aria-label="Previous chapter card"
+              aria-label="Previous card"
               className="w-11 h-11 rounded-full border border-black/[0.12] bg-white flex items-center justify-center text-[#171717] disabled:opacity-35 hover:border-[#1E40AF] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -222,7 +222,7 @@ export default function ShapedMeSection() {
               type="button"
               onClick={() => scrollToCard(activeRailIndex + 1)}
               disabled={activeRailIndex === SHAPED_BY_DATA.length - 1}
-              aria-label="Next chapter card"
+              aria-label="Next card"
               className="w-11 h-11 rounded-full border border-black/[0.12] bg-white flex items-center justify-center text-[#171717] disabled:opacity-35 hover:border-[#1E40AF] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -236,7 +236,7 @@ export default function ShapedMeSection() {
         isOpen={activeSheetBlock !== null}
         onClose={() => setSheetIndex(null)}
         titleId="shaped-sheet-title"
-        kicker={activeSheetBlock ? `Chapter ${activeSheetBlock.num}` : undefined}
+        kicker={activeSheetBlock ? `${activeSheetBlock.num} / ${String(SHAPED_BY_DATA.length).padStart(2, "0")}` : undefined}
         title={activeSheetBlock?.title || ""}
         footer={
           sheetIndex !== null && (

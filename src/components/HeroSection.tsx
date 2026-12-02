@@ -18,7 +18,7 @@ export default function HeroSection() {
       <div className="hidden md:block absolute inset-0 z-0 pointer-events-none select-none">
         <img
           src="/images/editorial/hero-desk.webp"
-          alt="Sunlit oak desk beside a coastal window with an open cream notebook, pen, and coffee cup"
+          alt="Desk by a sunlit window with an open notebook, a pen and a cup of coffee"
           width={1600}
           height={900}
           loading="eager"
@@ -86,7 +86,7 @@ export default function HeroSection() {
           <div className="h-48 sm:h-56 w-full overflow-hidden rounded-xl border border-black/[0.08] bg-[#F3F0EC]">
             <img
               src="/images/editorial/hero-desk-mobile.webp"
-              alt="Sunlit oak desk beside a coastal window with an open cream notebook, pen, and coffee cup"
+              alt="Desk by a sunlit window with an open notebook, a pen and a cup of coffee"
               width={900}
               height={562}
               loading="eager"

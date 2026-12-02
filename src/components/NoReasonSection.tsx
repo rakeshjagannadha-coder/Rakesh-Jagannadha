@@ -38,7 +38,7 @@ export default function NoReasonSection() {
         {/* Header Block */}
         <div className="space-y-1.5 md:space-y-2.5 max-w-2xl">
           <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-            05 · Unscheduled Curiosity
+            05 · Just Because
           </p>
           <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
             Things I Do For No Reason

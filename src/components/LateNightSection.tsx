@@ -280,13 +280,13 @@ export default function LateNightSection() {
         {/* Section Header */}
         <div className="space-y-2 md:space-y-2.5 max-w-xl">
           <p className="text-xs font-mono tracking-widest text-[#9AA7C4] uppercase">
-            09 · The Mind After Hours
+            09 · After Midnight
           </p>
           <h2 className="font-serif italic text-[30px] sm:text-4xl md:text-5xl text-[#F4F0E8] font-normal tracking-tight">
-            Midnight Reflections
+            Late-Night Thoughts
           </h2>
           <p className="font-serif italic text-base sm:text-xl text-[#B9C3D8]">
-            Raw questions scribbled in notes when the rest of the world goes quiet.
+            Random thoughts I usually jot down on my phone late at night.
           </p>
         </div>
 
@@ -324,7 +324,7 @@ export default function LateNightSection() {
 
         {/* Quiet Personal Side Note */}
         <p className="max-w-2xl font-serif italic text-[15px] sm:text-lg text-[#B5C0D6] leading-relaxed pt-0.5 md:pt-2">
-          "I go to movies alone sometimes. Not because I have to. Because I enjoy experiencing stories completely without distractions."
+          "I go to movies alone sometimes. Not because I have to—I just like watching a good film without any distractions."
         </p>
       </div>
     </section>

@@ -15,7 +15,7 @@ export default function CurrentChapterSection() {
         <div className="lg:col-span-5 space-y-3.5 md:space-y-6">
           <div className="space-y-1.5 md:space-y-2.5">
             <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-              07 · Present Focus
+              07 · Right Now
             </p>
             <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
               Current Chapter
@@ -24,7 +24,7 @@ export default function CurrentChapterSection() {
 
           <div className="rounded-xl border border-black/[0.08] bg-white p-4 md:p-6 space-y-1.5 md:space-y-2.5 md:max-w-sm shadow-[0_2px_10px_-4px_rgba(0,0,0,0.03)]">
             <p className="text-[11px] md:text-xs font-mono uppercase tracking-wider text-[#595959]">
-              In Progress
+              At the moment
             </p>
             <p className="text-xl md:text-2xl font-serif italic text-[#171717]">
               {CURRENT_CHAPTER_NOTE.focusHeading}

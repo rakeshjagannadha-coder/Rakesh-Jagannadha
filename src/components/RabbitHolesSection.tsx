@@ -27,24 +27,24 @@ export default function RabbitHolesSection() {
         <div className="lg:col-span-5 space-y-4 lg:space-y-6 lg:sticky lg:top-24">
           <div className="space-y-1.5 lg:space-y-2.5">
             <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-              04 · Recurring Questions
+              04 · Topics
             </p>
             <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
-              Rabbit Holes
+              What I'm Into
             </h2>
             <p className="font-sans text-[14.5px] sm:text-base text-[#525252] leading-relaxed max-w-md">
-              Topics, questions, and ideas I keep coming back to.
+              Things I find interesting and somehow keep coming back to.
             </p>
           </div>
 
-          {/* Desktop Field Note Card (Hidden below lg; mobile uses clean selector -> BottomSheet) */}
+          {/* Desktop Quick Note Card (Hidden below lg; mobile uses clean selector -> BottomSheet) */}
           <div
             aria-live="polite"
             aria-atomic="true"
             className="hidden lg:block rounded-xl border border-black/[0.08] bg-white p-7 shadow-[0_4px_20px_-6px_rgba(0,0,0,0.04)] space-y-4"
           >
             <div className="flex items-center justify-between border-b border-black/[0.06] pb-3 text-xs font-mono uppercase tracking-wider text-[#595959]">
-              <span>Field Note</span>
+              <span>Quick note</span>
               <span>{selectedTopic.topic}</span>
             </div>
 
@@ -67,14 +67,14 @@ export default function RabbitHolesSection() {
             </AnimatePresence>
 
             <p className="pt-3 border-t border-black/[0.06] text-xs font-mono text-[#595959]">
-              Select a topic on the right to read notes
+              Click any topic on the right to read my note
             </p>
           </div>
         </div>
 
         {/* Right Column: Compact 2-Column Topic Selector on Mobile/Tablet, Vertical Ledger on Desktop */}
         <div
-          aria-label="Rabbit hole topics"
+          aria-label="Topics I'm into"
           className="lg:col-span-7 grid grid-cols-2 lg:grid-cols-1 gap-1.5 lg:gap-0 lg:border-t lg:border-black/[0.08]"
         >
           {RABBIT_HOLE_TOPICS.map((item: RabbitHoleTopic, index) => {
@@ -106,7 +106,7 @@ export default function RabbitHolesSection() {
                   </span>
 
                   <span className="hidden lg:inline text-xs font-mono uppercase tracking-wider text-[#595959] shrink-0">
-                    {isSelected ? "Reading" : "Read"}
+                    {isSelected ? "Open" : "Read"}
                   </span>
                 </button>
               </div>
@@ -120,7 +120,7 @@ export default function RabbitHolesSection() {
         isOpen={isMobileSheetOpen}
         onClose={() => setIsMobileSheetOpen(false)}
         titleId="rabbit-hole-sheet-title"
-        kicker={`Field Note · ${String(selectedIndex + 1).padStart(2, "0")} / ${String(RABBIT_HOLE_TOPICS.length).padStart(2, "0")}`}
+        kicker={`Quick note · ${String(selectedIndex + 1).padStart(2, "0")} / ${String(RABBIT_HOLE_TOPICS.length).padStart(2, "0")}`}
         title={selectedTopic.topic}
         footer={
           <div className="flex items-center justify-between gap-3">

@@ -29,10 +29,10 @@ export default function NotFound({ onReturnHome, onNavigateSection }: NotFoundPr
               Error 404
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl text-[#171717] font-normal tracking-tight leading-tight">
-              Looks like this <span className="italic">thought</span> wandered off.
+              Hmm, couldn't find this page.
             </h1>
             <p className="font-serif italic text-xl text-[#525252]">
-              Let's get you back to the main page.
+              It might have moved, or maybe the link has a typo.
             </p>
           </div>
 
@@ -42,7 +42,7 @@ export default function NotFound({ onReturnHome, onNavigateSection }: NotFoundPr
               onClick={onReturnHome}
               className="inline-flex items-center justify-center min-h-[44px] py-3 px-7 bg-[#171717] hover:bg-[#1E40AF] text-[#FAF8F5] transition-colors rounded-full font-sans text-xs tracking-wider uppercase font-medium cursor-pointer"
             >
-              Return Home
+              Back to home
             </button>
           </div>
         </div>

@@ -23,10 +23,10 @@ export default function CurrentlyEnjoyingSection() {
             11 · Snapshot
           </p>
           <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
-            Currently Enjoying
+            What I'm Enjoying Lately
           </h2>
           <p className="font-serif italic text-base sm:text-xl text-[#525252]">
-            Some things I've been spending my time on lately.
+            A quick look at what I've been spending my time on.
           </p>
         </div>
 

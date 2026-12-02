@@ -84,10 +84,10 @@ export default function CuriositySection() {
         {/* Header Title */}
         <div className="space-y-1.5 md:space-y-2.5 max-w-xl">
           <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
-            08 · Daily Musings
+            08 · Just Wondering
           </p>
           <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
-            Things I'm Curious About Right Now
+            Things I'm Curious About
           </h2>
         </div>
 
