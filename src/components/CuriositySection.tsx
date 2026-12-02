@@ -71,7 +71,11 @@ export default function CuriositySection() {
   return (
     <section
       id="curiosity-slider"
-      className="relative py-9 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 bg-[#FAF8F5] border-t border-black/[0.06] scroll-mt-14 md:scroll-mt-20"
+      className="relative py-9 sm:py-14 md:py-28 px-4 sm:px-8 md:px-12 border-t scroll-mt-14 md:scroll-mt-20"
+      style={{
+        backgroundColor: "var(--midnight-bg, #FAF8F5)",
+        borderColor: "var(--midnight-border, rgba(0, 0, 0, 0.06))",
+      }}
     >
       {/* Scoped entrance keyframe for smooth question transitions */}
       <style>{`
@@ -83,10 +87,16 @@ export default function CuriositySection() {
       <div className="max-w-6xl mx-auto w-full lg:pl-10 space-y-4 sm:space-y-6 md:space-y-10">
         {/* Header Title */}
         <div className="space-y-1.5 md:space-y-2.5 max-w-xl">
-          <p className="text-xs font-mono tracking-widest text-[#595959] uppercase">
+          <p
+            className="text-xs font-mono tracking-widest uppercase"
+            style={{ color: "var(--midnight-muted, #595959)" }}
+          >
             08 · Just Wondering
           </p>
-          <h2 className="font-serif text-[28px] sm:text-4xl md:text-5xl text-[#171717] font-normal tracking-tight">
+          <h2
+            className="font-serif text-[28px] sm:text-4xl md:text-5xl font-normal tracking-tight"
+            style={{ color: "var(--midnight-ink, #171717)" }}
+          >
             Things I'm Curious About
           </h2>
         </div>

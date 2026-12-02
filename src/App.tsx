@@ -18,6 +18,7 @@ import NotFound from "./components/NotFound";
 import { PUBLISHED_PROJECTS_DATA } from "./data";
 import { applySeoForHome, applySeoForNotFound, applySeoForProject } from "./utils/seo";
 import { initAnalytics, trackPageView } from "./utils/analytics";
+import { useMidnightAtmosphere } from "./hooks/useMidnightAtmosphere";
 
 function normalizePathname(rawPath: string): string {
   if (!rawPath || rawPath === "/") return "/";
@@ -52,6 +53,7 @@ export default function App() {
 
   const isHome = path === "/" || path === "";
   const is404 = !isHome && !matchedProject;
+  const isMidnightZone = useMidnightAtmosphere(isHome);
 
   useEffect(() => {
     if (matchedProject) {
@@ -179,8 +181,16 @@ export default function App() {
       ) : is404 ? (
         <NotFound onReturnHome={handleReturnHome} onNavigateSection={handleNavigate} />
       ) : (
-        <div className="relative min-h-screen bg-[#FAF8F5] text-[#171717] overflow-x-clip">
-          <Navbar activeSection={activeSection} onNavigate={handleNavigate} isHome />
+        <div
+          className="relative min-h-screen bg-[#FAF8F5] text-[#171717] overflow-x-clip"
+          style={{ backgroundColor: "var(--midnight-bg, #FAF8F5)" }}
+        >
+          <Navbar
+            activeSection={activeSection}
+            onNavigate={handleNavigate}
+            isHome
+            isMidnightZone={isMidnightZone}
+          />
 
           <main className="relative">
             <HeroSection />

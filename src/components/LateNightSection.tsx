@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { LATE_NIGHT_THOUGHTS, MIDNIGHT_FRAGMENTS } from "../data";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
@@ -9,28 +10,34 @@ interface StarPoint {
   left: string;
   size: number;
   opacity: number;
+  depth: "far" | "near";
   twinkle?: boolean;
   delay?: string;
 }
 
 const NIGHT_STARS: StarPoint[] = [
-  { top: "10%", left: "8%", size: 1.5, opacity: 0.34, twinkle: true, delay: "0s" },
-  { top: "14%", left: "22%", size: 1, opacity: 0.22 },
-  { top: "9%", left: "38%", size: 1.5, opacity: 0.26 },
-  { top: "18%", left: "54%", size: 1, opacity: 0.2, twinkle: true, delay: "2.4s" },
-  { top: "11%", left: "71%", size: 1.5, opacity: 0.3 },
-  { top: "24%", left: "14%", size: 1, opacity: 0.18 },
-  { top: "27%", left: "88%", size: 1.5, opacity: 0.26, twinkle: true, delay: "4.2s" },
-  { top: "36%", left: "6%", size: 1.5, opacity: 0.24 },
-  { top: "42%", left: "93%", size: 1, opacity: 0.22 },
-  { top: "58%", left: "4%", size: 1, opacity: 0.18 },
-  { top: "64%", left: "91%", size: 1.5, opacity: 0.28, twinkle: true, delay: "1.6s" },
-  { top: "78%", left: "11%", size: 1.5, opacity: 0.22 },
-  { top: "82%", left: "79%", size: 1, opacity: 0.22 },
-  { top: "86%", left: "46%", size: 1, opacity: 0.16 },
-  { top: "21%", left: "64%", size: 1, opacity: 0.22 },
-  { top: "74%", left: "29%", size: 1, opacity: 0.18 },
+  { top: "10%", left: "8%", size: 1.5, opacity: 0.34, depth: "near", twinkle: true, delay: "0s" },
+  { top: "14%", left: "22%", size: 1, opacity: 0.22, depth: "far" },
+  { top: "9%", left: "38%", size: 1.5, opacity: 0.28, depth: "near" },
+  { top: "18%", left: "54%", size: 1, opacity: 0.2, depth: "far", twinkle: true, delay: "2.4s" },
+  { top: "11%", left: "71%", size: 1.5, opacity: 0.32, depth: "near" },
+  { top: "24%", left: "14%", size: 1, opacity: 0.18, depth: "far" },
+  { top: "27%", left: "88%", size: 1.5, opacity: 0.28, depth: "near", twinkle: true, delay: "4.2s" },
+  { top: "36%", left: "6%", size: 1.5, opacity: 0.24, depth: "near" },
+  { top: "42%", left: "93%", size: 1, opacity: 0.22, depth: "far" },
+  { top: "58%", left: "4%", size: 1, opacity: 0.18, depth: "far" },
+  { top: "64%", left: "91%", size: 1.5, opacity: 0.3, depth: "near", twinkle: true, delay: "1.6s" },
+  { top: "78%", left: "11%", size: 1.5, opacity: 0.24, depth: "near" },
+  { top: "82%", left: "79%", size: 1, opacity: 0.22, depth: "far" },
+  { top: "86%", left: "46%", size: 1, opacity: 0.16, depth: "far" },
+  { top: "21%", left: "64%", size: 1, opacity: 0.22, depth: "far" },
+  { top: "74%", left: "29%", size: 1, opacity: 0.18, depth: "far" },
+  { top: "48%", left: "84%", size: 1.5, opacity: 0.22, depth: "near", twinkle: true, delay: "3.1s" },
+  { top: "31%", left: "31%", size: 1, opacity: 0.16, depth: "far" },
 ];
+
+const FAR_STARS = NIGHT_STARS.filter((s) => s.depth === "far");
+const NEAR_STARS = NIGHT_STARS.filter((s) => s.depth === "near");
 
 const FRAGMENT_POSITIONS: Array<{
   top?: string;
@@ -73,7 +80,7 @@ export default function LateNightSection() {
 
     const checkVisibility = () => {
       const secRect = sectionEl.getBoundingClientRect();
-      setIsSkyVisible(secRect.top < window.innerHeight * 0.94 && secRect.bottom > window.innerHeight * 0.06);
+      setIsSkyVisible(secRect.top < window.innerHeight * 0.9 && secRect.bottom > window.innerHeight * 0.1);
 
       const stageRect = stageEl.getBoundingClientRect();
       setIsInView(stageRect.top < window.innerHeight * 0.88 && stageRect.bottom > window.innerHeight * 0.12);
@@ -122,14 +129,15 @@ export default function LateNightSection() {
   }, [isActive]);
 
   const currentEntry = LATE_NIGHT_THOUGHTS[index];
+  const isRevealed = isSkyVisible || prefersReducedMotion;
 
   return (
     <section
       ref={sectionRef}
       id="thoughts-chapter"
-      className="relative overflow-hidden pt-28 pb-28 sm:py-36 md:py-44 px-4 sm:px-8 md:px-12 bg-[#080E1E] text-[#F1EDE4] scroll-mt-14 md:scroll-mt-20 transition-colors duration-700"
+      className="relative overflow-hidden py-24 sm:py-32 md:py-40 px-4 sm:px-8 md:px-12 text-[#F1EDE4] scroll-mt-14 md:scroll-mt-20"
     >
-      {/* Scoped keyframes for lightweight GPU-only nocturnal atmosphere (avoids global CSS edits) */}
+      {/* Scoped keyframes for lightweight GPU-only nocturnal atmosphere */}
       <style>{`
         @keyframes midnightFloat {
           0%, 100% { transform: translate3d(0, 0, 0); }
@@ -140,145 +148,218 @@ export default function LateNightSection() {
           50% { transform: translate3d(-14px, 7px, 0); }
         }
         @keyframes midnightMoonBreathe {
-          0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.74; }
-          50% { transform: scale(1.04) translate3d(0, -3px, 0); opacity: 0.92; }
+          0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.78; }
+          50% { transform: scale(1.04) translate3d(0, -3px, 0); opacity: 0.94; }
         }
         @keyframes midnightStarTwinkle {
           0%, 100% { opacity: 0.16; }
-          50% { opacity: 0.45; }
-        }
-        @keyframes midnightReflectionIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
+          50% { opacity: 0.48; }
         }
       `}</style>
 
-      {/* Smooth Multi-Stop Ivory-to-Midnight & Midnight-to-Ivory Gradient Blends */}
+      {/* Layer 1: Subtle Midnight Sky Radial Depth (Modulated by Scroll Progress + Subtle Sky Parallax) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-28 sm:h-36 md:h-44 z-10"
+        className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "linear-gradient(to bottom, #FAF8F5 0%, rgba(250, 248, 245, 0.92) 14%, rgba(240, 238, 236, 0.72) 28%, rgba(206, 209, 218, 0.44) 46%, rgba(124, 134, 158, 0.2) 66%, rgba(35, 47, 76, 0.08) 84%, rgba(8, 14, 30, 0) 100%)",
+          opacity: "var(--midnight, 1)",
+          transform: "translate3d(0, var(--midnight-sky-y, 0px), 0)",
         }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-28 sm:h-36 md:h-44 z-10"
-        style={{
-          background:
-            "linear-gradient(to top, #FAF8F5 0%, rgba(250, 248, 245, 0.92) 14%, rgba(240, 238, 236, 0.72) 28%, rgba(206, 209, 218, 0.44) 46%, rgba(124, 134, 158, 0.2) 66%, rgba(35, 47, 76, 0.08) 84%, rgba(8, 14, 30, 0) 100%)",
-        }}
-      />
-
-      {/* Subtle Midnight Radial Depth */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out ${
-          isSkyVisible || prefersReducedMotion ? "opacity-100" : "opacity-60"
-        }`}
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 75% 55% at 78% 22%, rgba(41, 61, 108, 0.34), transparent 70%), radial-gradient(ellipse 60% 50% at 20% 78%, rgba(23, 37, 74, 0.42), transparent 72%)",
-        }}
-      />
-
-      {/* Restrained Star Field & Soft Crescent Moon */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ease-out ${
-          isSkyVisible || prefersReducedMotion ? "opacity-100" : "opacity-0"
-        }`}
       >
-        {NIGHT_STARS.map((star, idx) => (
-          <span
-            key={idx}
-            className="absolute rounded-full bg-[#DCE6F7]"
-            style={{
-              top: star.top,
-              left: star.left,
-              width: `${star.size}px`,
-              height: `${star.size}px`,
-              opacity: star.opacity,
-              animation:
-                star.twinkle && isSkyVisible && isTabVisible && !prefersReducedMotion
-                  ? `midnightStarTwinkle 8s ease-in-out ${star.delay || "0s"} infinite`
-                  : undefined,
-            }}
-          />
-        ))}
-
-        {/* Soft Crescent Moon + Atmospheric Halo */}
         <div
-          className="absolute top-20 right-4 sm:top-24 sm:right-14 md:top-28 md:right-20 w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 flex items-center justify-center"
+          className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+            isRevealed ? "opacity-100" : "opacity-0"
+          }`}
           style={{
-            animation:
-              isSkyVisible && isTabVisible && !prefersReducedMotion
-                ? "midnightMoonBreathe 18s ease-in-out infinite"
-                : undefined,
+            backgroundImage:
+              "radial-gradient(ellipse 75% 55% at 78% 22%, rgba(41, 61, 108, 0.36), transparent 70%), radial-gradient(ellipse 60% 50% at 20% 78%, rgba(23, 37, 74, 0.44), transparent 72%)",
           }}
+        />
+      </div>
+
+      {/* Layer 2: Multi-Depth Star Field + Soft Crescent Moon */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{ opacity: "var(--midnight, 1)" }}
+      >
+        {/* Far Stars Parallax Plane */}
+        <div
+          className="absolute inset-0"
+          style={{ transform: "translate3d(0, var(--midnight-stars-far-y, 0px), 0)" }}
         >
           <div
-            className="absolute inset-0 rounded-full"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(220, 232, 250, 0.16) 0%, rgba(148, 168, 209, 0.06) 44%, transparent 72%)",
-            }}
-          />
-          <svg
-            viewBox="0 0 80 80"
-            className="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 drop-shadow-[0_0_14px_rgba(226,236,252,0.22)]"
-            fill="none"
+            className={`absolute inset-0 ${
+              prefersReducedMotion
+                ? "opacity-100"
+                : `transition-[opacity,transform] duration-1000 delay-75 ease-out ${
+                    isRevealed ? "opacity-100 scale-100" : "opacity-0 scale-[0.985]"
+                  }`
+            }`}
           >
-            <defs>
-              <linearGradient id="moonGlow" x1="16" y1="12" x2="64" y2="68" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#F4F6FB" />
-                <stop offset="65%" stopColor="#D6E0F2" />
-                <stop offset="100%" stopColor="#9FB1D1" />
-              </linearGradient>
-              <mask id="crescentMask">
-                <rect width="80" height="80" fill="black" />
-                <circle cx="40" cy="40" r="24" fill="white" />
-                <circle cx="50" cy="34" r="21" fill="black" />
-              </mask>
-            </defs>
-            <circle cx="40" cy="40" r="24" fill="url(#moonGlow)" mask="url(#crescentMask)" />
-          </svg>
+            {FAR_STARS.map((star, idx) => (
+              <span
+                key={`far-${idx}`}
+                className="absolute rounded-full bg-[#DCE6F7]"
+                style={{
+                  top: star.top,
+                  left: star.left,
+                  width: `${star.size}px`,
+                  height: `${star.size}px`,
+                  opacity: star.opacity,
+                  animation:
+                    star.twinkle && isSkyVisible && isTabVisible && !prefersReducedMotion
+                      ? `midnightStarTwinkle 9s ease-in-out ${star.delay || "0s"} infinite`
+                      : undefined,
+                }}
+              />
+            ))}
+          </div>
         </div>
 
-        {/* Delicate Floating Thought Fragments (Screen-Reader Hidden, Margin-Safe) */}
-        {MIDNIGHT_FRAGMENTS.map((fragment, idx) => {
-          const pos = FRAGMENT_POSITIONS[idx % FRAGMENT_POSITIONS.length];
-          return (
-            <span
-              key={fragment}
-              className={`absolute font-serif italic text-xs sm:text-sm leading-snug tracking-wide text-[#C7D3EB]/[0.17] select-none ${
-                pos.desktopOnly ? "hidden md:block" : "block"
-              }`}
+        {/* Near Stars Parallax Plane */}
+        <div
+          className="absolute inset-0"
+          style={{ transform: "translate3d(0, var(--midnight-stars-near-y, 0px), 0)" }}
+        >
+          <div
+            className={`absolute inset-0 ${
+              prefersReducedMotion
+                ? "opacity-100"
+                : `transition-[opacity,transform] duration-1000 delay-150 ease-out ${
+                    isRevealed ? "opacity-100 scale-100" : "opacity-0 scale-[0.98]"
+                  }`
+            }`}
+          >
+            {NEAR_STARS.map((star, idx) => (
+              <span
+                key={`near-${idx}`}
+                className="absolute rounded-full bg-[#E6EEFC]"
+                style={{
+                  top: star.top,
+                  left: star.left,
+                  width: `${star.size}px`,
+                  height: `${star.size}px`,
+                  opacity: star.opacity,
+                  animation:
+                    star.twinkle && isSkyVisible && isTabVisible && !prefersReducedMotion
+                      ? `midnightStarTwinkle 7.5s ease-in-out ${star.delay || "0s"} infinite`
+                      : undefined,
+                }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Layer 3: Soft Crescent Moon + Atmospheric Halo (Parallax Wrapper + Staged Reveal + Breathe Loop) */}
+        <div
+          className="absolute top-16 right-4 sm:top-20 sm:right-14 md:top-24 md:right-20 w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 flex items-center justify-center"
+          style={{ transform: "translate3d(0, var(--midnight-moon-y, 0px), 0)" }}
+        >
+          <div
+            className={`relative w-full h-full flex items-center justify-center ${
+              prefersReducedMotion
+                ? "opacity-100"
+                : `transition-[opacity,transform] duration-1000 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    isRevealed ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-90"
+                  }`
+            }`}
+          >
+            <div
+              className="relative w-full h-full flex items-center justify-center"
               style={{
-                top: pos.top,
-                bottom: pos.bottom,
-                left: pos.left,
-                right: pos.right,
-                maxWidth: pos.maxWidth,
                 animation:
                   isSkyVisible && isTabVisible && !prefersReducedMotion
-                    ? `${pos.reverse ? "midnightFloatReverse" : "midnightFloat"} ${
-                        pos.reverse ? "34s" : "28s"
-                      } ease-in-out ${idx * 1.8}s infinite`
+                    ? "midnightMoonBreathe 18s ease-in-out infinite"
                     : undefined,
               }}
             >
-              {fragment}
-            </span>
-          );
-        })}
+              <div
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(220, 232, 250, 0.2) 0%, rgba(148, 168, 209, 0.08) 42%, transparent 72%)",
+                }}
+              />
+              <svg
+                viewBox="0 0 80 80"
+                className="relative w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 drop-shadow-[0_0_16px_rgba(226,236,252,0.26)]"
+                fill="none"
+              >
+                <defs>
+                  <linearGradient id="moonGlow" x1="16" y1="12" x2="64" y2="68" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#F4F6FB" />
+                    <stop offset="65%" stopColor="#D6E0F2" />
+                    <stop offset="100%" stopColor="#9FB1D1" />
+                  </linearGradient>
+                  <mask id="crescentMask">
+                    <rect width="80" height="80" fill="black" />
+                    <circle cx="40" cy="40" r="24" fill="white" />
+                    <circle cx="50" cy="34" r="21" fill="black" />
+                  </mask>
+                </defs>
+                <circle cx="40" cy="40" r="24" fill="url(#moonGlow)" mask="url(#crescentMask)" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Layer 5 (Atmospheric): Delicate Floating Thought Fragments */}
+        <div
+          className="absolute inset-0"
+          style={{ transform: "translate3d(0, var(--midnight-fragments-y, 0px), 0)" }}
+        >
+          <div
+            className={`absolute inset-0 ${
+              prefersReducedMotion
+                ? "opacity-100"
+                : `transition-opacity duration-1000 delay-300 ease-out ${
+                    isRevealed ? "opacity-100" : "opacity-0"
+                  }`
+            }`}
+          >
+            {MIDNIGHT_FRAGMENTS.map((fragment, idx) => {
+              const pos = FRAGMENT_POSITIONS[idx % FRAGMENT_POSITIONS.length];
+              return (
+                <span
+                  key={fragment}
+                  className={`absolute font-serif italic text-xs sm:text-sm leading-snug tracking-wide text-[#C7D3EB]/[0.18] select-none ${
+                    pos.desktopOnly ? "hidden md:block" : "block"
+                  }`}
+                  style={{
+                    top: pos.top,
+                    bottom: pos.bottom,
+                    left: pos.left,
+                    right: pos.right,
+                    maxWidth: pos.maxWidth,
+                    animation:
+                      isSkyVisible && isTabVisible && !prefersReducedMotion
+                        ? `${pos.reverse ? "midnightFloatReverse" : "midnightFloat"} ${
+                            pos.reverse ? "34s" : "28s"
+                          } ease-in-out ${idx * 1.8}s infinite`
+                        : undefined,
+                  }}
+                >
+                  {fragment}
+                </span>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Main Centered Editorial Content */}
       <div className="relative z-20 max-w-6xl mx-auto w-full lg:pl-10 space-y-6 sm:space-y-8 md:space-y-11">
-        {/* Section Header */}
-        <div className="space-y-2 md:space-y-2.5 max-w-xl">
+        {/* Layer 4a: Section Header */}
+        <div
+          className={`space-y-2 md:space-y-2.5 max-w-xl ${
+            prefersReducedMotion
+              ? "opacity-100"
+              : `transition-[opacity,transform] duration-700 delay-100 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+                }`
+          }`}
+        >
           <p className="text-xs font-mono tracking-widest text-[#9AA7C4] uppercase">
             09 · After Midnight
           </p>
@@ -290,11 +371,15 @@ export default function LateNightSection() {
           </p>
         </div>
 
-        {/* Reflection Stage: Single Thought at a Time, Endless 7s Crossfade */}
+        {/* Layer 4b: Reflection Stage (Single Thought at a Time, Smooth 7s Crossfade) */}
         <div
           ref={stageRef}
-          className={`max-w-4xl rounded-2xl border border-[#DCE5F5]/[0.1] bg-[#0D1529]/85 backdrop-blur-xs px-5 py-9 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] flex items-center min-h-[205px] sm:min-h-[245px] md:min-h-[275px] transition-opacity duration-700 ${
-            isSkyVisible || prefersReducedMotion ? "opacity-100" : "opacity-0"
+          className={`max-w-4xl rounded-2xl border border-[#DCE5F5]/[0.1] bg-[#0D1529]/85 backdrop-blur-xs px-5 py-9 sm:px-10 sm:py-12 md:px-14 md:py-16 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] flex items-center min-h-[215px] sm:min-h-[250px] md:min-h-[280px] ${
+            prefersReducedMotion
+              ? "opacity-100"
+              : `transition-[opacity,transform] duration-1000 delay-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isRevealed ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-[0.985]"
+                }`
           }`}
         >
           <div
@@ -302,28 +387,41 @@ export default function LateNightSection() {
             aria-live={isInView && !prefersReducedMotion ? "polite" : "off"}
             aria-atomic="true"
           >
-            <div
-              key={prefersReducedMotion ? "static" : currentEntry.id}
-              className="space-y-3 sm:space-y-4 md:space-y-5"
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { animation: "midnightReflectionIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both" }
-              }
-            >
-              <p className="font-mono text-xs tabular-nums tracking-widest text-[#9AA7C4]">
-                {currentEntry.time}
-              </p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={prefersReducedMotion ? "static" : currentEntry.id}
+                className="space-y-3 sm:space-y-4 md:space-y-5"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                }
+              >
+                <p className="font-mono text-xs tabular-nums tracking-widest text-[#9AA7C4]">
+                  {currentEntry.time}
+                </p>
 
-              <h3 className="font-serif text-[23px] sm:text-[30px] md:text-[36px] lg:text-[40px] text-[#F5F1E8] leading-[1.24] tracking-[0.005em] font-normal max-w-3xl">
-                {currentEntry.thought}
-              </h3>
-            </div>
+                <h3 className="font-serif text-[23px] sm:text-[30px] md:text-[36px] lg:text-[40px] text-[#F5F1E8] leading-[1.24] tracking-[0.005em] font-normal max-w-3xl">
+                  {currentEntry.thought}
+                </h3>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
-        {/* Quiet Personal Side Note */}
-        <p className="max-w-2xl font-serif italic text-[15px] sm:text-lg text-[#B5C0D6] leading-relaxed pt-0.5 md:pt-2">
+        {/* Layer 5 (Editorial): Quiet Personal Side Note */}
+        <p
+          className={`max-w-2xl font-serif italic text-[15px] sm:text-lg text-[#B5C0D6] leading-relaxed pt-0.5 md:pt-2 ${
+            prefersReducedMotion
+              ? "opacity-100"
+              : `transition-[opacity,transform] duration-1000 delay-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isRevealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+                }`
+          }`}
+        >
           "I go to movies alone sometimes. Not because I have to—I just like watching a good film without any distractions."
         </p>
       </div>
